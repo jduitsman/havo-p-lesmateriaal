@@ -556,6 +556,9 @@
   #les-02-focusonderdeel{scroll-margin-top:24px;}
   #les-02-focusonderdeel:target{outline:2px solid var(--blue);outline-offset:6px;border-radius:2px;}
 
+  /* Een kop blijft bij de opdracht eronder (print). */
+  @media print{ .houd-samen{break-inside:avoid;} }
+
   /* Koppen lopen door: is een kop te lang naast "Hoort bij …", dan krijgt de kop een eigen regel
      en schuiven lijn en code eronder, in plaats van dat de kop wordt samengeknepen. */
   .sec-head{flex-wrap:wrap;row-gap:4px;}
@@ -771,7 +774,7 @@
           <tr><td>Je zes eerste gokken (opdracht 2)</td><td>Denkvraag 1.2</td></tr>
           <tr><td>Denkvraag 1.3, solderen, soldeercheck, duo-check, denkvraag 1.4</td><td>Je twee vragen voor Frencken (opdracht 6)</td></tr>
           <tr><td>Foto's van je beste en slechtste soldeerverbinding, en je drie zinnen over het solderen</td><td>Denkvraag 1.4, als die in de les niet meer lukte</td></tr>
-          <tr><td>Exitkaart (opdracht 6)</td><td><strong>Deel A van les 2</strong> (ongeveer 45 minuten): werkblad Frencken, lezen, voorspellen, je vragen afmaken en met je duo een focus kiezen</td></tr>
+          <tr><td>Exitkaart (opdracht 6)</td><td><strong>Deel A van les 2, thuis</strong> (ongeveer 25 minuten): het werkblad Frencken. De rest van deel A doe je in les 2, vóór vertrek</td></tr>
         </tbody>
       </table></div>
 
@@ -1050,7 +1053,7 @@
         <li><label><input type="checkbox" data-check="l01-5"><span>je hebt je aantekeningen van de rondleiding in je logboek gezet, op de pagina van deelvraag 1: elk beroep, elke machine en elke werkplaatsregel op een eigen regel in de bewijstabel, plus wat je aansprak en waarom (opdracht 6, stap 5);</span></label></li>
         <li><label><input type="checkbox" data-check="l01-6"><span>denkvraag 1.2 is beantwoord;</span></label></li>
         <li><label><input type="checkbox" data-check="l01-7"><span>je hebt minstens twee vragen voor Frencken, met de deelvraag erachter en wat je hoopt te weten te komen (opdracht 6, stap 6);</span></label></li>
-        <li><label><input type="checkbox" data-check="l01-8"><span>je hebt <strong>deel A van les 2</strong> gedaan (Vóór het bezoek, ongeveer 45 minuten): het werkblad Frencken ingevuld, A5 en A6 gelezen, je voorspellingen bij denkvraag 2.3 en 2.1a opgeschreven, je vragen afgemaakt volgens les 2, opdracht 2 (deelvraag + wat je hoopt te weten te komen), en met je duo een focusonderdeel gekozen.</span></label></li>
+        <li><label><input type="checkbox" data-check="l01-8"><span>je hebt <strong>het thuisdeel van les 2 (deel A)</strong> gedaan (ongeveer 25 minuten): het werkblad Frencken ingevuld en ingeleverd. Lezen, voorspellen, je vragen afmaken en je focusonderdeel kiezen doe je in les 2, vóór vertrek.</span></label></li>
       </ul>
     </div>
   </section>
@@ -1095,7 +1098,8 @@
       <div class="scroll"><table>
         <thead><tr><th style="width:18%">Tijd</th><th>Wat</th></tr></thead>
         <tbody>
-          <tr><td class="mono">Vóór 8 december</td><td>Thuis voorbereiden (deel A, ongeveer 45 minuten)</td></tr>
+          <tr><td class="mono">Vóór 8 december</td><td>Thuis: werkblad Frencken (deel A thuis, ongeveer 25 minuten)</td></tr>
+          <tr><td class="mono">Vóór vertrek</td><td>In de les: deel A in de les (ongeveer 30 minuten) <span class="open">[docent vult in: verzamelen en vertrek]</span></td></tr>
           <tr><td class="mono">13:30</td><td>Wie is Frencken en wat maken ze?</td></tr>
           <tr><td class="mono">13:45</td><td>Presentatie door twee hbo-studenten</td></tr>
           <tr><td class="mono">14:00</td><td>Groep 1: rondleiding productiehal DB12 boven · Groep 2: rondleiding Engineering Lab</td></tr>
@@ -1109,18 +1113,21 @@
       </table></div>
       <p>In welke groep je zit, hoor je van je docent <span class="open">[docent deelt in]</span>.</p>
 
-      <p>De les heeft drie delen:</p>
+      <p>De les heeft drie delen. Deel A doe je in twee stukken:</p>
       <div class="scroll"><table>
         <thead><tr><th style="width:26%">Deel</th><th style="width:30%">Wanneer</th><th>Wat</th></tr></thead>
         <tbody>
-          <tr><td><strong>A · Vóór het bezoek</strong></td><td>Thuis, vóór 8 december</td><td>Lezen, voorspellen, vragen voorbereiden</td></tr>
+          <tr><td><strong>A · Vóór het bezoek, thuis</strong></td><td>Thuis, vóór 8 december, ongeveer 25 minuten</td><td>Werkblad Frencken</td></tr>
+          <tr><td><strong>A · Vóór het bezoek, in de les</strong></td><td>8 december, in de les vóór vertrek, ongeveer 30 minuten</td><td>Lezen, voorspellen, vragen afmaken, focusonderdeel kiezen</td></tr>
           <tr><td><strong>B · Tijdens het bezoek</strong></td><td>8 december</td><td>Kijken, luisteren, vragen stellen, steekwoorden op je kijkkaart</td></tr>
           <tr><td><strong>C · Na het bezoek</strong></td><td>Thuis, vóór les 3 (15 december), ongeveer 45 minuten</td><td>Uitwerken in je logboek, voorspelling bijstellen, exitkaart op papier</td></tr>
         </tbody>
       </table></div>
 
-      <h3 class="kop" id="les-02-deel-a">Deel A · Vóór het bezoek (thuis, ongeveer 45 minuten)</h3>
     </div>
+
+    <div class="houd-samen">
+    <div class="prose"><h3 class="kop" id="les-02-deel-a">Deel A · Vóór het bezoek, thuis (vóór 8 december, ongeveer 25 minuten)</h3></div>
 
     <!-- Opdracht 1 -->
     <div class="les" id="les-02-opdracht-1">
@@ -1128,6 +1135,31 @@
       <div class="les-body">
         <ol>
           <li>Maak het <strong>werkblad Frencken</strong>: <a href="werkbladen/werkblad-frencken.html">online invullen</a> (de vakken groeien mee met je antwoord) of de <a href="werkbladen/Werkblad%20Frencken%20-%20leerlingen%20(invulbaar).pdf">versie op papier</a> (ongeveer 25 minuten). Je zoekt op de website van Frencken op wat het bedrijf maakt, voor welke markten, waar het zit en welke diensten het levert, van idee tot product. Vul het in op de computer of print het, en lever het in zoals je docent aangeeft. Zo weet je bij het bezoek al wat je gaat zien.</li>
+        </ol>
+        <p>Stap 2 en 3 doe je in de les, vóór vertrek (deel A in de les).</p>
+      </div>
+    </div>
+    </div>
+
+    <div class="prose">
+      <h3 class="kop" id="les-02-deel-a-les">Deel A · Vóór het bezoek, in de les (vóór vertrek, ongeveer 30 minuten)</h3>
+      <p>Je doet de rest van opdracht 1 en heel opdracht 2. Is er bij jou op school geen tijd vóór vertrek, dan doe je dit deel ook thuis.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Wat</th><th style="width:18%">Tijd</th></tr></thead>
+        <tbody>
+          <tr><td>A5 en A6 lezen (opdracht 1, stap 2)</td><td class="mono">10 minuten</td></tr>
+          <tr><td>Denkvraag 2.3 en 2.1a als voorspelling (opdracht 1, stap 3)</td><td class="mono">7 minuten</td></tr>
+          <tr><td>Je vragen afmaken (opdracht 2, stap 1 t/m 5)</td><td class="mono">8 minuten</td></tr>
+          <tr><td>Met je duo je focusonderdeel kiezen (opdracht 2, stap 6)</td><td class="mono">4 minuten</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- Opdracht 1, vervolg -->
+    <div class="les" id="les-02-opdracht-1-vervolg">
+      <div class="les-head"><span class="les-nr">OPDRACHT 1</span><h3>Lees en voorspel (vervolg)</h3></div>
+      <div class="les-body">
+        <ol start="2">
           <li>Lees in <em>Achtergrond &amp; vakkennis</em> sectie <a href="#a5"><strong>A5 Wat doet een precisie-maakbedrijf?</strong></a> en <a href="#a6"><strong>A6 Tolerantie</strong></a>. Dan weet je waar je bij Frencken op moet letten.</li>
           <li>Beantwoord <strong>denkvraag 2.3</strong> en <strong>denkvraag 2.1a</strong> als voorspelling. <strong>Open de voorbeeldantwoorden nog niet.</strong> Dat doe je pas na het bezoek (deel C). Een voorspelling mag fout zijn. Weet je het niet zeker, schrijf dan op wat je denkt: in deel C zie je wat je erbij geleerd hebt.</li>
         </ol>
@@ -1312,9 +1344,12 @@
       </div>
 
       <h3 class="kop" id="les-02-klaar-wanneer">Klaar wanneer</h3>
-      <div class="check-kop">Vóór het bezoek (deel A)</div>
+      <div class="check-kop">Vóór het bezoek, thuis (deel A)</div>
       <ul class="check">
-        <li><label><input type="checkbox" data-check="l02-13"><span>je hebt het werkblad Frencken ingevuld en ingeleverd;</span></label></li>
+        <li><label><input type="checkbox" data-check="l02-13"><span>je hebt het werkblad Frencken ingevuld en ingeleverd.</span></label></li>
+      </ul>
+      <div class="check-kop">Vóór het bezoek, in de les vóór vertrek (deel A)</div>
+      <ul class="check">
         <li><label><input type="checkbox" data-check="l02-1"><span>je hebt A5 en A6 gelezen;</span></label></li>
         <li><label><input type="checkbox" data-check="l02-2"><span>je hebt denkvraag 2.3 en 2.1a als voorspelling beantwoord;</span></label></li>
         <li><label><input type="checkbox" data-check="l02-3"><span>je hebt minstens twee open vragen, met bij elke vraag de deelvraag en wat je hoopt te weten te komen;</span></label></li>
@@ -1697,14 +1732,7 @@
       <tr><td>Rondleiding uitgewerkt bij deelvraag 1: drie beroepen of opleidingen (wat doen die mensen, en wat moeten ze daarvoor kunnen?), twee machines of technieken, twee werkplaatsregels en wat me aansprak. Elk punt als eigen regel: Bewijs · Bron · Wat zegt dit</td><td>☐</td></tr>
       <tr><td>Denkvraag 1.2 beantwoord</td><td>☐</td></tr>
       <tr><td>Minstens twee vragen voor Frencken, met de deelvraag erachter (opdracht 6)</td><td>☐</td></tr>
-      <tr class="tussenkop"><td>Deel A van les 2 gedaan (Vóór het bezoek, ongeveer 45 minuten):</td><td></td></tr>
-      <tr><td>· Werkblad Frencken ingevuld en ingeleverd</td><td>☐</td></tr>
-      <tr><td>· A5 en A6 gelezen</td><td>☐</td></tr>
-      <tr><td>· Denkvraag 2.3 en 2.1a beantwoord als voorspelling (voorbeeldantwoord nog dicht)</td><td>☐</td></tr>
-      <tr><td>· Minstens twee <strong>open</strong> vragen voor Frencken (wie, wat, waarom, hoe, wanneer): minstens één over de mensen (opleiding, werk) en één over de techniek (hoe maken of meten ze iets)</td><td>☐</td></tr>
-      <tr><td>· Achter elke vraag: bij welke deelvraag hij hoort en wat ik hoop te weten te komen</td><td>☐</td></tr>
-      <tr><td>· Met mijn duo afgesproken wie welke vraag stelt</td><td>☐</td></tr>
-      <tr><td>· Met mijn duo een focusonderdeel gekozen, en in mijn logboek waarom</td><td>☐</td></tr>
+      <tr><td><strong>Thuisdeel van les 2 gedaan (deel A, ongeveer 25 minuten):</strong> werkblad Frencken ingevuld en ingeleverd. <em>De rest van deel A doe je in les 2, vóór vertrek: zie lijst A bij les 2.</em></td><td>☐</td></tr>
       </tbody></table></div>
 
       <h4>Levert bewijs voor</h4>
@@ -1712,7 +1740,7 @@
       <ul class="patroon">
         <li>A, B → <b>2a Vakmanschap — soldeerwerk</b> · LD 5 (alleen als oefening: zo leer je wat er in les 7 aan de drone wordt beoordeeld; de oefenprint zelf telt niet mee voor je cijfer).</li>
         <li>C → <b>2a Soldeerwerk</b> en <b>3 Werkende drone</b> · LD 6 en LD 7: de werkregel "eerst controleren, dan pas spanning erop" komt terug bij de doormeting in les 7 en de bench test in les 8.</li>
-        <li>D → <b>4 Logboek</b> · LD 9: moment 1 (eerste gok bij alle zes) en het begin van moment 2 (deelvraag 1). De beroepen uit de rondleiding en de drie zinnen zijn ook het eerste bewijs voor <b>LD 1</b>, dat in <b>5 Presentatie</b> wordt beoordeeld. Deel A van les 2 bereidt moment 2 voor: je voorspellingen stel je na het bezoek bij (deel C van les 2).</li>
+        <li>D → <b>4 Logboek</b> · LD 9: moment 1 (eerste gok bij alle zes) en het begin van moment 2 (deelvraag 1). De beroepen uit de rondleiding en de drie zinnen zijn ook het eerste bewijs voor <b>LD 1</b>, dat in <b>5 Presentatie</b> wordt beoordeeld. Deel A van les 2 (werkblad thuis, de rest in de les vóór vertrek) bereidt moment 2 voor: je voorspellingen stel je na het bezoek bij (deel C van les 2).</li>
       </ul>
     </div>
     <!-- ─── FORMATIEF LES 01 EINDE ─── -->
@@ -1721,12 +1749,12 @@
     <div class="formatief" id="formatief-les-02">
       <div class="les-head key"><span class="les-nr">LES 2</span><h3>Formatief — les 2 · Excursie Frencken</h3></div>
 
-      <h4>A. Kijkkaart en vragen <em>(deel A en B; sluit aan op "Klaar wanneer" van les 2. "Vóór het bezoek" is hetzelfde als het thuisdeel van lijst D bij les 1: daar al afgevinkt, dan hier ook.)</em></h4>
+      <h4>A. Kijkkaart en vragen <em>(deel A en B; sluit aan op "Klaar wanneer" van les 2. Het werkblad (thuis) heb je bij lijst D van les 1 al afgevinkt; de rest van deel A doe je in de les, vóór vertrek.)</em></h4>
 
       <div class="scroll"><table class="vink">
       <thead><tr><th>Vóór het bezoek</th><th>☐</th></tr></thead><tbody>
-      <tr><td>Werkblad Frencken ingevuld en ingeleverd</td><td>☐</td></tr>
-      <tr><td>A5 en A6 gelezen</td><td>☐</td></tr>
+      <tr><td><em>Thuis:</em> werkblad Frencken ingevuld en ingeleverd</td><td>☐</td></tr>
+      <tr><td><em>In de les, vóór vertrek:</em> A5 en A6 gelezen</td><td>☐</td></tr>
       <tr><td>Denkvraag 2.3 en 2.1a beantwoord als voorspelling (voorbeeldantwoord nog dicht)</td><td>☐</td></tr>
       <tr><td>Minstens twee <strong>open</strong> vragen voor Frencken (wie, wat, waarom, hoe, wanneer): minstens één over de mensen (opleiding, werk) en één over de techniek (hoe maken of meten ze iets)</td><td>☐</td></tr>
       <tr><td>Achter elke vraag: bij welke deelvraag hij hoort en wat ik hoop te weten te komen</td><td>☐</td></tr>
