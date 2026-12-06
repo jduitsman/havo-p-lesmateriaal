@@ -44,13 +44,19 @@ def samenvatting_uit(md: Path) -> str:
 
 
 def bestanden_van(map_: Path) -> list[tuple[str, str, str]]:
-    """Alleen het hoofddocument — dat linkt vanuit zichzelf al door naar
-    alle opdrachtbladen, het logboek en het protocol. Geen losse knoppen
-    ernaast, dat is dubbelop."""
+    """Het hoofddocument, plus een knop naar het logboek als het project er
+    een heeft. Opdrachtbladen en protocol krijgen geen losse knop: het
+    hoofddocument linkt daar zelf al naar."""
     hoofdbestand = map_ / f"{map_.name}.html"
+    uit = []
     if hoofdbestand.exists():
-        return [("Open het project", hoofdbestand.relative_to(ROOT).as_posix(), "html")]
-    return []
+        uit.append(("Open het project", hoofdbestand.relative_to(ROOT).as_posix(), "html"))
+    # Uitzondering: een online logboek dat leerlingen elke week openen krijgt
+    # een eigen knop, zodat ze het direct kunnen openen en als bladwijzer bewaren.
+    logboek = map_ / "logboek.html"
+    if logboek.exists():
+        uit.append(("Open je logboek", logboek.relative_to(ROOT).as_posix(), "html"))
+    return uit
 
 
 def projecten() -> list[dict]:
