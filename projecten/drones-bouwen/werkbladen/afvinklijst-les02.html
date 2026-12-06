@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afvinklijst les 2 — Drone bouwen · HAVO-P</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @page{size:A4 portrait;margin:11.3mm;}
+  :root{--w:148mm;--h:210mm;--m:8mm;}
+
+  :root{--board:#b9b1a1;--sheet:#fbfaf7;--ink:#22262b;--steel:#767e87;--blue:#1e5f8c;--red:#c43b2e;--amber:#b07a12;--line:#d7d3ca;--grid:rgba(30,95,140,.07);--regel:#bdb7ab;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--board);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Archivo',system-ui,sans-serif;font-weight:700;margin:0;line-height:1.1;}
+  p{margin:0 0 2mm;}
+  .blad{width:var(--w);min-height:var(--h);margin:8mm auto;background:#fff;padding:var(--m);box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative;display:flex;flex-direction:column;}
+  .kop{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:3mm;}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:6.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);}
+  .kop h1{font-size:15pt;text-transform:uppercase;letter-spacing:-.01em;}
+  .tag{font-family:'Space Mono',monospace;font-weight:700;font-size:6.5pt;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--blue);padding:1mm 2mm;white-space:nowrap;}
+  .tag.rood{background:var(--red);}
+  .velden{display:grid;gap:0;border:1px solid var(--line);border-top:none;margin:-3mm 0 3mm;}
+  .velden div{padding:1.2mm 2mm;border-right:1px solid var(--line);min-height:9mm;}
+  .velden div:last-child{border-right:none;}
+  .velden dt,.lbl{font-family:'Space Mono',monospace;font-size:5.8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);display:block;}
+  .instr{font-size:8.5pt;line-height:1.35;margin-bottom:2.5mm;}
+  table{border-collapse:collapse;width:100%;}
+  th{background:var(--ink);color:#fff;font-family:'Archivo',sans-serif;font-weight:600;font-size:6.5pt;letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:1.4mm 1.8mm;}
+  td{border:1px solid var(--line);vertical-align:top;padding:1.4mm 1.8mm;font-size:8pt;line-height:1.3;}
+  td.onderdeel{background:#f4f2ec;}
+  td.onderdeel b{font-family:'Archivo',sans-serif;font-size:8.5pt;display:block;margin-bottom:.8mm;}
+  td.onderdeel i{color:#3c434a;font-size:7.4pt;}
+  .vak{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid var(--blue);vertical-align:-0.6mm;background:#fff;}
+  td.c{text-align:center;vertical-align:middle;}
+  .regels{background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--r) - .25mm),var(--regel) calc(var(--r) - .25mm),var(--regel) var(--r));}
+  .sec{font-family:'Archivo',sans-serif;font-weight:700;font-size:8.5pt;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);margin:3mm 0 1.5mm;}
+  .sec.rood{color:var(--red);}
+  .werkregel{background:var(--ink);color:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:7.5pt;padding:1.8mm 3mm;margin:2mm 0;}
+  .werkregel span{color:#8fc4e6;}
+  .knip{border-top:1.5px dashed var(--steel);margin:4mm 0 0;padding-top:3mm;position:relative;}
+  .knip::before{content:"✂ knip af en lever in";position:absolute;top:-2.3mm;left:4mm;background:#fff;padding:0 2mm;font-family:'Space Mono',monospace;font-size:6pt;color:var(--steel);letter-spacing:.08em;}
+  .exit{border:1.5px solid var(--red);padding:2.5mm 3mm;}
+  .exit h2{font-size:9.5pt;text-transform:uppercase;color:var(--red);margin-bottom:1.5mm;}
+  .exit ol{margin:0;padding-left:4.5mm;font-size:8.2pt;line-height:1.3;}
+  .exit li{margin-bottom:1.2mm;}
+  .schaal{display:flex;gap:2mm;margin-top:1mm;font-family:'Space Mono',monospace;font-size:7pt;align-items:center;}
+  .schaal span.b{display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border:1.2px solid var(--ink);}
+  .voet{margin-top:auto;padding-top:2mm;display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:5.8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);}
+  .knoppen{position:fixed;right:14px;top:14px;display:flex;gap:8px;z-index:9;}
+  .knoppen button{font-family:'Archivo',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;border:none;padding:11px 16px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);}
+  .knoppen button:hover{background:var(--blue);}
+  [contenteditable]{outline:none;}
+  [contenteditable]:focus{background-color:rgba(30,95,140,.05);}
+  @media print{
+    body{background:#fff;}
+    .blad{margin:0;box-shadow:none;width:auto;min-height:calc(var(--h) - 2*var(--m) - 1.5mm);padding:0;break-after:page;}
+    .blad:last-child{break-after:auto;}
+    .knoppen{display:none!important;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    [contenteditable]:focus{background:none;}
+  }
+
+
+
+  /* A4 staand: A5-opmaak 1,414x vergroot, net als de kijkkaart */
+  .blad{zoom:1.4142;}
+  .deel{margin:2.6mm 0 0;}
+  .deel h2{display:flex;justify-content:space-between;align-items:baseline;gap:3mm;font-size:9pt;text-transform:uppercase;letter-spacing:.04em;color:var(--blue);border-bottom:1.2px solid var(--blue);padding-bottom:.8mm;margin-bottom:1.2mm;}
+  .deel h2 small{font-family:'Space Mono',monospace;font-weight:400;font-size:6pt;letter-spacing:.08em;color:var(--steel);text-transform:uppercase;}
+  .deel.rood h2{color:var(--red);border-color:var(--red);}
+  ul.af{list-style:none;margin:0;padding:0;}
+  ul.af li{display:grid;grid-template-columns:5mm 1fr;align-items:start;padding:1.15mm 0;border-bottom:1px dotted var(--line);font-size:8.2pt;line-height:1.32;}
+  ul.af li .vak{margin-top:.2mm;}
+  ul.af li em{color:#3c434a;}
+  table.tijd td{font-size:8pt;line-height:1.3;padding:1.1mm 1.6mm;}
+  table.tijd td.t{width:11mm;font-family:'Space Mono',monospace;font-weight:700;color:var(--blue);white-space:nowrap;}
+  table.tijd td.c{width:6mm;}
+  table.tijd td.wat b{font-family:'Archivo',sans-serif;}
+  .tip{border:1px solid var(--blue);border-left:4px solid var(--blue);background:#eef4f8;padding:1.4mm 2.4mm;font-size:7.8pt;line-height:1.32;margin-top:2mm;}
+  .tip b{font-family:'Archivo',sans-serif;}
+
+</style>
+</head>
+<body>
+<div class="knoppen"><button onclick="window.print()">↓ Afdrukken / PDF</button></div>
+
+<div class="blad">
+  <div class="kop">
+    <div><div class="eyebrow">Drone bouwen · HAVO-P Profielproject · havo 4 · les 2</div><h1>Afvinklijst les 2 · Frencken</h1></div>
+    <span class="tag">di 8 december</span>
+  </div>
+  <dl class="velden" style="grid-template-columns:2fr 1.3fr .9fr"><div><dt>Naam</dt></div><div><dt>Duo-partner</dt></div><div><dt>Groep</dt><span style="font-size:8pt">1 &nbsp;/&nbsp; 2</span></div></dl>
+  <p class="instr">Les 2 heeft drie delen: thuis voorbereiden, het bezoek en thuis uitwerken. Zet een kruisje zodra iets af is. De uitleg staat op de leerlingpagina bij les 2.</p>
+  <div class="deel"><h2>A · Vóór het bezoek<small>thuis · ongeveer 45 min · vóór di 8 december</small></h2><ul class="af"><li><span class="vak"></span><span>Het <b>werkblad Frencken</b> is ingevuld (online of op papier, ongeveer 25 min) en ingeleverd.</span></li><li><span class="vak"></span><span>Je hebt <b>A5</b> (precisie-maakbedrijf) en <b>A6</b> (tolerantie) gelezen.</span></li><li><span class="vak"></span><span>Je hebt <b>denkvraag 2.3 en 2.1a</b> als voorspelling beantwoord. <em>Voorbeeldantwoorden nog niet openen. Een voorspelling mag fout zijn.</em></span></li><li><span class="vak"></span><span>Je hebt minstens <b>twee open vragen</b>, met bij elke vraag de deelvraag en wat je hoopt te weten te komen.</span></li><li><span class="vak"></span><span>Je hebt met je duo een <b>focusonderdeel</b> gekozen en in je logboek gezet waarom (opdracht 2, stap 6).</span></li></ul></div>
+  <div class="deel"><h2>B · Tijdens het bezoek<small>di 8 december · Frencken</small></h2><table class="tijd"><tbody><tr><td class="c"><span class="vak"></span></td><td class="t">vooraf</td><td class="wat"><b>Klaar voor vertrek:</b> kijkkaart, pen en klembord mee. Dichte, platte schoenen, lang haar in een staart.</td></tr><tr><td class="c"><span class="vak"></span></td><td class="t">13:30</td><td class="wat"><b>Introductie</b>: wat maakt Frencken, en voor wie? Eén regel op je kijkkaart.</td></tr><tr><td class="c"><span class="vak"></span></td><td class="t">13:45</td><td class="wat"><b>Hbo-studenten</b>: welke opleiding doen ze, en wat doen ze bij Frencken? Op je kijkkaart.</td></tr><tr><td class="c"><span class="vak"></span></td><td class="t">14:00</td><td class="wat"><b>Rondleiding 1</b> · groep 1: productiehal DB12 · groep 2: Engineering Lab. Eén regel op je kijkkaart.</td></tr><tr><td class="c"><span class="vak"></span></td><td class="t">14:15</td><td class="wat"><b>Wissel</b> naar het andere onderdeel. Eén regel op je kijkkaart.</td></tr><tr><td class="c"><span class="vak"></span></td><td class="t">14:30</td><td class="wat"><b>Wandelen naar H16.</b> Blijf bij je groep.</td></tr><tr><td class="c"><span class="vak"></span></td><td class="t">14:45</td><td class="wat"><b>Rondleiding 2</b> · groep 1: machinefabriek · groep 2: Trial Day. Eén regel op je kijkkaart.</td></tr><tr><td class="c"><span class="vak"></span></td><td class="t">15:15</td><td class="wat"><b>Wissel</b> naar het andere onderdeel. Eén regel op je kijkkaart.</td></tr><tr><td class="c"><span class="vak"></span></td><td class="t">15:45</td><td class="wat"><b>Afsluiting.</b> Je hebt minstens <b>één vraag zelf gesteld</b> en het antwoord en de functie van wie antwoordde genoteerd (geen naam).</td></tr></tbody></table><div class="tip"><b>Tip.</b> Durf je je vraag niet in de groep te stellen? Doe het bij een wissel, als je naast de begeleider loopt. Zegt iemand "heel precies"? Vraag: <i>hoeveel mag het afwijken?</i> Zet dat getal op je kijkkaart.</div></div>
+
+  <div class="voet"><span>Afvinklijst les 2 · kant 1 van 2</span><span>Omdraaien: na het bezoek →</span></div>
+</div>
+
+<div class="blad">
+  <div class="kop">
+    <div><div class="eyebrow">Drone bouwen · HAVO-P Profielproject · havo 4 · les 2</div><h1>Na het bezoek</h1></div>
+    <span class="tag">kant 2</span>
+  </div>
+  <p class="instr" style="margin-top:3mm">Dit doe je thuis, vóór les 3. Alles aangekruist? Dan ben je klaar met les 2.</p>
+  <div class="deel"><h2>C · Na het bezoek<small>thuis · ongeveer 45 min · vóór di 15 december</small></h2><ul class="af"><li><span class="vak"></span><span>Er staat een <b>foto van je kijkkaart</b> in je logboek (les 2, opdracht 3). Overtypen hoeft niet.</span></li><li><span class="vak"></span><span>Je steekwoorden staan als regels in de <b>bewijstabellen</b> van deelvraag 1, 2 en 5, met schetsen of foto's.</span></li><li><span class="vak"></span><span>Bij elke vraag staat of het antwoord <b>bruikbaar</b> was.</span></li><li><span class="vak"></span><span>Je hebt <b>denkvraag 2.1b en 2.2</b> beantwoord en je voorspellingen vergeleken met de voorbeeldantwoorden.</span></li><li><span class="vak"></span><span>Je <b>drie zinnen</b> over wat je wel en niet aanspreekt staan in je logboek.</span></li><li><span class="vak"></span><span>Je <b>gok</b> bij deelvraag 1, 2 en 5 is bijgesteld, met datum.</span></li><li><span class="vak"></span><span>Je <b>exitkaart</b> is op papier ingevuld en ligt klaar om af te geven.</span></li><li><span class="vak"></span><span>Je neemt je uitwerking en je <b>kijkkaart</b> mee naar les 3.</span></li></ul></div>
+  <div class="voet"><span>Afvinklijst les 2 · kant 2 van 2</span><span>HAVO-P Profielproject · havo 4</span></div>
+</div>
+</body>
+</html>
