@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mijn logboek — Drone bouwen · HAVO-P Profielproject</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board:#b9b1a1;      /* werkbank */
+    --sheet:#fbfaf7;      /* tekenblad */
+    --ink:#22262b;        /* grafiet */
+    --steel:#767e87;      /* maatlijnen, bijschrift */
+    --blue:#1e5f8c;       /* blauwdruk: de constructie */
+    --red:#c43b2e;        /* machinerood: de waarschuwing */
+    --amber:#b07a12;      /* veiligheid */
+    --line:#d7d3ca;
+    --grid:rgba(30,95,140,.07);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--board);
+    color:var(--ink);
+    font-family:'Source Serif 4',Georgia,serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Het blad ---------- */
+  .sheet{
+    max-width:1040px;
+    margin:22px auto 40px;
+    background:var(--sheet);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                     linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px;
+    border:1px solid #8f8778;
+    box-shadow:0 14px 40px rgba(0,0,0,.22);
+    padding:14px;
+  }
+  .frame{border:1px solid var(--steel);padding:0 clamp(16px,4vw,40px) 40px;}
+
+  h1,h2,h3,h4{font-family:'Archivo',system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0;}
+  p{margin:0 0 .8em;}
+  p:last-child{margin-bottom:0;}
+  strong{font-weight:600;}
+  .mono{font-family:'Space Mono',ui-monospace,monospace;}
+  a{color:var(--blue);}
+  :focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+
+  /* ---------- Titelhoek ---------- */
+  .titleblock{margin:0 0 6px;}
+  .tb-top{
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+    border-bottom:2px solid var(--ink);padding:26px 0 14px;
+  }
+  .tb-eyebrow{
+    font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--blue);
+  }
+  .tb-top h1{font-size:clamp(1.7rem,4.6vw,3rem);letter-spacing:-.02em;text-transform:uppercase;}
+  .tb-top .tagline{font-size:1.02rem;color:var(--steel);font-style:italic;max-width:34ch;text-align:right;}
+  .tb-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    border:1px solid var(--line);border-top:none;
+  }
+  .tb-cell{padding:9px 12px;border-right:1px solid var(--line);}
+  .tb-cell:last-child{border-right:none;}
+  .tb-cell dt{
+    font-family:'Space Mono',monospace;font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--steel);margin-bottom:2px;
+  }
+  .tb-cell dd{margin:0;font-family:'Archivo',sans-serif;font-weight:600;font-size:.95rem;}
+
+  /* ---------- Signatuur: technische doorsnede (hero) ---------- */
+  .figuur{border:1px solid var(--steel);background:var(--sheet);margin:18px 0 4px;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px;
+    animation:fadeUp .7s cubic-bezier(.2,.7,.3,1) both;animation-delay:.12s;}
+  .figuur svg{display:block;width:100%;height:auto;}
+  .figuur .fig-txt{font-family:'Space Mono',monospace;fill:var(--steel);letter-spacing:.02em;}
+  .figuur figcaption{border-top:1px solid var(--line);padding:8px 14px;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);}
+  .figuur figcaption b{color:var(--blue);font-weight:700;}
+  @media (prefers-reduced-motion:reduce){.figuur{animation:none;}}
+
+  /* ---------- Bladindex (nav) ---------- */
+  nav.index{
+    position:sticky;top:0;z-index:30;
+    display:flex;flex-wrap:wrap;gap:0;
+    background:rgba(251,250,247,.94);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--ink);margin-bottom:34px;
+  }
+  nav.index a{
+    flex:1 1 auto;text-align:center;
+    font-family:'Archivo',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.03em;text-transform:uppercase;
+    color:var(--ink);text-decoration:none;padding:11px 10px;
+    border-right:1px solid var(--line);
+  }
+  nav.index a:last-child{border-right:none;}
+  nav.index a:hover{background:var(--blue);color:#fff;}
+  nav.index a.mark{color:var(--red);}
+  nav.index a.mark:hover{background:var(--red);color:#fff;}
+
+  /* ---------- Secties ---------- */
+  section{margin-bottom:46px;scroll-margin-top:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;}
+  .sec-head h2{font-size:1.5rem;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;}
+  .sec-head .rule{flex:1;height:1px;background:var(--line);}
+  .sec-head .code{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--steel);letter-spacing:.1em;white-space:nowrap;}
+  .lead{font-size:1.12rem;}
+  .prose{max-width:none;}
+  .prose h3{font-family:'Archivo',sans-serif;font-size:1.05rem;text-transform:uppercase;letter-spacing:.03em;color:var(--blue);margin:22px 0 6px;}
+
+  /* ---------- Denkstimulerende vraag — het signatuurkader ---------- */
+  .denkvraag{
+    position:relative;margin:22px 0;padding:16px 20px 16px 22px;
+    background:#eef4f8;border:1px solid var(--blue);border-left:6px solid var(--blue);
+  }
+  .denkvraag .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Space Mono',monospace;font-weight:700;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+    color:#fff;background:var(--blue);padding:4px 10px;margin-bottom:10px;
+  }
+  .denkvraag .badge .num{font-size:.74rem;}
+  .denkvraag .badge::before{content:"?";font-size:.9rem;line-height:1;}
+  .denkvraag p{font-family:'Archivo',sans-serif;font-weight:600;font-size:1.08rem;line-height:1.4;color:var(--ink);margin:0;}
+
+  /* ---------- Leerdoelen ---------- */
+  ol.doelen{list-style:none;margin:0;padding:0;counter-reset:d;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 30px;}
+  ol.doelen li{
+    counter-increment:d;position:relative;padding:10px 0 10px 40px;border-bottom:1px dotted var(--line);
+  }
+  ol.doelen li::before{
+    content:counter(d,decimal-leading-zero);position:absolute;left:0;top:12px;
+    font-family:'Space Mono',monospace;font-size:.76rem;font-weight:700;color:var(--blue);
+  }
+  ol.doelen li strong{font-family:'Archivo',sans-serif;font-weight:600;}
+
+  /* ---------- Deelvragen ---------- */
+  ol.deelvragen{list-style:none;margin:0;padding:0;counter-reset:v;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);}
+  ol.deelvragen li{counter-increment:v;background:var(--sheet);padding:14px 18px 14px 46px;font-size:1.04rem;position:relative;}
+  ol.deelvragen li::before{content:counter(v);position:absolute;left:16px;top:15px;font-family:'Space Mono',monospace;font-weight:700;font-size:.8rem;color:var(--red);}
+  ol.deelvragen li b{font-family:'Archivo',sans-serif;font-weight:700;color:var(--blue);}
+
+  /* ---------- Tabellen ---------- */
+  .scroll{overflow-x:auto;border:1px solid var(--line);}
+  table{border-collapse:collapse;width:100%;background:var(--sheet);font-size:.9rem;}
+  table.wide{min-width:820px;}
+  th,td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line);}
+  th:last-child,td:last-child{border-right:none;}
+  thead th{
+    background:var(--ink);color:#fff;
+    font-family:'Archivo',sans-serif;font-weight:600;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;
+  }
+  tbody tr:nth-child(even) td{background:rgba(30,95,140,.03);}
+  td .num{font-family:'Space Mono',monospace;font-weight:700;color:var(--blue);}
+  td.mono,.mono td{font-family:'Space Mono',monospace;}
+  .dl-badge{font-family:'Space Mono',monospace;font-weight:700;font-size:.72rem;color:var(--red);white-space:nowrap;}
+
+  /* ---------- Planning: lessen ---------- */
+  .les{border:1px solid var(--line);margin-bottom:14px;background:var(--sheet);}
+  .les-head{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:10px 16px;background:#f4f2ec;}
+  .les-nr{font-family:'Space Mono',monospace;font-weight:700;font-size:.78rem;color:#fff;background:var(--blue);padding:3px 8px;letter-spacing:.06em;white-space:nowrap;}
+  .les-head.key .les-nr{background:var(--red);}
+  .les-head h3{font-size:1.12rem;flex:1;}
+  .les-body{padding:14px 16px 16px;}
+  .les-body p{font-size:.98rem;}
+  .les-dl{
+    display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 12px;
+    border-left:3px solid var(--red);background:#faf1f0;
+  }
+  .les-dl .lbl{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);}
+  .les-dl .val{font-family:'Archivo',sans-serif;font-weight:700;font-size:.92rem;}
+  .tussen{
+    display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:8px 16px;
+    border:1px dashed var(--steel);background:#f4f2ec;
+    font-family:'Space Mono',monospace;font-size:.78rem;color:#3c434a;
+  }
+  .tussen b{font-family:'Space Mono',monospace;font-weight:700;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);white-space:nowrap;}
+  .callout{
+    margin:18px 0;padding:14px 18px;border:1px solid var(--red);border-left:5px solid var(--red);background:#faf1f0;
+    font-size:.98rem;
+  }
+  .callout b{font-family:'Archivo',sans-serif;font-weight:700;}
+
+  /* ---------- Twee kolommen (mag wel / mag niet, mat) ---------- */
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .box{border:1px solid var(--line);padding:16px;background:var(--sheet);}
+  .box h3{font-size:1rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;}
+  .box ul{list-style:none;margin:0;padding:0;}
+  .box li{padding:5px 0 5px 18px;position:relative;font-size:.97rem;}
+  .box li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:1px;background:var(--steel);}
+  .box.wel{border-left:5px solid var(--blue);}
+  .box.wel h3{color:var(--blue);}
+  .box.wel li::before{background:var(--blue);width:8px;height:8px;top:9px;border-radius:0;}
+  .box.niet{border-left:5px solid var(--red);}
+  .box.niet h3{color:var(--red);}
+  .box.niet li::before{content:"×";background:none;font-family:'Space Mono',monospace;font-weight:700;color:var(--red);top:4px;width:auto;}
+  .box b{font-family:'Archivo',sans-serif;font-weight:600;}
+  .veiligheid{border:1px solid var(--amber);border-left:5px solid var(--amber);background:#fdf8ec;}
+  .veiligheid h3{color:var(--amber);}
+  .veiligheid li::before{background:var(--amber);}
+  .veiligheid b{font-family:'Archivo',sans-serif;font-weight:700;}
+
+  /* ---------- Genummerde uitleg (redenen, patroon) ---------- */
+  ol.redenen{counter-reset:r;list-style:none;margin:14px 0;padding:0;}
+  ol.redenen li{counter-increment:r;position:relative;padding:8px 0 8px 40px;border-bottom:1px dotted var(--line);font-size:.98rem;}
+  ol.redenen li::before{content:counter(r);position:absolute;left:0;top:9px;font-family:'Space Mono',monospace;font-weight:700;font-size:.82rem;color:var(--blue);}
+  ul.patroon{list-style:none;margin:14px 0;padding:0;}
+  ul.patroon li{position:relative;padding:7px 0 7px 20px;border-bottom:1px dotted var(--line);font-size:.98rem;}
+  ul.patroon li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:9px;border:1.5px solid var(--blue);}
+  ul.patroon b{font-family:'Archivo',sans-serif;font-weight:600;}
+  .werkregel{
+    margin:16px 0;padding:12px 18px;background:var(--ink);color:var(--sheet);
+    font-family:'Space Mono',monospace;font-weight:700;font-size:.92rem;letter-spacing:.02em;
+  }
+  .werkregel span{color:#8fc4e6;}
+
+  /* ---------- Producten deliverables tabel: nummerkolom ---------- */
+  td.pnr{font-family:'Space Mono',monospace;font-weight:700;color:var(--blue);text-align:center;width:34px;}
+
+  /* ---------- Randvoorwaarden ---------- */
+  .rv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+
+  /* ---------- Rubric ---------- */
+  .part{
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+    padding:16px 0;margin:56px 0 26px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  }
+  .part h2{font-size:1.7rem;text-transform:uppercase;}
+  .part p{margin:0;font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);}
+  table.rubric{min-width:900px;}
+  table.rubric thead th{position:sticky;top:0;}
+  table.rubric tr td.crit{min-width:200px;background:#f4f2ec;}
+  td.crit strong{display:block;font-family:'Archivo',sans-serif;font-size:.95rem;margin-bottom:5px;}
+  td.crit .vraag{font-style:italic;font-size:.82rem;color:#3c434a;display:block;margin-bottom:8px;}
+  .chip{display:inline-block;font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:1px 6px;border:1px solid;}
+  .chip-prod{color:var(--blue);border-color:var(--blue);}
+  .chip-proc{color:var(--red);border-color:var(--red);}
+  .weging{display:block;margin-top:6px;font-family:'Space Mono',monospace;font-weight:700;font-size:.9rem;}
+  table.rubric tr td.n1{background:#faf1f0;} table.rubric tr td.n2{background:#fdf8ec;} table.rubric tr td.n3{background:#f1f5f2;} table.rubric tr td.n4{background:#eaf1f6;}
+  .weegtabel td.lvl-tot{font-family:'Archivo',sans-serif;font-weight:700;}
+  .lbl-proc{color:var(--red);} .lbl-prod{color:var(--blue);}
+  .niveau-legenda{display:flex;gap:0;flex-wrap:wrap;margin:0 0 16px;border:1px solid var(--line);}
+  .niveau-legenda span{flex:1;min-width:120px;padding:8px 12px;font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;border-right:1px solid var(--line);}
+  .niveau-legenda span:last-child{border-right:none;}
+  .niveau-legenda .l1{background:#faf1f0;color:var(--red);}
+  .niveau-legenda .l2{background:#fdf8ec;color:var(--amber);}
+  .niveau-legenda .l3{background:#f1f5f2;color:#2c7a4b;}
+  .niveau-legenda .l4{background:#eaf1f6;color:var(--blue);}
+  ol.tips{list-style:none;margin:0;padding:0;counter-reset:t;}
+  ol.tips li{counter-increment:t;position:relative;padding:12px 0 12px 44px;border-bottom:1px dotted var(--line);}
+  ol.tips li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:14px;font-family:'Space Mono',monospace;font-weight:700;font-size:.76rem;color:var(--red);}
+  ol.tips strong{font-family:'Archivo',sans-serif;}
+
+  /* ---------- Verantwoording eindtermen ---------- */
+  table.eindtermen{min-width:760px;}
+  table.eindtermen td.etnr{font-family:'Space Mono',monospace;font-weight:700;color:var(--blue);text-align:center;width:34px;}
+  table.eindtermen td.ettitel{min-width:150px;}
+  table.eindtermen td.ettitel strong{font-family:'Archivo',sans-serif;font-weight:600;}
+  tr.domein-rij td{background:#f4f2ec;font-family:'Archivo',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);}
+  .dek{display:inline-block;font-family:'Space Mono',monospace;font-weight:700;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;white-space:nowrap;border:1px solid;}
+  .dek-sterk{color:#2c7a4b;border-color:#2c7a4b;background:#f1f5f2;}
+  .dek-deels{color:var(--amber);border-color:var(--amber);background:#fdf8ec;}
+  .dek-niet{color:var(--red);border-color:var(--red);background:#faf1f0;}
+
+  /* ---------- Denkvraag: zelf antwoorden + reveal ---------- */
+  .zelf{margin:16px 0;padding:14px 16px;border:1px dashed var(--steel);background:#fbfaf6;}
+  .zelf label{display:block;font-family:'Archivo',sans-serif;font-weight:600;font-size:.92rem;margin-bottom:8px;color:var(--ink);}
+  .zelf-input{
+    width:100%;box-sizing:border-box;resize:vertical;min-height:78px;
+    font-family:'Source Serif 4',Georgia,serif;font-size:1rem;line-height:1.7;
+    padding:10px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);
+  }
+  .zelf-input:focus{outline:2px solid var(--blue);outline-offset:1px;}
+  .toon-btn{
+    margin-top:10px;
+    font-family:'Archivo',sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;
+    background:var(--blue);color:#fff;border:none;padding:10px 16px;cursor:pointer;
+  }
+  .toon-btn:hover{background:var(--ink);}
+  .antwoord{display:none;margin:12px 0;padding:2px 0 2px 14px;border-left:3px solid var(--blue);}
+  .antwoord::before{
+    content:"Voorbeeldantwoord";display:block;
+    font-family:'Space Mono',monospace;font-weight:700;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 8px;
+  }
+  .antwoord.open{display:block;}
+
+  /* ---------- PDF-knop ---------- */
+  .pdf{
+    position:fixed;right:20px;top:20px;z-index:50;
+    font-family:'Archivo',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--ink);color:#fff;border:none;padding:13px 20px;cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.3);
+  }
+  .pdf:hover{background:var(--blue);}
+  .pdf::before{content:"↓ ";}
+
+  /* ---------- Voet ---------- */
+  footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);}
+
+  /* ---------- Laadanimatie ---------- */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+  .titleblock,section,.part{animation:fadeUp .6s cubic-bezier(.2,.7,.3,1) both;}
+  section:nth-of-type(2){animation-delay:.05s;}
+  section:nth-of-type(3){animation-delay:.1s;}
+  @media (prefers-reduced-motion:reduce){
+    .titleblock,section,.part{animation:none;}
+  }
+
+  /* ---------- Responsief ---------- */
+  @media (max-width:820px){
+    .cols2,.rv-grid{grid-template-columns:1fr;}
+    .tb-top .tagline{text-align:left;}
+  }
+  @media (max-width:560px){
+    body{font-size:16px;}
+    .sheet{margin:0;border:none;padding:8px;}
+    .frame{padding:0 14px 28px;}
+    .sec-head .code{display:none;}
+    .part p{display:none;}
+    .pdf{right:10px;top:10px;padding:10px 14px;font-size:.7rem;}
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    @page{size:A4;margin:20mm 18mm;}
+    body{background:#fff!important;color:#000!important;font-size:11pt;line-height:1.5;}
+    .sheet{max-width:none;margin:0;padding:0;border:none;box-shadow:none;background:#fff;background-image:none;}
+    .frame{border:none;padding:0;}
+    .pdf,nav.index,.no-print,.toon-btn{display:none!important;}
+    .antwoord{display:none!important;}
+    .zelf{break-inside:avoid;}
+    .zelf-input{min-height:96px;}
+    .titleblock,section,.part{animation:none!important;}
+    .tb-top{padding-top:0;}
+    section{margin-bottom:22px;}
+    .les,.box,.scroll,.denkvraag,.callout,.werkregel,.les-dl,.tussen{break-inside:avoid;}
+    tr,td,th{break-inside:avoid;}
+    thead{display:table-header-group;}
+    h1,h2,h3,h4{break-after:avoid;}
+    .part{margin-top:24px;break-before:auto;}
+    thead th{position:static;}
+    /* tabellen passen op A4: geen scrollvak, geen vaste minimumbreedte */
+    .scroll{overflow:visible;}
+    /* rubric op A4: criterium als kop over de volle breedte, daaronder de 4 niveaus naast elkaar */
+    table.rubric{min-width:0;width:100%;background:none;}
+    .rubric-wrap{border:none;break-inside:auto;}
+    table.rubric,table.rubric tbody{display:block;}
+    table.rubric thead{display:none;}
+    table.rubric tr{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-bottom:10px;}
+    table.rubric td{padding:7px 8px;font-size:9.5pt;line-height:1.4;overflow-wrap:break-word;}
+    table.rubric tr td.crit{grid-column:1/-1;min-width:0;}
+    table.rubric td.crit .vraag{margin-bottom:4px;}
+    table.rubric td.crit .chip,table.rubric td.crit .weging{display:inline-block;margin:0 8px 0 0;}
+    table.rubric td.n1::before,table.rubric td.n2::before,table.rubric td.n3::before,table.rubric td.n4::before{
+      display:block;margin-bottom:4px;font-family:'Space Mono',monospace;font-size:7pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    }
+    table.rubric td.n1::before{content:"Onvoldoende";color:var(--red);}
+    table.rubric td.n2::before{content:"Voldoende";color:var(--amber);}
+    table.rubric td.n3::before{content:"Goed";color:#2c7a4b;}
+    table.rubric td.n4::before{content:"Uitstekend";color:var(--blue);}
+    a{color:#000;text-decoration:none;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     AANVULLINGEN LOGBOEK — zelfde variabelen, fonts en randen als het sjabloon
+     ══════════════════════════════════════════════════════════════════ */
+  .werkbalk{position:fixed;right:20px;top:20px;z-index:50;display:flex;flex-direction:column;gap:6px;align-items:flex-end;}
+  .werkbalk .pdf{position:static;}
+  .werkbalk .klein{font-family:'Archivo',sans-serif;font-weight:700;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;
+    background:#fff;color:var(--ink);border:1px solid var(--ink);padding:7px 11px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.18);}
+  .werkbalk .klein:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+  .werkbalk .klein.rood{color:var(--red);border-color:var(--red);}
+  .werkbalk .klein.rood:hover{background:var(--red);color:#fff;}
+  .werkbalk .status{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.06em;background:rgba(255,255,255,.9);padding:3px 7px;color:var(--ink);max-width:230px;text-align:right;}
+  .inhoud{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 30px;}
+  .inhoud a{display:block;background:var(--sheet);padding:12px 16px;text-decoration:none;color:var(--ink);font-family:'Archivo',sans-serif;font-weight:600;font-size:.95rem;}
+  .inhoud a span{display:block;font-family:'Space Mono',monospace;font-weight:700;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:2px;}
+  .inhoud a:hover{background:#eef4f8;}
+  .inhoud a.les span{color:var(--red);}
+  .uitleg-blok{border:1px solid var(--blue);border-left:5px solid var(--blue);background:#eef4f8;padding:14px 18px;font-size:.98rem;margin:0 0 26px;}
+  .uitleg-blok b{font-family:'Archivo',sans-serif;}
+  .voorblad-velden{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-top:none;background:#fff;}
+  .voorblad-velden .regel{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 12px;margin:0;}
+  .voorblad-velden .regel:nth-child(2n){border-right:none;}
+  .regel{display:block;}
+  .regel .lbl,.datum .lbl,.foto-kop .lbl{display:block;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);}
+  .regel input,.datum input{width:100%;border:none;border-bottom:1px solid var(--line);background:transparent;font-family:'Archivo',sans-serif;font-weight:600;font-size:1rem;padding:3px 0;color:var(--ink);}
+  .regel input:focus,.datum input:focus{outline:none;border-bottom:2px solid var(--blue);}
+  .keuze{display:flex;gap:18px;flex-wrap:wrap;padding-top:4px;font-size:.95rem;}
+  .keuze .vink{white-space:nowrap;}
+  .part{scroll-margin-top:58px;}
+  .lesblok{margin-top:40px;}
+  .lesblok-kop{display:flex;align-items:flex-start;gap:16px;border-top:2px solid var(--ink);padding-top:16px;}
+  .lesblok-kop .les-nr{font-size:.92rem;padding:6px 11px;margin-top:2px;background:var(--red);}
+  .lesblok-kop .kop-tekst{flex:1;}
+  .lesblok-kop h2{font-size:clamp(1.3rem,3vw,1.9rem);text-transform:uppercase;letter-spacing:-.01em;margin-top:6px;}
+  .naar-les{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.06em;white-space:nowrap;margin-top:8px;}
+  .lesblok .tb-grid{border-top:1px solid var(--line);margin:14px 0 22px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+  .les{scroll-margin-top:58px;}
+  .les-head .wanneer{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);text-align:right;}
+  .les-head.logboek .les-nr{background:var(--ink);}
+  .opdr{font-size:.98rem;}
+  .uitleg-regel{margin:12px 0 0;padding-top:8px;border-top:1px dotted var(--line);font-size:.9rem;}
+  a.uitleg{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.02em;white-space:nowrap;}
+  h4.sub{font-family:'Archivo',sans-serif;font-size:.9rem;text-transform:uppercase;letter-spacing:.04em;color:var(--blue);margin:22px 0 6px;display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;}
+  h4.sub a.uitleg{text-transform:none;font-weight:400;}
+  .veld{margin:12px 0;}
+  .veld > label,.veld .vlabel{display:block;font-family:'Archivo',sans-serif;font-weight:600;font-size:.93rem;margin-bottom:5px;}
+  .hint{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-style:italic;color:#4d555d;font-size:.9rem;}
+  textarea.vak{display:block;width:100%;resize:none;overflow:hidden;min-height:calc(var(--regels,2) * 1.7em + 18px);
+    font-family:'Source Serif 4',Georgia,serif;font-size:1rem;line-height:1.7;padding:8px 12px;
+    border:1px solid var(--line);border-left:3px solid var(--blue);background:#fff;color:var(--ink);}
+  textarea.vak:focus{outline:2px solid var(--blue);outline-offset:1px;}
+  textarea[data-vraag].vak{border-left-color:var(--red);}
+  .afdruk{display:none;}
+  .dv-tag{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.06em;text-transform:none;font-weight:400;opacity:.9;}
+  .dv-blok{margin:18px 0;}
+  .dv-blok .denkvraag{margin-bottom:0;}
+  .dv-voet{font-size:.86rem;color:#4d555d;margin:4px 0 0;}
+  .dv-pagina{border:1px solid var(--line);background:#fff;padding:18px 20px 8px;margin-bottom:26px;}
+  .dv-kop{display:flex;gap:14px;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px;}
+  .dv-nr{font-family:'Space Mono',monospace;font-weight:700;font-size:1.1rem;color:#fff;background:var(--red);padding:4px 11px;}
+  .dv-kop h3{font-size:1.2rem;line-height:1.3;margin-top:4px;}
+  .dv-kop h3 b{color:var(--blue);}
+  .stap{margin:16px 0;}
+  .stap-kop{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:6px;}
+  .stap-kop h4{font-family:'Archivo',sans-serif;font-size:.9rem;text-transform:uppercase;letter-spacing:.04em;}
+  .stap-kop .wanneer{font-size:.86rem;font-style:italic;color:#4d555d;flex:1;}
+  .datum{width:130px;}
+  .datum input{font-family:'Space Mono',monospace;font-size:.85rem;font-weight:400;}
+  table.dyn td,table.kijk td{padding:4px;}
+  table.dyn textarea.vak,table.kijk textarea.vak{border:none;border-left:3px solid var(--blue);font-size:.95rem;min-height:calc(var(--regels,2) * 1.6em + 14px);padding:6px 8px;line-height:1.6;}
+  table.dyn tr.papier{display:none;}
+  th.weg-kol,td.weg-kol{width:34px;text-align:center;vertical-align:middle;}
+  button.weg{border:none;background:none;color:var(--steel);font-size:1.1rem;cursor:pointer;line-height:1;padding:4px;}
+  button.weg:hover{color:var(--red);}
+  .plus{display:inline-block;margin-top:8px;font-family:'Archivo',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
+    background:#fff;color:var(--blue);border:1px solid var(--blue);padding:7px 12px;cursor:pointer;}
+  .plus:hover{background:var(--blue);color:#fff;}
+  .plus input[type=file]{display:none;}
+  td.onderdeel{background:#f4f2ec;}
+  td.onderdeel b{font-family:'Archivo',sans-serif;display:block;}
+  td.onderdeel i{font-size:.86rem;color:#4d555d;}
+  .vinken,.focus{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0;}
+  .vink{display:flex;gap:8px;align-items:flex-start;font-size:.96rem;cursor:pointer;}
+  .vink input{margin-top:5px;accent-color:var(--blue);}
+  .schaal{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:'Space Mono',monospace;font-size:.75rem;}
+  .schaal label{cursor:pointer;}
+  .schaal input{position:absolute;opacity:0;width:1px;height:1px;}
+  .schaal label span{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border:1.5px solid var(--ink);background:#fff;font-weight:700;}
+  .schaal input:checked + span{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .schaal input:focus-visible + span{outline:2px solid var(--red);outline-offset:2px;}
+  .schaal .pool{color:var(--steel);}
+  .exit{border:1.5px dashed var(--red);background:#fff;padding:10px 16px;margin:18px 0 6px;}
+  .exit h4{font-family:'Archivo',sans-serif;font-size:.95rem;text-transform:uppercase;color:var(--red);}
+  .exit h4 span{font-family:'Space Mono',monospace;font-size:.62rem;text-transform:none;letter-spacing:.04em;color:var(--steel);font-weight:400;margin-left:8px;}
+  .deel-kop{margin:30px 0 4px;font-family:'Archivo',sans-serif;font-weight:700;font-size:1.05rem;text-transform:uppercase;letter-spacing:.03em;color:var(--blue);border-bottom:1px solid var(--blue);padding-bottom:4px;scroll-margin-top:58px;}
+  .deel-kop span{background:var(--blue);color:#fff;padding:2px 8px;margin-right:8px;font-family:'Space Mono',monospace;font-size:.75rem;}
+  ol.dv-links{margin:8px 0;padding-left:1.4em;font-size:.95rem;}
+  ol.dv-links li{margin:2px 0;}
+  ol.dv-links a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--blue);}
+  ol.dv-links b{color:var(--blue);font-family:'Archivo',sans-serif;}
+  .foto-vak{border:1px dashed var(--steel);background:#fbfaf6;padding:10px 12px;margin:12px 0;}
+  .foto-kop{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+  .foto-kop .plus{margin-top:0;}
+  .foto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:8px;}
+  .foto-grid:empty{display:none;}
+  .foto-kaart{border:1px solid var(--line);background:#fff;padding:6px;position:relative;}
+  .foto-kaart img{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;background:#f4f2ec;}
+  .foto-kaart input{width:100%;border:none;border-top:1px solid var(--line);margin-top:6px;padding:4px 2px;font-family:'Source Serif 4',serif;font-size:.88rem;}
+  .foto-kaart .weg{position:absolute;top:8px;right:8px;background:#fff;border:1px solid var(--line);}
+  .foto-leeg{display:none;}
+  .klaar{border:1px solid var(--line);background:#fff;padding:12px 16px;margin:20px 0 6px;}
+  .klaar h4{font-family:'Archivo',sans-serif;font-size:.95rem;text-transform:uppercase;letter-spacing:.03em;}
+  .check-kop{font-family:'Space Mono',monospace;font-weight:700;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:12px 0 4px;}
+  ul.check{list-style:none;margin:0;padding:0;}
+  ul.check li{border-bottom:1px dotted var(--line);padding:5px 0;font-size:.94rem;}
+  ul.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;}
+  ul.check input{margin-top:5px;accent-color:var(--blue);flex:none;}
+  .volgt{border:1px dashed var(--steel);background:#f4f2ec;padding:10px 16px;margin:30px 0 0;font-size:.95rem;}
+  .volgt b{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-right:8px;}
+  @media (max-width:820px){
+    .werkbalk{position:static;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;padding:10px;}
+    .voorblad-velden{grid-template-columns:1fr;}
+    .voorblad-velden .regel{border-right:none;}
+    .les-head{flex-wrap:wrap;}
+  }
+  @media print{
+    @page{size:A4;margin:16mm 15mm;}
+    body{font-size:10.5pt;line-height:1.45;}
+    .werkbalk,.plus,.weg,.weg-kol,.naar-les,.inhoud,.uitleg-blok .alleen-scherm{display:none!important;}
+    .les,.dv-blok,.exit,.klaar,.foto-vak,.scroll{break-inside:auto!important;}
+    .denkvraag{break-inside:avoid!important;}
+    .dv-blok .veld{break-before:avoid;}
+    .veld,.stap-kop,.les-head,.dv-kop,.deel-kop,.foto-kaart,.check-kop{break-inside:avoid;}
+    .les-head,.dv-kop,.stap-kop,.deel-kop,h4.sub,.veld > label,.veld .vlabel,.denkvraag{break-after:avoid;}
+    .lesblok,.dv-pagina,#deel-1,#deel-2{break-before:page;}
+    #deel-2 + .lesblok{break-before:avoid;}
+    .dv-pagina{border:none;padding:0;margin:0;}
+    a.uitleg,.uitleg-regel{color:#333;}
+    .uitleg-regel{font-size:8.5pt;}
+    a{color:#000;}
+    textarea.vak{display:none!important;}
+    .afdruk{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-family:'Source Serif 4',Georgia,serif;font-size:10.5pt;
+      line-height:6.4mm;padding:0 2mm;min-height:calc(var(--regels,2) * 6.4mm);border-left:2.5px solid var(--blue);
+      background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(6.4mm - .3mm),#c9c4b9 calc(6.4mm - .3mm),#c9c4b9 6.4mm);}
+    .afdruk.dv{border-left-color:var(--red);}
+    td .afdruk{background:none;border-left:none;min-height:calc(var(--regels,2) * 5.6mm);line-height:5.6mm;font-size:9.5pt;padding:0 1mm;}
+    table.dyn tr.papier{display:table-row;}
+    table.dyn tr.alleen-scherm-rij{display:none;}
+    table.dyn tr.papier td{height:10mm;}
+    .dv-pagina table.dyn tr.papier td{height:9.4mm;}
+    .dv-pagina table.dyn.lang tr.papier td{height:6.4mm;}
+    .stap-kop{margin-bottom:1mm;}
+    .datum{display:flex;align-items:baseline;gap:2mm;width:42mm;}
+    .datum .lbl{flex:none;}
+    #deel-1{display:none;}
+    #deel-1 + .dv-pagina{break-before:page;}
+    .stap{margin:2.5mm 0;}
+    .dv-kop{padding-bottom:2.5mm;}
+    tbody tr:nth-child(even) td{background:none;}
+    .foto-grid{grid-template-columns:repeat(2,1fr);}
+    .foto-kaart img{max-height:85mm;}
+    .foto-vak.leeg .foto-leeg{display:block;height:55mm;font-family:'Space Mono',monospace;font-size:7pt;color:var(--steel);padding:3mm;}
+    .foto-kaart input{border:none;}
+    .regel input,.datum input{border-bottom:1px solid #999;}
+    .schaal input + span{border-color:#000;}
+    .lesblok-kop{break-after:avoid;}
+    .voorblad{min-height:240mm;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     ONLINE LOGBOEK — Drone bouwen (leerlingmateriaal)
+     Groeit per les: zoek op "HIERBOVEN TOEVOEGEN". Zie lessen/LEESMIJ.md.
+     Velden: data-veld="…" (eigen opslag), data-vraag="1.1" (gedeeld met de
+     leerlingpagina), data-check="l01-1" (gedeeld vinkje). Geen extra JS nodig.
+     ══════════════════════════════════════════════════════════════════ -->
+
+<div class="werkbalk no-print">
+  <button class="pdf" type="button" onclick="window.print()">Download als PDF</button>
+  <button class="klein" type="button" id="export">Exporteer</button>
+  <button class="klein" type="button" id="import">Importeer</button>
+  <button class="klein rood" type="button" id="wis">Alles wissen</button>
+  <input type="file" id="import-bestand" accept="application/json,.json" hidden>
+  <span class="status" id="status" aria-live="polite">Je antwoorden worden in deze browser bewaard</span>
+</div>
+
+<div class="sheet"><div class="frame">
+
+  <section class="voorblad" id="voorblad">
+    <div class="titleblock">
+      <div class="tb-top">
+        <div>
+          <div class="tb-eyebrow">Drone bouwen · HAVO-P Profielproject · havo 4 · met Summa Mechatronica</div>
+          <h1>Mijn logboek</h1>
+        </div>
+        <div class="tagline">Zes deelvragen als kompas · al je opdrachten en vragen per les</div>
+      </div>
+      <div class="voorblad-velden">
+        <label class="regel "><span class="lbl">Naam</span><input type="text" data-veld="naam"></label>
+        <label class="regel "><span class="lbl">Klas</span><input type="text" data-veld="klas"></label>
+        <label class="regel "><span class="lbl">Duo-partner</span><input type="text" data-veld="duo"></label>
+        <div class="regel"><span class="lbl">Droneklasse</span><div class="keuze">
+          <label class="vink"><input type="radio" name="droneklasse" value="klein" data-veld="droneklasse"><span>klein (5-inch)</span></label>
+          <label class="vink"><input type="radio" name="droneklasse" value="groot" data-veld="droneklasse"><span>groot (7-inch)</span></label></div></div>
+      </div>
+    </div>
+    <div class="uitleg-blok">
+      <p><b>Zo werkt dit logboek.</b> In <b>Deel 1</b> staat een pagina per deelvraag: je eerste gok, een bewijstabel waar je steeds een regel bijzet (knop <b>+ regel</b>), je bijgestelde gok en je antwoord nu. In <b>Deel 2</b> staan per les alle opdrachten en vragen die je invult, in de volgorde van de les. Bij elke opdracht staat een link naar de uitleg op de <a href="drones-bouwen.html">leerlingpagina</a>.</p>
+      <p><b>Bewaren.</b> Wat je typt, blijft bewaard in deze browser op deze computer. Gebruik dus steeds dezelfde computer en browser. Je antwoorden op de denkvragen staan hier én op de leerlingpagina: het is hetzelfde antwoord. Ga je naar een andere computer? Klik op <b>Exporteer</b> en open het bestand daar met <b>Importeer</b>.</p>
+      <p><b>Inleveren.</b> Klik op <b>Download als PDF</b> en kies "Opslaan als PDF". Liever op papier? Print het lege logboek.</p>
+    </div>
+  </section>
+
+  <nav class="inhoud" aria-label="Inhoud van het logboek"><a href="#voorblad"><span>Voorblad</span>Naam, klas, duo</a><a href="#deel-1"><span>Deel 1</span>Mijn deelvragen</a><a href="#deelvraag-1"><span>Deelvraag 1</span>Wie</a><a href="#deelvraag-2"><span>Deelvraag 2</span>Wat</a><a href="#deelvraag-3"><span>Deelvraag 3</span>Waar</a><a href="#deelvraag-4"><span>Deelvraag 4</span>Wanneer</a><a href="#deelvraag-5"><span>Deelvraag 5</span>Waarom</a><a href="#deelvraag-6"><span>Deelvraag 6</span>Hoe</a><a href="#deel-2"><span>Deel 2</span>Per les</a><a class="les" href="#logboek-les-01"><span>Les 1 · 1 december</span>Kick-off en solderen</a><a class="les" href="#logboek-les-02"><span>Les 2 · 8 december</span>Excursie Frencken</a><!-- ═══ NIEUWE LES-LINK IN INHOUD HIERBOVEN TOEVOEGEN ═══ --></nav>
+
+  <div class="part" id="deel-1"><h2>Deel 1 · Mijn deelvragen</h2><p>Een pagina per deelvraag · vul aan zodra je bewijs vindt</p></div>
+
+  <section class="dv-pagina" id="deelvraag-1">
+    <div class="dv-kop"><span class="dv-nr">1</span><div><div class="tb-eyebrow">Deel 1 · Deelvraag 1 · Wie</div><h3><b>Wie</b> werken er in mechatronicabedrijven aan technologie zoals drones, en wat doen zij precies?</h3></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Mijn eerste gok</h4><span class="wanneer">les 1</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv1-gok-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv1-gok" data-veld="dv1-gok" style="--regels:3" aria-label="dv1-gok"></textarea></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Bewijstabel</h4><span class="wanneer">elke keer dat je iets ontdekt een nieuwe regel</span></div>
+      <div class="scroll dyn-wrap"><table class="dyn" data-tabel="dv1-bewijs" data-kolommen="3" data-min="3" data-papier="12" data-regels="2"><thead><tr><th style="width:40%">Bewijs — wat zag, mat, vroeg of maakte ik?</th><th style="width:22%">Bron — waar, van wie, welke les?</th><th style="width:38%">Wat zegt dit over de deelvraag?</th><th class="no-print weg-kol" aria-label="verwijderen"></th></tr></thead><tbody></tbody></table></div><button type="button" class="plus no-print" data-plus="dv1-bewijs">+ regel</button></div>
+    <div class="stap"><div class="stap-kop"><h4>Gok bijgesteld</h4><span class="wanneer">datum erbij, en schrijf op wat je nu denkt</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv1-bijgesteld-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv1-bijgesteld" data-veld="dv1-bijgesteld" style="--regels:3" aria-label="dv1-bijgesteld"></textarea></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Mijn antwoord nu</h4><span class="wanneer">met bewijs uit de tabel</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv1-nu-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv1-nu" data-veld="dv1-nu" style="--regels:5" aria-label="dv1-nu"></textarea></div></div>
+  </section>
+  <section class="dv-pagina" id="deelvraag-2">
+    <div class="dv-kop"><span class="dv-nr">2</span><div><div class="tb-eyebrow">Deel 1 · Deelvraag 2 · Wat</div><h3><b>Wat</b> bepalen de motoren van een drone voor het ontwerp van het frame?</h3></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Mijn eerste gok</h4><span class="wanneer">les 1</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv2-gok-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv2-gok" data-veld="dv2-gok" style="--regels:3" aria-label="dv2-gok"></textarea></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Bewijstabel</h4><span class="wanneer">elke keer dat je iets ontdekt een nieuwe regel</span></div>
+      <div class="scroll dyn-wrap"><table class="dyn" data-tabel="dv2-bewijs" data-kolommen="3" data-min="3" data-papier="12" data-regels="2"><thead><tr><th style="width:40%">Bewijs — wat zag, mat, vroeg of maakte ik?</th><th style="width:22%">Bron — waar, van wie, welke les?</th><th style="width:38%">Wat zegt dit over de deelvraag?</th><th class="no-print weg-kol" aria-label="verwijderen"></th></tr></thead><tbody></tbody></table></div><button type="button" class="plus no-print" data-plus="dv2-bewijs">+ regel</button></div>
+    <div class="stap"><div class="stap-kop"><h4>Gok bijgesteld</h4><span class="wanneer">datum erbij, en schrijf op wat je nu denkt</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv2-bijgesteld-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv2-bijgesteld" data-veld="dv2-bijgesteld" style="--regels:3" aria-label="dv2-bijgesteld"></textarea></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Mijn antwoord nu</h4><span class="wanneer">met bewijs uit de tabel</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv2-nu-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv2-nu" data-veld="dv2-nu" style="--regels:5" aria-label="dv2-nu"></textarea></div></div>
+  </section>
+  <section class="dv-pagina" id="deelvraag-3">
+    <div class="dv-kop"><span class="dv-nr">3</span><div><div class="tb-eyebrow">Deel 1 · Deelvraag 3 · Waar</div><h3><b>Waar</b> moeten de motoren en de andere onderdelen op een drone zitten, en waarom daar?</h3></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Mijn eerste gok</h4><span class="wanneer">les 1</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv3-gok-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv3-gok" data-veld="dv3-gok" style="--regels:3" aria-label="dv3-gok"></textarea></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Bewijstabel</h4><span class="wanneer">elke keer dat je iets ontdekt een nieuwe regel</span></div>
+      <div class="scroll dyn-wrap"><table class="dyn" data-tabel="dv3-bewijs" data-kolommen="3" data-min="3" data-papier="8" data-regels="2"><thead><tr><th style="width:40%">Bewijs — wat zag, mat, vroeg of maakte ik?</th><th style="width:22%">Bron — waar, van wie, welke les?</th><th style="width:38%">Wat zegt dit over de deelvraag?</th><th class="no-print weg-kol" aria-label="verwijderen"></th></tr></thead><tbody></tbody></table></div><button type="button" class="plus no-print" data-plus="dv3-bewijs">+ regel</button></div>
+    <div class="stap"><div class="stap-kop"><h4>Gok bijgesteld</h4><span class="wanneer">datum erbij, en schrijf op wat je nu denkt</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv3-bijgesteld-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv3-bijgesteld" data-veld="dv3-bijgesteld" style="--regels:3" aria-label="dv3-bijgesteld"></textarea></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Mijn antwoord nu</h4><span class="wanneer">met bewijs uit de tabel</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv3-nu-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv3-nu" data-veld="dv3-nu" style="--regels:5" aria-label="dv3-nu"></textarea></div></div>
+  </section>
+  <section class="dv-pagina" id="deelvraag-4">
+    <div class="dv-kop"><span class="dv-nr">4</span><div><div class="tb-eyebrow">Deel 1 · Deelvraag 4 · Wanneer</div><h3><b>Wanneer</b> is een drone veilig om aan te sluiten, te testen en te vliegen?</h3></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Mijn eerste gok</h4><span class="wanneer">les 1</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv4-gok-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv4-gok" data-veld="dv4-gok" style="--regels:3" aria-label="dv4-gok"></textarea></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Bewijstabel</h4><span class="wanneer">elke keer dat je iets ontdekt een nieuwe regel</span></div>
+      <div class="scroll dyn-wrap"><table class="dyn" data-tabel="dv4-bewijs" data-kolommen="3" data-min="3" data-papier="8" data-regels="2"><thead><tr><th style="width:40%">Bewijs — wat zag, mat, vroeg of maakte ik?</th><th style="width:22%">Bron — waar, van wie, welke les?</th><th style="width:38%">Wat zegt dit over de deelvraag?</th><th class="no-print weg-kol" aria-label="verwijderen"></th></tr></thead><tbody></tbody></table></div><button type="button" class="plus no-print" data-plus="dv4-bewijs">+ regel</button></div>
+    <div class="stap"><div class="stap-kop"><h4>Gok bijgesteld</h4><span class="wanneer">datum erbij, en schrijf op wat je nu denkt</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv4-bijgesteld-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv4-bijgesteld" data-veld="dv4-bijgesteld" style="--regels:3" aria-label="dv4-bijgesteld"></textarea></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Mijn antwoord nu</h4><span class="wanneer">met bewijs uit de tabel</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv4-nu-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv4-nu" data-veld="dv4-nu" style="--regels:5" aria-label="dv4-nu"></textarea></div></div>
+  </section>
+  <section class="dv-pagina" id="deelvraag-5">
+    <div class="dv-kop"><span class="dv-nr">5</span><div><div class="tb-eyebrow">Deel 1 · Deelvraag 5 · Waarom</div><h3><b>Waarom</b> kiezen ontwerpers voor een drone verschillende materialen, zoals aluminium voor het frame en PLA voor het onderstel?</h3></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Mijn eerste gok</h4><span class="wanneer">les 1</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv5-gok-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv5-gok" data-veld="dv5-gok" style="--regels:3" aria-label="dv5-gok"></textarea></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Bewijstabel</h4><span class="wanneer">elke keer dat je iets ontdekt een nieuwe regel</span></div>
+      <div class="scroll dyn-wrap"><table class="dyn" data-tabel="dv5-bewijs" data-kolommen="3" data-min="3" data-papier="12" data-regels="2"><thead><tr><th style="width:40%">Bewijs — wat zag, mat, vroeg of maakte ik?</th><th style="width:22%">Bron — waar, van wie, welke les?</th><th style="width:38%">Wat zegt dit over de deelvraag?</th><th class="no-print weg-kol" aria-label="verwijderen"></th></tr></thead><tbody></tbody></table></div><button type="button" class="plus no-print" data-plus="dv5-bewijs">+ regel</button></div>
+    <div class="stap"><div class="stap-kop"><h4>Gok bijgesteld</h4><span class="wanneer">datum erbij, en schrijf op wat je nu denkt</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv5-bijgesteld-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv5-bijgesteld" data-veld="dv5-bijgesteld" style="--regels:3" aria-label="dv5-bijgesteld"></textarea></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Mijn antwoord nu</h4><span class="wanneer">met bewijs uit de tabel</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv5-nu-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv5-nu" data-veld="dv5-nu" style="--regels:5" aria-label="dv5-nu"></textarea></div></div>
+  </section>
+  <section class="dv-pagina" id="deelvraag-6">
+    <div class="dv-kop"><span class="dv-nr">6</span><div><div class="tb-eyebrow">Deel 1 · Deelvraag 6 · Hoe</div><h3><b>Hoe</b> werken motor, ESC, flight controller en accu samen zodat een drone vliegt?</h3></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Mijn eerste gok</h4><span class="wanneer">les 1</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv6-gok-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv6-gok" data-veld="dv6-gok" style="--regels:3" aria-label="dv6-gok"></textarea></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Bewijstabel</h4><span class="wanneer">elke keer dat je iets ontdekt een nieuwe regel</span></div>
+      <div class="scroll dyn-wrap"><table class="dyn" data-tabel="dv6-bewijs" data-kolommen="3" data-min="3" data-papier="8" data-regels="2"><thead><tr><th style="width:40%">Bewijs — wat zag, mat, vroeg of maakte ik?</th><th style="width:22%">Bron — waar, van wie, welke les?</th><th style="width:38%">Wat zegt dit over de deelvraag?</th><th class="no-print weg-kol" aria-label="verwijderen"></th></tr></thead><tbody></tbody></table></div><button type="button" class="plus no-print" data-plus="dv6-bewijs">+ regel</button></div>
+    <div class="stap"><div class="stap-kop"><h4>Gok bijgesteld</h4><span class="wanneer">datum erbij, en schrijf op wat je nu denkt</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv6-bijgesteld-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv6-bijgesteld" data-veld="dv6-bijgesteld" style="--regels:3" aria-label="dv6-bijgesteld"></textarea></div></div>
+    <div class="stap"><div class="stap-kop"><h4>Mijn antwoord nu</h4><span class="wanneer">met bewijs uit de tabel</span><label class="datum"><span class="lbl">Datum</span><input type="text" data-veld="dv6-nu-datum" placeholder="dd-mm"></label></div>
+      <div class="veld"><textarea class="vak" id="lb-dv6-nu" data-veld="dv6-nu" style="--regels:5" aria-label="dv6-nu"></textarea></div></div>
+  </section>
+
+  <div class="part" id="deel-2"><h2>Deel 2 · Per les</h2><p>Alle opdrachten en vragen · in de volgorde van de les</p></div>
+
+  <!-- ═══ LOGBOEK LES 01 START ═══ -->
+  <section class="lesblok" id="logboek-les-01">
+    <div class="lesblok-kop"><span class="les-nr">LES 1</span><div class="kop-tekst"><div class="tb-eyebrow">Mijn logboek · Drone bouwen</div><h2>Kick-off op Summa en je eerste soldeerwerk</h2></div>
+      <a class="naar-les no-print" href="drones-bouwen.html#les-01">→ les 1 op de leerlingpagina</a></div>
+    <dl class="tb-grid"><div class="tb-cell"><dt>Datum</dt><dd>Dinsdag 1 december</dd></div><div class="tb-cell"><dt>Plek</dt><dd>Summa Mechatronica</dd></div></dl>
+    
+    <div class="les" id="logboek-les-01-opdracht-1"><div class="les-head"><span class="les-nr">OPDRACHT 1</span><h3>Rondleiding: wie werkt hier en wat doen ze?</h3><span class="wanneer">in de les: steekwoorden</span></div><div class="les-body"><p class="opdr">Schrijf tijdens de rondleiding door Summa in steekwoorden. Thuis werk je dit uit in de bewijstabel van deelvraag 1 (opdracht 6, stap 5).</p><div class="veld"><label for="lb-l01-r-beroepen">Minstens drie beroepen of opleidingen <span class="hint">wat doen die mensen, en wat moeten ze daarvoor kunnen?</span></label><textarea class="vak" id="lb-l01-r-beroepen" data-veld="l01-r-beroepen" style="--regels:4" aria-label="Minstens drie beroepen of opleidingen"></textarea></div><div class="veld"><label for="lb-l01-r-machines">Minstens twee machines of technieken <span class="hint">en waar ze voor dienen</span></label><textarea class="vak" id="lb-l01-r-machines" data-veld="l01-r-machines" style="--regels:3" aria-label="Minstens twee machines of technieken"></textarea></div><div class="veld"><label for="lb-l01-r-regels">Minstens twee werkplaatsregels <span class="hint">borden, kleding, gedrag</span></label><textarea class="vak" id="lb-l01-r-regels" data-veld="l01-r-regels" style="--regels:2" aria-label="Minstens twee werkplaatsregels"></textarea></div><div class="veld"><label for="lb-l01-r-aanspreekt">Eén ding dat je aanspreekt <span class="hint">een machine, een beroep of een stuk werk. Waarom?</span></label><textarea class="vak" id="lb-l01-r-aanspreekt" data-veld="l01-r-aanspreekt" style="--regels:2" aria-label="Eén ding dat je aanspreekt"></textarea></div><div class="dv-blok" id="lb-vraag-1-1"><div class="denkvraag"><span class="badge"><span class="num">Denkvraag 1.1</span> <span class="dv-tag">in de les</span></span><p>Wat denk jij dat een technicus in deze werkplaats moet kunnen dat je níet uit een boek kunt leren?</p></div><div class="veld"><label for="lb-dv-1-1">Mijn antwoord <span class="hint">eerst zelf, zonder op te zoeken</span></label><textarea class="vak" id="lb-dv-1-1" data-vraag="1.1" style="--regels:4" aria-label="Mijn antwoord"></textarea></div><p class="dv-voet">Het voorbeeldantwoord staat op de leerlingpagina. Open het pas als je zelf geschreven hebt. <a class="uitleg" href="drones-bouwen.html#vraag-1-1">→ les 1, opdracht 1 (denkvraag 1.1)</a> · Je antwoord staat daar ook: het wordt op beide plekken bewaard.</p></div><p class="uitleg-regel"><a class="uitleg no-print-link" href="drones-bouwen.html#les-01-opdracht-1">→ uitleg in les 1, opdracht 1</a></p></div></div>
+    <div class="les" id="logboek-les-01-opdracht-2"><div class="les-head"><span class="les-nr">OPDRACHT 2</span><h3>De zes deelvragen: je kompas</h3><span class="wanneer">in de les: gokken · thuis: denkvraag 1.2</span></div><div class="les-body"><p class="opdr">Schrijf bij elke deelvraag in één zin <strong>je eerste gok</strong>, met datum. Gokken mag. Dat doe je in <a href="#deel-1">Deel 1 · Mijn deelvragen</a>:</p><ol class="dv-links"><li><a href="#deelvraag-1"><b>Wie</b> werken er in mechatronicabedrijven aan technologie zoals drones, en wat doen zij precies?</a></li><li><a href="#deelvraag-2"><b>Wat</b> bepalen de motoren van een drone voor het ontwerp van het frame?</a></li><li><a href="#deelvraag-3"><b>Waar</b> moeten de motoren en de andere onderdelen op een drone zitten, en waarom daar?</a></li><li><a href="#deelvraag-4"><b>Wanneer</b> is een drone veilig om aan te sluiten, te testen en te vliegen?</a></li><li><a href="#deelvraag-5"><b>Waarom</b> kiezen ontwerpers voor een drone verschillende materialen, zoals aluminium voor het frame en PLA voor het onderstel?</a></li><li><a href="#deelvraag-6"><b>Hoe</b> werken motor, ESC, flight controller en accu samen zodat een drone vliegt?</a></li></ol><div class="dv-blok" id="lb-vraag-1-2"><div class="denkvraag"><span class="badge"><span class="num">Denkvraag 1.2</span> <span class="dv-tag">thuis</span></span><p>Waarom zou het handig zijn om nu al op te schrijven wat je denkt, terwijl je het antwoord nog niet weet?</p></div><div class="veld"><label for="lb-dv-1-2">Mijn antwoord <span class="hint">eerst zelf, zonder op te zoeken</span></label><textarea class="vak" id="lb-dv-1-2" data-vraag="1.2" style="--regels:4" aria-label="Mijn antwoord"></textarea></div><p class="dv-voet">Het voorbeeldantwoord staat op de leerlingpagina. Open het pas als je zelf geschreven hebt. <a class="uitleg" href="drones-bouwen.html#vraag-1-2">→ les 1, opdracht 2 (denkvraag 1.2)</a> · Je antwoord staat daar ook: het wordt op beide plekken bewaard.</p></div><p class="uitleg-regel"><a class="uitleg no-print-link" href="drones-bouwen.html#les-01-opdracht-2">→ uitleg in les 1, opdracht 2</a></p></div></div>
+    <div class="les" id="logboek-les-01-opdracht-3"><div class="les-head"><span class="les-nr">OPDRACHT 3</span><h3>Voorspel, kijk en lees: hoe ontstaat een goede soldeerverbinding?</h3><span class="wanneer">in de les</span></div><div class="les-body"><p class="opdr">Beantwoord denkvraag 1.3 <strong>vóór de demo</strong>. Kijk dan naar de demo: waar raakt de bout de print, wanneer komt het tin erbij, hoe lang duurt het?</p><div class="dv-blok" id="lb-vraag-1-3"><div class="denkvraag"><span class="badge"><span class="num">Denkvraag 1.3</span> <span class="dv-tag">vóór de demo</span></span><p>Wat denk jij dat er gebeurt als je het tin eerst op de bout smelt en dat druppeltje daarna op het pootje legt, in plaats van eerst pad en pootje te verwarmen?</p></div><div class="veld"><label for="lb-dv-1-3">Mijn antwoord <span class="hint">eerst zelf, zonder op te zoeken</span></label><textarea class="vak" id="lb-dv-1-3" data-vraag="1.3" style="--regels:4" aria-label="Mijn antwoord"></textarea></div><p class="dv-voet">Het voorbeeldantwoord staat op de leerlingpagina. Open het pas als je zelf geschreven hebt. <a class="uitleg" href="drones-bouwen.html#vraag-1-3">→ les 1, opdracht 3 (denkvraag 1.3)</a> · Je antwoord staat daar ook: het wordt op beide plekken bewaard.</p></div><div class="veld"><label for="lb-l01-demo">Na de demo: klopte je voorspelling? <span class="hint">waar, wanneer, hoe lang</span></label><textarea class="vak" id="lb-l01-demo" data-veld="l01-demo" style="--regels:2" aria-label="Na de demo: klopte je voorspelling?"></textarea></div><p class="uitleg-regel"><a class="uitleg no-print-link" href="drones-bouwen.html#les-01-opdracht-3">→ uitleg in les 1, opdracht 3</a></p></div></div>
+    <div class="les" id="logboek-les-01-opdracht-4"><div class="les-head"><span class="les-nr">OPDRACHT 4</span><h3>Soldeer je oefenprint</h3><span class="wanneer">in de les</span></div><div class="les-body"><p class="opdr">Kies je start en houd de soldeercheck na je eerste 3 soldeerverbindingen bij. De checklist zelf staat op je checkkaart.</p><div class="vinken"><label class="vink"><input type="checkbox" data-veld="l01-start-a"><span><b>Start A:</b> eerst 5 soldeerverbindingen op een restprint</span></label><label class="vink"><input type="checkbox" data-veld="l01-start-b"><span><b>Start B:</b> meteen aan de echte print</span></label></div><div class="veld"><label for="lb-l01-soldeercheck">Soldeercheck na 3 soldeerverbindingen <span class="hint">alle drie goed? Zo niet: welke fout uit A2, en wat was de oorzaak?</span></label><textarea class="vak" id="lb-l01-soldeercheck" data-veld="l01-soldeercheck" style="--regels:2" aria-label="Soldeercheck na 3 soldeerverbindingen"></textarea></div><p class="uitleg-regel"><a class="uitleg no-print-link" href="drones-bouwen.html#les-01-opdracht-4">→ uitleg in les 1, opdracht 4</a></p></div></div>
+    <div class="les" id="logboek-les-01-opdracht-5"><div class="les-head"><span class="les-nr">OPDRACHT 5</span><h3>Duo-check: eerst controleren, dan pas de batterij</h3><span class="wanneer">in de les</span></div><div class="les-body"><div class="vinken"><label class="vink"><input type="checkbox" data-veld="l01-duocheck"><span>Duo-check gedaan (op de checkkaart)</span></label><label class="vink"><input type="checkbox" data-veld="l01-werkt"><span>Mijn print <b>werkt</b></span></label><label class="vink"><input type="checkbox" data-veld="l01-nietaf"><span>Niet af: ik maak hem af aan het begin van les 3 en neem hem mee</span></label></div><div class="veld"><label for="lb-l01-fout">Werkte hij niet? Welke fout vond je met A2?</label><textarea class="vak" id="lb-l01-fout" data-veld="l01-fout" style="--regels:2" aria-label="Werkte hij niet? Welke fout vond je met A2?"></textarea></div><div class="dv-blok" id="lb-vraag-1-4"><div class="denkvraag"><span class="badge"><span class="num">Denkvraag 1.4</span> <span class="dv-tag">na het testen; lukt het niet meer in de les, dan thuis</span></span><p>Hoe zou jij straks de dikke accukabel aan de drone solderen, vergeleken met een dun pootje op deze print? Wat zou je anders doen, en waarom?</p></div><div class="veld"><label for="lb-dv-1-4">Mijn antwoord <span class="hint">eerst zelf, zonder op te zoeken</span></label><textarea class="vak" id="lb-dv-1-4" data-vraag="1.4" style="--regels:4" aria-label="Mijn antwoord"></textarea></div><p class="dv-voet">Het voorbeeldantwoord staat op de leerlingpagina. Open het pas als je zelf geschreven hebt. <a class="uitleg" href="drones-bouwen.html#vraag-1-4">→ les 1, opdracht 5 (denkvraag 1.4)</a> · Je antwoord staat daar ook: het wordt op beide plekken bewaard.</p></div><p class="uitleg-regel"><a class="uitleg no-print-link" href="drones-bouwen.html#les-01-opdracht-5">→ uitleg in les 1, opdracht 5</a></p></div></div>
+    <div class="les" id="logboek-les-01-fotos"><div class="les-head logboek"><span class="les-nr">LOGBOEK</span><h3>Foto's: je beste en je slechtste soldeerverbinding</h3><span class="wanneer">in de les</span></div><div class="les-body"><div class="cols2"><div><div class="foto-vak" data-foto="l01-beste" data-max="1"><div class="foto-kop"><span class="lbl">Mijn beste soldeerverbinding</span><label class="plus no-print">+ foto<input type="file" accept="image/*" capture="environment" ></label></div><div class="foto-grid"></div><div class="foto-leeg">Plak of teken hier je foto of schets.</div></div><div class="veld"><label for="lb-l01-beste-uitleg">Wat maakt deze soldeerverbinding goed?</label><textarea class="vak" id="lb-l01-beste-uitleg" data-veld="l01-beste-uitleg" style="--regels:3" aria-label="Wat maakt deze soldeerverbinding goed?"></textarea></div></div><div><div class="foto-vak" data-foto="l01-slechtste" data-max="1"><div class="foto-kop"><span class="lbl">Mijn slechtste soldeerverbinding</span><label class="plus no-print">+ foto<input type="file" accept="image/*" capture="environment" ></label></div><div class="foto-grid"></div><div class="foto-leeg">Plak of teken hier je foto of schets.</div></div><div class="veld"><label for="lb-l01-slechtste-uitleg">Welke fout uit A2 zie je, en wat was de oorzaak?</label><textarea class="vak" id="lb-l01-slechtste-uitleg" data-veld="l01-slechtste-uitleg" style="--regels:3" aria-label="Welke fout uit A2 zie je, en wat was de oorzaak?"></textarea></div></div></div><p class="uitleg-regel"><a class="uitleg no-print-link" href="drones-bouwen.html#les-01-logboekopdracht">→ uitleg in les 1, logboekopdracht</a></p></div></div>
+    <div class="les" id="logboek-les-01-drie-zinnen"><div class="les-head logboek"><span class="les-nr">LOGBOEK</span><h3>Drie zinnen over het solderen</h3><span class="wanneer">in de les</span></div><div class="les-body"><div class="veld"><label for="lb-l01-z-goed">Dit ging goed <span class="hint">wat lukte je, en hoe merkte je dat?</span></label><textarea class="vak" id="lb-l01-z-goed" data-veld="l01-z-goed" style="--regels:2" aria-label="Dit ging goed"></textarea></div><div class="veld"><label for="lb-l01-z-lastig">Dit was lastig <span class="hint">waar liep je vast, en wat deed je toen?</span></label><textarea class="vak" id="lb-l01-z-lastig" data-veld="l01-z-lastig" style="--regels:2" aria-label="Dit was lastig"></textarea></div><div class="veld"><label for="lb-l01-z-volgende">Volgende keer <span class="hint">wat doe je in les 7, aan de drone, anders of hetzelfde?</span></label><textarea class="vak" id="lb-l01-z-volgende" data-veld="l01-z-volgende" style="--regels:2" aria-label="Volgende keer"></textarea></div><p class="uitleg-regel"><a class="uitleg no-print-link" href="drones-bouwen.html#les-01-logboekopdracht">→ uitleg in les 1, logboekopdracht</a></p></div></div>
+    <div class="les" id="logboek-les-01-opdracht-6"><div class="les-head"><span class="les-nr">OPDRACHT 6</span><h3>Opruimen, logboek en exitkaart</h3><span class="wanneer">in de les en thuis</span></div><div class="les-body"><div class="exit" id="logboek-les-01-exitkaart"><h4>Exitkaart les 1 <span>2 minuten · zonder iets op te zoeken · de papieren kaart geef je af voordat je weggaat</span></h4><div class="veld"><label for="lb-l01-exit-1">1. Welke fout uit A2 maakte jij het vaakst, en wat was de oorzaak?</label><textarea class="vak" id="lb-l01-exit-1" data-veld="l01-exit-1" style="--regels:2" aria-label="1. Welke fout uit A2 maakte jij het vaakst, en wat was de oorzaak?"></textarea></div><div class="veld"><label for="lb-l01-exit-2">2. Wat is de werkregel van dit project?</label><textarea class="vak" id="lb-l01-exit-2" data-veld="l01-exit-2" style="--regels:1" aria-label="2. Wat is de werkregel van dit project?"></textarea></div><div class="veld"><span class="vlabel">3. Hoe zeker ben je dat je in les 7 een goede soldeerverbinding aan de drone kunt maken?</span><div class="schaal"><span class="pool">helemaal niet zeker</span><label><input type="radio" name="l01-exit-3" value="1" data-veld="l01-exit-3"><span>1</span></label><label><input type="radio" name="l01-exit-3" value="2" data-veld="l01-exit-3"><span>2</span></label><label><input type="radio" name="l01-exit-3" value="3" data-veld="l01-exit-3"><span>3</span></label><label><input type="radio" name="l01-exit-3" value="4" data-veld="l01-exit-3"><span>4</span></label><span class="pool">heel zeker</span></div></div></div><h4 class="sub" id="logboek-les-01-rondleiding">Thuis, vóór les 2: werk je rondleiding uit <a class="uitleg" href="drones-bouwen.html#les-01-rondleiding-uitwerken">→ uitleg in les 1, opdracht 6, stap 5</a></h4><p class="opdr">Zet je aantekeningen van opdracht 1 in de <a href="#deelvraag-1"><strong>bewijstabel van deelvraag 1</strong></a>. Elk beroep, elke machine en elke werkplaatsregel krijgt een eigen regel. Bron: rondleiding Summa, les 1.</p><div class="veld"><label for="lb-l01-aansprak">Wat sprak me aan, en waarom? <span class="hint">dit hoort onder de bewijstabel van deelvraag 1</span></label><textarea class="vak" id="lb-l01-aansprak" data-veld="l01-aansprak" style="--regels:3" aria-label="Wat sprak me aan, en waarom?"></textarea></div><h4 class="sub" id="logboek-vragen-frencken">Thuis, vóór les 2: je vragen voor Frencken <a class="uitleg" href="drones-bouwen.html#les-01-vragen-frencken">→ uitleg in les 1, opdracht 6, stap 6</a></h4><p class="opdr">Minstens twee <strong>open</strong> vragen (wie, wat, waarom, hoe, wanneer): minstens één over de mensen en één over de techniek. In les 2 maak je ze af en spreek je met je duo af wie welke vraag stelt.</p><div class="scroll dyn-wrap"><table class="dyn" data-tabel="l01-vragen" data-kolommen="4" data-min="2" data-papier="4" data-regels="2"><thead><tr><th style="width:38%">Mijn vraag</th><th style="width:11%">Deelvraag</th><th style="width:35%">Wat ik hoop te weten te komen</th><th style="width:16%">Wie stelt hem? (les 2)</th><th class="no-print weg-kol" aria-label="verwijderen"></th></tr></thead><tbody></tbody></table></div><button type="button" class="plus no-print" data-plus="l01-vragen">+ regel</button><p class="uitleg-regel"><a class="uitleg no-print-link" href="drones-bouwen.html#les-01-opdracht-6">→ uitleg in les 1, opdracht 6</a></p></div></div>
+    <div class="klaar"><h4>Klaar wanneer · les 1</h4><p class="hint">Dezelfde vinkjes als op de leerlingpagina: vink je hier iets aan, dan staat het daar ook aan.</p>
+      <div class="check-kop">Aan het eind van de les</div><ul class="check">
+      <li><label><input type="checkbox" data-check="l01-1"><span>je oefenprint is gesoldeerd, door je duo is gecheckt en <strong>werkt</strong> (niet af? dan heb je de check gedaan van wat je al had, en maak je hem af aan het begin van les 3; neem hem dan mee);</span></label></li>
+      <li><label><input type="checkbox" data-check="l01-2"><span>je eerste gok staat bij alle zes deelvragen;</span></label></li>
+      <li><label><input type="checkbox" data-check="l01-3"><span>je foto's van je beste en slechtste soldeerverbinding staan in je logboek, met bij je slechtste de fout en de oorzaak, en je drie zinnen over het solderen;</span></label></li>
+      <li><label><input type="checkbox" data-check="l01-4"><span>je werkplek is opgeruimd en je bout is uit;</span></label></li>
+      <li><label><input type="checkbox" data-check="l01-9"><span>je exitkaart is ingevuld en afgegeven.</span></label></li>
+      </ul><div class="check-kop">Vóór les 2 (thuis)</div><ul class="check">
+      <li><label><input type="checkbox" data-check="l01-5"><span>je hebt je aantekeningen van de rondleiding in je logboek gezet, op de pagina van deelvraag 1: elk beroep, elke machine en elke werkplaatsregel op een eigen regel in de bewijstabel, plus wat je aansprak en waarom (opdracht 6, stap 5);</span></label></li>
+      <li><label><input type="checkbox" data-check="l01-6"><span>denkvraag 1.2 is beantwoord;</span></label></li>
+      <li><label><input type="checkbox" data-check="l01-7"><span>je hebt minstens twee vragen voor Frencken, met de deelvraag erachter en wat je hoopt te weten te komen (opdracht 6, stap 6);</span></label></li>
+      <li><label><input type="checkbox" data-check="l01-8"><span>je hebt <strong>deel A van les 2</strong> gedaan (Vóór het bezoek, ongeveer 45 minuten): het werkblad Frencken ingevuld, A5 en A6 gelezen, je voorspellingen bij denkvraag 2.3 en 2.1a opgeschreven, je vragen afgemaakt volgens les 2, opdracht 2 (deelvraag + wat je hoopt te weten te komen), en met je duo een focusonderdeel gekozen.</span></label></li>
+      </ul></div>
+  </section>
+  <!-- ═══ LOGBOEK LES 01 EINDE ═══ -->
+
+  <!-- ═══ LOGBOEK LES 02 START ═══ -->
+  <section class="lesblok" id="logboek-les-02">
+    <div class="lesblok-kop"><span class="les-nr">LES 2</span><div class="kop-tekst"><div class="tb-eyebrow">Mijn logboek · Drone bouwen</div><h2>Excursie naar Frencken: hoe maak je iets heel precies?</h2></div>
+      <a class="naar-les no-print" href="drones-bouwen.html#les-02">→ les 2 op de leerlingpagina</a></div>
+    <dl class="tb-grid"><div class="tb-cell"><dt>Datum</dt><dd>Dinsdag 8 december</dd></div><div class="tb-cell"><dt>Plek</dt><dd>Frencken Europe B.V.</dd></div></dl>
+    
+    <div class="deel-kop" id="logboek-les-02-deel-a"><span>Deel A</span> Vóór het bezoek · thuis, ongeveer 45 minuten</div>
+    <div class="les" id="logboek-les-02-opdracht-1"><div class="les-head"><span class="les-nr">OPDRACHT 1</span><h3>Lees en voorspel</h3><span class="wanneer">thuis, vóór 8 december</span></div><div class="les-body"><p class="opdr">Maak eerst het <strong>werkblad Frencken</strong>: <a href="werkbladen/werkblad-frencken.html">online invullen</a> of de <a href="werkbladen/Werkblad%20Frencken%20-%20leerlingen%20(invulbaar).pdf">versie op papier</a>, en lever het in zoals je docent aangeeft. Lees daarna A5 en A6 in <em>Achtergrond &amp; vakkennis</em>.</p><div class="vinken"><label class="vink"><input type="checkbox" data-veld="l02-werkblad"><span>Werkblad Frencken ingevuld en ingeleverd</span></label><label class="vink"><input type="checkbox" data-veld="l02-a5a6"><span>A5 en A6 gelezen</span></label></div><p class="opdr">Beantwoord de twee denkvragen als <strong>voorspelling</strong>. Het voorbeeldantwoord open je pas na het bezoek (deel C).</p><div class="dv-blok" id="lb-vraag-2-3"><div class="denkvraag"><span class="badge"><span class="num">Denkvraag 2.3</span> <span class="dv-tag">voorspelling, vóór het bezoek</span></span><p>Wat denk jij dat er gebeurt met jullie drone als de gaten voor één motor 0,5 mm te dicht bij elkaar zitten?</p></div><div class="veld"><label for="lb-dv-2-3">Mijn antwoord <span class="hint">eerst zelf, zonder op te zoeken</span></label><textarea class="vak" id="lb-dv-2-3" data-vraag="2.3" style="--regels:4" aria-label="Mijn antwoord"></textarea></div><p class="dv-voet">Het voorbeeldantwoord staat op de leerlingpagina. Open het pas als je zelf geschreven hebt. <a class="uitleg" href="drones-bouwen.html#vraag-2-3">→ les 2, opdracht 1 (denkvraag 2.3)</a> · Je antwoord staat daar ook: het wordt op beide plekken bewaard.</p></div><div class="dv-blok" id="lb-vraag-2-1a"><div class="denkvraag"><span class="badge"><span class="num">Denkvraag 2.1a</span> <span class="dv-tag">voorspelling, vóór het bezoek</span></span><p>Hoe denk jij dat Frencken zeker weet dat een onderdeel goed is voordat het naar de klant gaat?</p></div><div class="veld"><label for="lb-dv-2-1a">Mijn antwoord <span class="hint">eerst zelf, zonder op te zoeken</span></label><textarea class="vak" id="lb-dv-2-1a" data-vraag="2.1a" style="--regels:4" aria-label="Mijn antwoord"></textarea></div><p class="dv-voet">Het voorbeeldantwoord staat op de leerlingpagina. Open het pas als je zelf geschreven hebt. <a class="uitleg" href="drones-bouwen.html#vraag-2-1a">→ les 2, opdracht 1 (denkvraag 2.1a)</a> · Je antwoord staat daar ook: het wordt op beide plekken bewaard.</p></div><p class="uitleg-regel"><a class="uitleg no-print-link" href="drones-bouwen.html#les-02-opdracht-1">→ uitleg in les 2, opdracht 1</a></p></div></div>
+    <div class="les" id="logboek-les-02-opdracht-2"><div class="les-head"><span class="les-nr">OPDRACHT 2</span><h3>Bereid je vragen voor</h3><span class="wanneer">thuis, vóór 8 december</span></div><div class="les-body"><p class="opdr">Maak je vragen uit les 1 af in <a href="#logboek-vragen-frencken"><strong>de tabel bij les 1, opdracht 6</strong></a>: open vragen, minstens één over de mensen en één over de techniek, met de deelvraag en wat je hoopt te weten te komen. Vul ook in wie welke vraag stelt.</p><div class="vinken"><label class="vink"><input type="checkbox" data-veld="l02-vragen-open"><span>Mijn vragen zijn open en hebben een deelvraag erachter</span></label><label class="vink"><input type="checkbox" data-veld="l02-vragen-verdeeld"><span>Met mijn duo afgesproken wie welke vraag stelt</span></label></div><h4 class="sub">Ons focusonderdeel <a class="uitleg" href="drones-bouwen.html#les-02-focusonderdeel">→ uitleg in les 2, opdracht 2, stap 6</a></h4><div class="focus"><label class="vink"><input type="radio" name="l02-focus" value="Productiehal" data-veld="l02-focus"><span>Productiehal</span></label><label class="vink"><input type="radio" name="l02-focus" value="Engineering Lab" data-veld="l02-focus"><span>Engineering Lab</span></label><label class="vink"><input type="radio" name="l02-focus" value="Machinefabriek" data-veld="l02-focus"><span>Machinefabriek</span></label><label class="vink"><input type="radio" name="l02-focus" value="Trial Day" data-veld="l02-focus"><span>Trial Day</span></label></div><div class="veld"><label for="lb-l02-focus-waarom">Waarom kozen jullie dit onderdeel? <span class="hint">één of twee zinnen</span></label><textarea class="vak" id="lb-l02-focus-waarom" data-veld="l02-focus-waarom" style="--regels:2" aria-label="Waarom kozen jullie dit onderdeel?"></textarea></div><p class="uitleg-regel"><a class="uitleg no-print-link" href="drones-bouwen.html#les-02-opdracht-2">→ uitleg in les 2, opdracht 2</a></p></div></div>
+    <div class="deel-kop" id="logboek-les-02-deel-b"><span>Deel B</span> Tijdens het bezoek · 8 december</div>
+    <div class="les" id="logboek-les-02-opdracht-3"><div class="les-head"><span class="les-nr">OPDRACHT 3</span><h3>Luister, kijk en vraag</h3><span class="wanneer">tijdens het bezoek: kijkkaart op papier · thuis overnemen</span></div><div class="les-body"><p class="opdr">Tijdens het bezoek vul je je <a href="werkbladen/kijkkaart-les02.html">kijkkaart</a> in, in steekwoorden. Neem hier per onderdeel je steekwoorden over.</p><div class="scroll"><table class="kijk"><thead><tr><th style="width:30%">Onderdeel</th><th>Wat zag ik? (steekwoorden)</th><th>Wat lijkt op onze drone? (steekwoorden)</th></tr></thead><tbody><tr><td class="onderdeel"><b>Introductie + hbo-studenten</b><i>let op: wat maakt Frencken, en voor wie? Welke opleiding doen de hbo-studenten, en wat doen ze bij Frencken?</i></td><td><div class="veld"><textarea class="vak" id="lb-l02-kk-intro-zag" data-veld="l02-kk-intro-zag" style="--regels:2" aria-label="l02-kk-intro-zag"></textarea></div></td><td><div class="veld"><textarea class="vak" id="lb-l02-kk-intro-drone" data-veld="l02-kk-intro-drone" style="--regels:2" aria-label="l02-kk-intro-drone"></textarea></div></td></tr><tr><td class="onderdeel"><b>Productiehal DB12</b><i>let op: schoon werken, vaste volgorde, wanneer controleren ze?</i></td><td><div class="veld"><textarea class="vak" id="lb-l02-kk-db12-zag" data-veld="l02-kk-db12-zag" style="--regels:2" aria-label="l02-kk-db12-zag"></textarea></div></td><td><div class="veld"><textarea class="vak" id="lb-l02-kk-db12-drone" data-veld="l02-kk-db12-drone" style="--regels:2" aria-label="l02-kk-db12-drone"></textarea></div></td></tr><tr><td class="onderdeel"><b>Engineering Lab</b><i>let op: tekenen op de computer, meetinstrumenten, hoe nauwkeurig?</i></td><td><div class="veld"><textarea class="vak" id="lb-l02-kk-lab-zag" data-veld="l02-kk-lab-zag" style="--regels:2" aria-label="l02-kk-lab-zag"></textarea></div></td><td><div class="veld"><textarea class="vak" id="lb-l02-kk-lab-drone" data-veld="l02-kk-lab-drone" style="--regels:2" aria-label="l02-kk-lab-drone"></textarea></div></td></tr><tr><td class="onderdeel"><b>Machinefabriek H16</b><i>let op: draaien en frezen, materialen, wat doet de machine, wat de mens?</i></td><td><div class="veld"><textarea class="vak" id="lb-l02-kk-h16-zag" data-veld="l02-kk-h16-zag" style="--regels:2" aria-label="l02-kk-h16-zag"></textarea></div></td><td><div class="veld"><textarea class="vak" id="lb-l02-kk-h16-drone" data-veld="l02-kk-h16-drone" style="--regels:2" aria-label="l02-kk-h16-drone"></textarea></div></td></tr><tr><td class="onderdeel"><b>Trial Day</b><i>let op: wat maak je, hoe nauwkeurig moet het?</i></td><td><div class="veld"><textarea class="vak" id="lb-l02-kk-trial-zag" data-veld="l02-kk-trial-zag" style="--regels:2" aria-label="l02-kk-trial-zag"></textarea></div></td><td><div class="veld"><textarea class="vak" id="lb-l02-kk-trial-drone" data-veld="l02-kk-trial-drone" style="--regels:2" aria-label="l02-kk-trial-drone"></textarea></div></td></tr></tbody></table></div><h4 class="sub">Mijn vragen bij Frencken</h4><p class="opdr">Noteer per vraag wie antwoordde (functie of opleiding, <strong>geen naam</strong>), het antwoord, en in één zin of het antwoord bruikbaar was en wat je de volgende keer anders zou vragen.</p><div class="scroll dyn-wrap"><table class="dyn" data-tabel="l02-gesteld" data-kolommen="4" data-min="2" data-papier="4" data-regels="2"><thead><tr><th style="width:26%">Mijn vraag</th><th style="width:17%">Wie antwoordde (functie)</th><th style="width:31%">Antwoord (steekwoorden)</th><th style="width:26%">Bruikbaar? Volgende keer vraag ik…</th><th class="no-print weg-kol" aria-label="verwijderen"></th></tr></thead><tbody></tbody></table></div><button type="button" class="plus no-print" data-plus="l02-gesteld">+ regel</button><p class="uitleg-regel"><a class="uitleg no-print-link" href="drones-bouwen.html#les-02-opdracht-3">→ uitleg in les 2, opdracht 3</a></p></div></div>
+    <div class="deel-kop" id="logboek-les-02-deel-c"><span>Deel C</span> Na het bezoek · thuis, vóór les 3, ongeveer 45 minuten</div>
+    <div class="les" id="logboek-les-02-opdracht-4"><div class="les-head"><span class="les-nr">OPDRACHT 4</span><h3>Werk je kijkkaart uit</h3><span class="wanneer">thuis, vóór 15 december</span></div><div class="les-body"><p class="opdr">Zet je kijkkaart en je vragen over in de bewijstabellen. Bron is steeds: excursie Frencken, les 2, plus wie of welk onderdeel.</p><ul class="patroon"><li><a href="#deelvraag-1"><b>Deelvraag 1 (Wie)</b></a>: wie werken er bij Frencken, met welke opleiding, en wat doen ze? Welke beroepen van Summa zag je terug bij Frencken?</li><li><a href="#deelvraag-2"><b>Deelvraag 2 (Wat)</b></a>: wat Frencken doet om onderdelen precies genoeg te maken en te controleren (tolerantie, meten).</li><li><a href="#deelvraag-5"><b>Deelvraag 5 (Waarom)</b></a>: wat je zag over aluminium: waarom gebruiken ze het, en hoe wordt het bewerkt?</li><li><b>Je vragen</b>: bij de deelvraag die je achter de vraag schreef. <b>Je kijkkaart</b>: per onderdeel een observatie bij de deelvraag die past.</li></ul><div class="foto-vak" data-foto="l02-schetsen" data-max="6"><div class="foto-kop"><span class="lbl">Schetsen of foto's bij de onderdelen (foto alleen als het mocht)</span><label class="plus no-print">+ foto<input type="file" accept="image/*" capture="environment" multiple></label></div><div class="foto-grid"></div><div class="foto-leeg">Plak of teken hier je foto of schets.</div></div><div class="dv-blok" id="lb-vraag-2-2"><div class="denkvraag"><span class="badge"><span class="num">Denkvraag 2.2</span> <span class="dv-tag">na het bezoek</span></span><p>Waarom zou Frencken onderdelen laten maken door CNC-machines, terwijl jullie in les 5 de busjes met de hand op de draaibank draaien?</p></div><div class="veld"><label for="lb-dv-2-2">Mijn antwoord <span class="hint">eerst zelf, zonder op te zoeken</span></label><textarea class="vak" id="lb-dv-2-2" data-vraag="2.2" style="--regels:4" aria-label="Mijn antwoord"></textarea></div><p class="dv-voet">Het voorbeeldantwoord staat op de leerlingpagina. Open het pas als je zelf geschreven hebt. <a class="uitleg" href="drones-bouwen.html#vraag-2-2">→ les 2, opdracht 4 (denkvraag 2.2)</a> · Je antwoord staat daar ook: het wordt op beide plekken bewaard.</p></div><div class="dv-blok" id="lb-vraag-2-1b"><div class="denkvraag"><span class="badge"><span class="num">Denkvraag 2.1b</span> <span class="dv-tag">na het bezoek</span></span><p>Klopte je voorspelling bij 2.1a? Wat doet Frencken echt om zeker te weten dat een onderdeel goed is? En hoe zou jij straks controleren of jullie busjes en frame goed zijn?</p></div><div class="veld"><label for="lb-dv-2-1b">Mijn antwoord <span class="hint">eerst zelf, zonder op te zoeken</span></label><textarea class="vak" id="lb-dv-2-1b" data-vraag="2.1b" style="--regels:4" aria-label="Mijn antwoord"></textarea></div><p class="dv-voet">Het voorbeeldantwoord staat op de leerlingpagina. Open het pas als je zelf geschreven hebt. <a class="uitleg" href="drones-bouwen.html#vraag-2-1b">→ les 2, opdracht 4 (denkvraag 2.1b)</a> · Je antwoord staat daar ook: het wordt op beide plekken bewaard.</p></div><div class="veld"><label for="lb-l02-vergelijk">Vergelijk met de voorbeeldantwoorden van 2.1a, 2.1b, 2.2 en 2.3: wat had je goed voorspeld, en wat niet?</label><textarea class="vak" id="lb-l02-vergelijk" data-veld="l02-vergelijk" style="--regels:3" aria-label="Vergelijk met de voorbeeldantwoorden van 2.1a, 2.1b, 2.2 en 2.3: wat had je goed voorspeld, en wat niet?"></textarea></div><div class="exit" id="logboek-les-02-exitkaart"><h4>Exitkaart les 2 <span>2 minuten · zonder iets op te zoeken · de papieren kaart geef je af aan het begin van les 3</span></h4><div class="veld"><label for="lb-l02-exit-1">1. Wat is tolerantie? Leg het uit in je eigen woorden en met een getal.</label><textarea class="vak" id="lb-l02-exit-1" data-veld="l02-exit-1" style="--regels:2" aria-label="1. Wat is tolerantie? Leg het uit in je eigen woorden en met een getal."></textarea></div><div class="veld"><label for="lb-l02-exit-2">2. Welke vraag aan Frencken leverde het meeste op, en waarom?</label><textarea class="vak" id="lb-l02-exit-2" data-veld="l02-exit-2" style="--regels:2" aria-label="2. Welke vraag aan Frencken leverde het meeste op, en waarom?"></textarea></div><div class="veld"><span class="vlabel">3. Hoe zeker ben je dat je in les 5 je busjes binnen de tolerantie kunt draaien en dat met een schuifmaat kunt laten zien?</span><div class="schaal"><span class="pool">helemaal niet zeker</span><label><input type="radio" name="l02-exit-3" value="1" data-veld="l02-exit-3"><span>1</span></label><label><input type="radio" name="l02-exit-3" value="2" data-veld="l02-exit-3"><span>2</span></label><label><input type="radio" name="l02-exit-3" value="3" data-veld="l02-exit-3"><span>3</span></label><label><input type="radio" name="l02-exit-3" value="4" data-veld="l02-exit-3"><span>4</span></label><span class="pool">heel zeker</span></div></div></div><p class="uitleg-regel"><a class="uitleg no-print-link" href="drones-bouwen.html#les-02-opdracht-4">→ uitleg in les 2, opdracht 4</a></p></div></div>
+    <div class="les" id="logboek-les-02-drie-zinnen"><div class="les-head logboek"><span class="les-nr">LOGBOEK</span><h3>Drie zinnen over jezelf</h3><span class="wanneer">thuis, vóór 15 december</span></div><div class="les-body"><div class="veld"><label for="lb-l02-z-aan">Dit sprak me aan <span class="hint">welk onderdeel, welk werk of welk beroep? Waarom?</span></label><textarea class="vak" id="lb-l02-z-aan" data-veld="l02-z-aan" style="--regels:2" aria-label="Dit sprak me aan"></textarea></div><div class="veld"><label for="lb-l02-z-minder">Dit spreekt me minder aan <span class="hint">wat zou je zelf niet willen doen, en waarom niet?</span></label><textarea class="vak" id="lb-l02-z-minder" data-veld="l02-z-minder" style="--regels:2" aria-label="Dit spreekt me minder aan"></textarea></div><div class="veld"><label for="lb-l02-z-past">Past dit bij mij? <span class="hint">zou je ooit bij een bedrijf als Frencken willen werken, of een opleiding in deze richting willen doen? Leg uit.</span></label><textarea class="vak" id="lb-l02-z-past" data-veld="l02-z-past" style="--regels:3" aria-label="Past dit bij mij?"></textarea></div><p class="opdr"><strong>Stel je gok bij.</strong> Kijk naar je eerste gok bij <a href="#deelvraag-1">deelvraag 1</a>, <a href="#deelvraag-2">2</a> en <a href="#deelvraag-5">5</a>. Klopt hij nog? Vul bij <em>Gok bijgesteld</em> de datum en je nieuwe antwoord in.</p><p class="uitleg-regel"><a class="uitleg no-print-link" href="drones-bouwen.html#les-02-logboekopdracht">→ uitleg in les 2, logboekopdracht</a></p></div></div>
+    <div class="klaar"><h4>Klaar wanneer · les 2</h4><p class="hint">Dezelfde vinkjes als op de leerlingpagina.</p>
+      <div class="check-kop">Vóór het bezoek (deel A)</div><ul class="check">
+      <li><label><input type="checkbox" data-check="l02-13"><span>je hebt het werkblad Frencken ingevuld en ingeleverd;</span></label></li>
+      <li><label><input type="checkbox" data-check="l02-1"><span>je hebt A5 en A6 gelezen;</span></label></li>
+      <li><label><input type="checkbox" data-check="l02-2"><span>je hebt denkvraag 2.3 en 2.1a als voorspelling beantwoord;</span></label></li>
+      <li><label><input type="checkbox" data-check="l02-3"><span>je hebt minstens twee open vragen, met bij elke vraag de deelvraag en wat je hoopt te weten te komen;</span></label></li>
+      <li><label><input type="checkbox" data-check="l02-4"><span>je hebt met je duo een focusonderdeel gekozen en in je logboek opgeschreven waarom (opdracht 2, stap 6).</span></label></li>
+      </ul><div class="check-kop">Tijdens het bezoek (deel B)</div><ul class="check">
+      <li><label><input type="checkbox" data-check="l02-5"><span>je kijkkaart heeft bij alle vier de onderdelen van de rondleiding een regel;</span></label></li>
+      <li><label><input type="checkbox" data-check="l02-6"><span>je hebt minstens één vraag zelf gesteld en het antwoord en de functie van wie antwoordde genoteerd.</span></label></li>
+      </ul><div class="check-kop">Na het bezoek (deel C), deadline begin les 3 (dinsdag 15 december)</div><ul class="check">
+      <li><label><input type="checkbox" data-check="l02-7"><span>je kijkkaart is uitgewerkt in de bewijstabellen van deelvraag 1, 2 en 5, met schetsen of foto's;</span></label></li>
+      <li><label><input type="checkbox" data-check="l02-8"><span>bij elke vraag staat of het antwoord bruikbaar was;</span></label></li>
+      <li><label><input type="checkbox" data-check="l02-9"><span>je hebt denkvraag 2.1b en 2.2 beantwoord en je voorspellingen vergeleken met de voorbeeldantwoorden;</span></label></li>
+      <li><label><input type="checkbox" data-check="l02-10"><span>je drie zinnen over wat je wel en niet aanspreekt staan in je logboek;</span></label></li>
+      <li><label><input type="checkbox" data-check="l02-11"><span>je gok bij deelvraag 1, 2 en 5 is bijgesteld, met datum;</span></label></li>
+      <li><label><input type="checkbox" data-check="l02-12"><span>je exitkaart is ingevuld en ligt klaar om af te geven.</span></label></li>
+      </ul></div>
+  </section>
+  <!-- ═══ LOGBOEK LES 02 EINDE ═══ -->
+
+  <!-- ═══ NIEUWE LES IN LOGBOEK HIERBOVEN TOEVOEGEN ═══ -->
+  <div class="volgt no-print"><b>Hier volgt</b> Les 3 · dinsdag 15 december · komt hier zodra de les klaar is.</div>
+
+  <footer>
+    <span>HAVO-P Profielproject · havo 4 · mijn logboek</span>
+    <span>10 bijeenkomsten · 1 dec 2026 – 23 feb 2027</span>
+    <span>Drone bouwen · met Summa Mechatronica</span>
+  </footer>
+</div></div>
+<script>
+/* ══ Online logboek Drone bouwen ══
+   Opslag in deze browser (localStorage):
+   - denkvragen:  'drone-bouwen:vraag-<nr>'   (dezelfde sleutel als de leerlingpagina: één antwoord, twee plekken)
+   - vinkjes Klaar wanneer: 'drone-bouwen:check-<id>'  (idem)
+   - al het andere: 'drone-logboek:<veld>'  (tabellen en foto's als JSON)
+   ?demo in de adresbalk vult alles met een voorbeeld, zonder iets op te slaan. */
+(function(){
+  var LB = 'drone-logboek:', GD = 'drone-bouwen:';
+  var DEMO = /[?&]demo\b/.test(location.search);
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function set(k, v){ if(DEMO) return true; try{ localStorage.setItem(k, v); return true; }catch(e){ return false; } }
+  function sleutel(el){
+    if(el.dataset.vraag) return GD + 'vraag-' + el.dataset.vraag;
+    if(el.dataset.check) return GD + 'check-' + el.dataset.check;
+    return LB + el.dataset.veld;
+  }
+  var status = document.getElementById('status');
+  function meld(t){ if(status){ status.textContent = t; } }
+
+  /* ── meegroeiende vakken + afdrukkopie ── */
+  function kopie(ta){
+    var d = ta.nextElementSibling;
+    if(!d || !d.classList.contains('afdruk')){
+      d = document.createElement('div'); d.className = 'afdruk' + (ta.dataset.vraag ? ' dv' : '');
+      d.setAttribute('aria-hidden', 'true'); d.style.cssText = ta.getAttribute('style') || '';
+      ta.parentNode.insertBefore(d, ta.nextSibling);
+    }
+    return d;
+  }
+  function groei(ta){
+    kopie(ta).textContent = ta.value;
+    if(!ta.offsetParent) return;
+    ta.style.height = 'auto';
+    ta.style.height = (ta.scrollHeight + 2) + 'px';
+  }
+  function allesGroeien(){ document.querySelectorAll('textarea.vak').forEach(groei); }
+
+  /* ── losse velden ── */
+  function zetVeld(el, v){
+    if(el.type === 'checkbox') el.checked = (v === '1');
+    else if(el.type === 'radio') el.checked = (v === el.value);
+    else el.value = v == null ? '' : v;
+  }
+  function leesVelden(bron){
+    document.querySelectorAll('[data-veld]:not(.cel),[data-vraag],input[data-check]').forEach(function(el){
+      var v = bron(el); if(v != null) zetVeld(el, v);
+    });
+  }
+  function bewaarVeld(el){
+    var v = el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value;
+    if(el.type === 'radio' && !el.checked) return;
+    if(!set(sleutel(el), v)) meld('Opslaan mislukt: de opslag van je browser is vol.');
+  }
+
+  /* ── tabellen met "+ regel" ── */
+  function rijen(t){ try{ return JSON.parse(get(LB + 'tabel-' + t.dataset.tabel) || '[]'); }catch(e){ return []; } }
+  function bewaarTabel(t){
+    var data = [];
+    t.querySelectorAll('tbody tr:not(.papier)').forEach(function(tr){
+      data.push([].map.call(tr.querySelectorAll('textarea'), function(ta){ return ta.value; }));
+    });
+    while(data.length && data[data.length - 1].every(function(c){ return !c.trim(); }) && data.length > +t.dataset.min) data.pop();
+    set(LB + 'tabel-' + t.dataset.tabel, JSON.stringify(data));
+  }
+  function bouwTabel(t, data){
+    var n = +t.dataset.kolommen, min = +t.dataset.min, pap = +t.dataset.papier, reg = t.dataset.regels || 2;
+    var tb = t.querySelector('tbody'); tb.innerHTML = '';
+    var aantal = Math.max(data.length, min);
+    for(var r = 0; r < aantal; r++){
+      var tr = document.createElement('tr');
+      for(var c = 0; c < n; c++){
+        var td = document.createElement('td'), ta = document.createElement('textarea');
+        ta.className = 'vak cel'; ta.setAttribute('style', '--regels:' + reg);
+        ta.setAttribute('aria-label', t.querySelectorAll('thead th')[c].textContent + ', regel ' + (r + 1));
+        ta.value = (data[r] && data[r][c]) || '';
+        td.appendChild(ta); tr.appendChild(td);
+      }
+      var tw = document.createElement('td'); tw.className = 'weg-kol no-print';
+      tw.innerHTML = '<button type="button" class="weg" title="Regel verwijderen" aria-label="Regel verwijderen">×</button>';
+      tr.appendChild(tw); tb.appendChild(tr);
+    }
+    /* lege papieren regels voor de afdruk, tot het minimum voor op papier */
+    var gevuld = data.filter(function(rij){ return rij.some(function(c){ return c.trim(); }); }).length;
+    for(var p = gevuld > 0 ? aantal : 0; p < pap; p++){
+      var pr = document.createElement('tr'); pr.className = 'papier';
+      pr.innerHTML = new Array(n + 1).join('<td></td>'); tb.appendChild(pr);
+    }
+    if(gevuld === 0) [].forEach.call(tb.querySelectorAll('tr:not(.papier)'), function(tr){ tr.classList.add('alleen-scherm-rij'); });
+    t.classList.toggle('lang', pap > 8);
+    tb.querySelectorAll('textarea').forEach(groei);
+  }
+
+  /* ── foto's: verkleind (max 1000 px, JPEG) als JSON-lijst ── */
+  function fotos(v){ try{ return JSON.parse(get(LB + 'foto-' + v.dataset.foto) || '[]'); }catch(e){ return []; } }
+  function bewaarFotos(v, lijst){ return set(LB + 'foto-' + v.dataset.foto, JSON.stringify(lijst)); }
+  function toonFotos(v, lijst){
+    var g = v.querySelector('.foto-grid'); g.innerHTML = '';
+    lijst.forEach(function(f, i){
+      var k = document.createElement('div'); k.className = 'foto-kaart';
+      k.innerHTML = '<img alt=""><input type="text" placeholder="Bijschrift" aria-label="Bijschrift bij de foto"><button type="button" class="weg no-print" title="Foto verwijderen" aria-label="Foto verwijderen">×</button>';
+      k.querySelector('img').src = f.data; k.querySelector('img').alt = f.bij || 'Foto';
+      var inp = k.querySelector('input'); inp.value = f.bij || '';
+      inp.addEventListener('input', function(){ var l = fotos(v); if(l[i]){ l[i].bij = inp.value; bewaarFotos(v, l); } });
+      k.querySelector('.weg').addEventListener('click', function(){
+        if(!confirm('Deze foto verwijderen?')) return;
+        var l = fotos(v); l.splice(i, 1); bewaarFotos(v, l); toonFotos(v, l);
+      });
+      g.appendChild(k);
+    });
+    v.classList.toggle('leeg', lijst.length === 0);
+  }
+  function verklein(file, cb){
+    var r = new FileReader();
+    r.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var m = 1000, w = img.width, h = img.height, s = Math.min(1, m / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', 0.72));
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  }
+
+  /* ── opbouw ── */
+  function laad(){
+    leesVelden(function(el){ return get(sleutel(el)); });
+    document.querySelectorAll('table.dyn').forEach(function(t){ bouwTabel(t, rijen(t)); });
+    document.querySelectorAll('.foto-vak').forEach(function(v){ toonFotos(v, fotos(v)); });
+    allesGroeien();
+  }
+
+  /* ── gebeurtenissen (delegatie) ── */
+  document.addEventListener('input', function(e){
+    var el = e.target;
+    if(el.classList.contains('cel')){ bewaarTabel(el.closest('table')); groei(el); return; }
+    if(el.matches('[data-veld],[data-vraag]')){ bewaarVeld(el); if(el.tagName === 'TEXTAREA') groei(el); }
+  });
+  document.addEventListener('change', function(e){
+    var el = e.target;
+    if(el.matches('input[type=checkbox],input[type=radio]') && el.matches('[data-veld],[data-check]')) bewaarVeld(el);
+    if(el.type === 'file' && el.closest('.foto-vak')){
+      var v = el.closest('.foto-vak'), max = +v.dataset.max, files = [].slice.call(el.files);
+      files.forEach(function(f){
+        verklein(f, function(data){
+          var l = fotos(v);
+          if(max === 1) l = [];
+          if(l.length >= max){ alert('Hier passen maximaal ' + max + " foto's."); return; }
+          l.push({ data: data, bij: '' });
+          if(!bewaarFotos(v, l)){ alert('Deze foto past niet meer in de opslag van je browser. Verwijder een andere foto, of lever hem apart in.'); return; }
+          toonFotos(v, l);
+        });
+      });
+      el.value = '';
+    }
+  });
+  document.addEventListener('click', function(e){
+    var p = e.target.closest('[data-plus]');
+    if(p){
+      var t = document.querySelector('table.dyn[data-tabel="' + p.dataset.plus + '"]');
+      var data = rijen(t), n = +t.dataset.kolommen, huidig = t.querySelectorAll('tbody tr:not(.papier)').length;
+      while(data.length < huidig) data.push(new Array(n).fill(''));
+      data.push(new Array(n).fill(''));
+      set(LB + 'tabel-' + t.dataset.tabel, JSON.stringify(data));
+      if(DEMO){ t._demo = data; }
+      bouwTabel(t, DEMO ? data : rijen(t));
+      var laatste = t.querySelectorAll('tbody tr:not(.papier)'); laatste = laatste[laatste.length - 1];
+      if(laatste) laatste.querySelector('textarea').focus();
+      return;
+    }
+    var w = e.target.closest('table.dyn button.weg');
+    if(w){
+      var tr = w.closest('tr'), tab = w.closest('table');
+      var leeg = [].every.call(tr.querySelectorAll('textarea'), function(ta){ return !ta.value.trim(); });
+      if(!leeg && !confirm('Deze regel verwijderen?')) return;
+      tr.parentNode.removeChild(tr); bewaarTabel(tab); bouwTabel(tab, rijen(tab));
+    }
+  });
+  /* antwoord op de leerlingpagina gewijzigd in een ander tabblad: hier bijwerken */
+  window.addEventListener('storage', function(e){
+    if(!e.key || e.key.indexOf(GD) !== 0) return;
+    leesVelden(function(el){ return sleutel(el) === e.key ? e.newValue : null; });
+    allesGroeien();
+  });
+  window.addEventListener('resize', function(){ clearTimeout(window._lbW); window._lbW = setTimeout(allesGroeien, 120); });
+  window.addEventListener('beforeprint', allesGroeien);
+
+  /* ── alle sleutels van dit logboek ── */
+  function mijnSleutels(){
+    var uit = [];
+    try{ for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k.indexOf(LB) === 0 || k.indexOf(GD + 'vraag-') === 0 || k.indexOf(GD + 'check-') === 0) uit.push(k); } }catch(e){}
+    return uit;
+  }
+  document.getElementById('wis').addEventListener('click', function(){
+    if(!confirm('Alles wissen? Al je antwoorden, tabellen en foto\'s in dit logboek worden verwijderd, ook je antwoorden op de denkvragen en je vinkjes op de leerlingpagina.')) return;
+    if(!confirm('Weet je het echt zeker? Dit kun je niet ongedaan maken. Tip: exporteer eerst een reservekopie.')) return;
+    mijnSleutels().forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+    location.reload();
+  });
+  document.getElementById('export').addEventListener('click', function(){
+    var data = {};
+    mijnSleutels().forEach(function(k){ data[k] = get(k); });
+    var naam = (get(LB + 'naam') || 'logboek').replace(/[^\w\- ]+/g, '').trim() || 'logboek';
+    var blob = new Blob([JSON.stringify({ logboek: 'drone-bouwen', versie: 1, datum: new Date().toISOString(), data: data }, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Logboek drone - ' + naam + '.json';
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    meld('Reservekopie gedownload. Zet het bestand op een veilige plek.');
+  });
+  var imp = document.getElementById('import-bestand');
+  document.getElementById('import').addEventListener('click', function(){ imp.click(); });
+  imp.addEventListener('change', function(){
+    var f = imp.files[0]; if(!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try{
+        var j = JSON.parse(r.result);
+        if(j.logboek !== 'drone-bouwen' || !j.data) throw new Error('geen logboek');
+        if(!confirm('Dit bestand vervangt wat nu in je logboek staat. Doorgaan?')) return;
+        mijnSleutels().forEach(function(k){ localStorage.removeItem(k); });
+        Object.keys(j.data).forEach(function(k){ if(k.indexOf(LB) === 0 || k.indexOf(GD) === 0) localStorage.setItem(k, j.data[k]); });
+        location.reload();
+      }catch(e){ alert('Dit bestand kan niet worden ingelezen. Kies een bestand dat je met "Exporteer" hebt gemaakt.'); }
+    };
+    r.readAsText(f); imp.value = '';
+  });
+
+  /* ── demo-vulling: lange antwoorden, extra regels en foto's ── */
+  function demoFoto(tekst, kleur){
+    var c = document.createElement('canvas'); c.width = 900; c.height = 600;
+    var x = c.getContext('2d'); x.fillStyle = kleur; x.fillRect(0, 0, 900, 600);
+    x.strokeStyle = 'rgba(255,255,255,.35)'; for(var i = 0; i < 900; i += 45){ x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 600); x.stroke(); }
+    x.fillStyle = '#fff'; x.font = 'bold 48px sans-serif'; x.fillText(tekst, 40, 320);
+    return c.toDataURL('image/jpeg', 0.7);
+  }
+  if(DEMO){
+    var lang = 'Dit is een demo-antwoord om te controleren dat het vak meegroeit en dat in de afdruk de hele tekst te zien is, ook als het antwoord langer is dan het vak. ';
+    var demo = {};
+    document.querySelectorAll('[data-veld]:not(.cel),[data-vraag]').forEach(function(el){
+      var k = sleutel(el);
+      if(el.tagName === 'TEXTAREA') demo[k] = el.dataset.vraag === '2.1b' ? new Array(7).join(lang) : lang + lang;
+      else if(el.type === 'text') demo[k] = el.closest('.datum') ? '01-12' : 'Demo ' + el.dataset.veld;
+      else if(el.type === 'checkbox') demo[k] = '1';
+      else if(el.type === 'radio'){ if(el.value === '3' || el.value === 'Machinefabriek' || el.value === 'klein') demo[k] = el.value; }
+    });
+    document.querySelectorAll('input[data-check]').forEach(function(el){ demo[sleutel(el)] = '1'; });
+    get = function(k){
+      if(k.indexOf(LB + 'tabel-') === 0){
+        var rows = []; for(var i = 0; i < 4; i++) rows.push(['Bewijs ' + (i + 1) + ': ' + lang, 'Rondleiding Summa, les 1', 'Wat het zegt: ' + lang]);
+        return JSON.stringify(rows);
+      }
+      if(k.indexOf(LB + 'foto-') === 0){
+        var n = k.indexOf('schetsen') > 0 ? 3 : 1, l = [];
+        for(var j = 0; j < n; j++) l.push({ data: demoFoto('Demo-foto ' + (j + 1), ['#1e5f8c', '#c43b2e', '#b07a12'][j % 3]), bij: 'Bijschrift bij demo-foto ' + (j + 1) });
+        return JSON.stringify(l);
+      }
+      return k in demo ? demo[k] : null;
+    };
+    meld('Demo: niets wordt bewaard.');
+  }
+
+  laad();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(allesGroeien);
+})();
+</script>
+</body>
+</html>

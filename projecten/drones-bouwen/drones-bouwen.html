@@ -508,6 +508,15 @@
     #print-antwoorden .pa-a{white-space:pre-wrap;margin:0;}
     #print-antwoorden .pa-leeg{color:#777;font-style:italic;margin:0;}
   }
+  /* Knop naar het online logboek + stabiele ankers (links vanuit logboek.html) */
+  .logboek-knop{display:inline-block;font-family:'Archivo',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--red);color:#fff;text-decoration:none;padding:11px 18px;box-shadow:0 4px 12px rgba(0,0,0,.18);}
+  .logboek-knop::before{content:"✎ ";}
+  .logboek-knop:hover{background:var(--ink);color:#fff;}
+  .logboek-rij{margin:-8px 0 20px;}
+  [id^="les-0"],[id^="vraag-"]{scroll-margin-top:24px;}
+  .les:target,.denkvraag:target,li:target,h3:target,.exitkaart:target{outline:2px solid var(--blue);outline-offset:6px;}
+
   /* ---------- Print-aanvullingen ---------- */
   @media print{
     .stempel{transform:none;}
@@ -713,7 +722,8 @@
       <div class="tb-cell"><dt>Plek</dt><dd>Summa Mechatronica</dd></div>
       <div class="tb-cell breed"><dt>Je werkt</dt><dd>de rondleiding met de groep, het solderen alleen, de check met je duo</dd></div>
     </dl>
-    <div class="werkbladen"><b>Werkbladen</b><a href="werkbladen/checkkaart-les01.html">Checkkaart les 1 (A5)</a><a href="werkbladen/logboek-sjabloon.html">Logboek-sjabloon (A4)</a></div>
+    <div class="werkbladen"><b>Werkbladen</b><a href="werkbladen/checkkaart-les01.html">Checkkaart les 1 (A5)</a></div>
+    <p class="no-print logboek-rij"><a class="logboek-knop" href="logboek.html#logboek-les-01">Open je online logboek · les 1</a></p>
 
     <div class="prose">
       <h3 class="kop">Waarom deze les?</h3>
@@ -759,9 +769,9 @@
         </tbody>
       </table></div>
 
-      <h3 class="kop">Je logboek</h3>
-      <p>Je krijgt een logboek-sjabloon <span class="open">[docent: op papier of digitaal]</span>. Daarin staat al een pagina voor elk van de zes deelvragen. Elke pagina ziet er zo uit:</p>
-      <div class="werkbladen" style="margin:0 0 12px"><b>Sjabloon</b><a href="werkbladen/logboek-sjabloon.html">Logboek-sjabloon: printen of digitaal invullen</a></div>
+      <h3 class="kop" id="les-01-logboek">Je logboek</h3>
+      <p>Je logboek vul je <strong>online</strong> in: <a href="logboek.html">open je logboek</a>. Daarin staan alle opdrachten en vragen van elke les bij elkaar, plus een pagina voor elk van de zes deelvragen. Je antwoorden worden bewaard in je browser (gebruik dus steeds dezelfde computer en browser). Met de knop <strong>Download als PDF</strong> lever je je logboek in. Bij elke opdracht staat een link terug naar de uitleg op deze pagina. Liever op papier? Print het lege logboek. Elke deelvraagpagina ziet er zo uit:</p>
+      <p class="no-print"><a class="logboek-knop" href="logboek.html">Open je online logboek</a></p>
       <div class="sjabloon">
         <span class="sj-lbl">Logboekpagina</span>
         <p><strong>Deelvraag [nummer]:</strong> [de deelvraag]</p>
@@ -779,7 +789,7 @@
     </div>
 
     <!-- Opdracht 1 -->
-    <div class="les">
+    <div class="les" id="les-01-opdracht-1">
       <div class="les-head"><span class="les-nr">OPDRACHT 1</span><h3>Rondleiding: wie werkt hier en wat doen ze?</h3></div>
       <div class="les-body">
         <span class="wanneer">In de les: steekwoorden. Thuis: uitwerken.</span>
@@ -791,7 +801,7 @@
           <li><strong>Eén ding dat je aanspreekt</strong>: een machine, een beroep of een stuk werk. Waarom?</li>
         </ol>
 
-        <div class="denkvraag">
+        <div class="denkvraag" id="vraag-1-1">
           <span class="badge"><span class="num">Denkvraag 1.1</span></span>
           <p>Wat denk jij dat een technicus in deze werkplaats moet kunnen dat je níet uit een boek kunt leren?</p>
         </div>
@@ -805,7 +815,7 @@
     </div>
 
     <!-- Opdracht 2 -->
-    <div class="les">
+    <div class="les" id="les-01-opdracht-2">
       <div class="les-head"><span class="les-nr">OPDRACHT 2</span><h3>De zes deelvragen: je kompas</h3></div>
       <div class="les-body">
         <span class="wanneer">In de les: je gokken. Thuis: denkvraag 1.2.</span>
@@ -826,7 +836,7 @@
           <li><strong>Thuis:</strong> zet je steekwoorden van de rondleiding in de bewijstabel van deelvraag 1. Gebruik voor elk beroep een eigen regel. Bron: rondleiding Summa, les 1.</li>
         </ol>
 
-        <div class="denkvraag">
+        <div class="denkvraag" id="vraag-1-2">
           <span class="badge"><span class="num">Denkvraag 1.2</span> <span class="dv-tag">thuis</span></span>
           <p>Waarom zou het handig zijn om nu al op te schrijven wat je denkt, terwijl je het antwoord nog niet weet?</p>
         </div>
@@ -840,7 +850,7 @@
     </div>
 
     <!-- Opdracht 3 -->
-    <div class="les">
+    <div class="les" id="les-01-opdracht-3">
       <div class="les-head"><span class="les-nr">OPDRACHT 3</span><h3>Voorspel, kijk en lees: hoe ontstaat een goede soldeerverbinding?</h3></div>
       <div class="les-body">
         <span class="wanneer">In de les.</span>
@@ -851,7 +861,7 @@
           <li><strong>Lees</strong> in <em>Achtergrond &amp; vakkennis</em> sectie <a href="#a1"><strong>A1 Solderen: zo maak je een goede soldeerverbinding</strong></a>. Open daarna pas het voorbeeldantwoord.</li>
         </ol>
 
-        <div class="denkvraag">
+        <div class="denkvraag" id="vraag-1-3">
           <span class="badge"><span class="num">Denkvraag 1.3</span> <span class="dv-tag">vóór de demo</span></span>
           <p>Wat denk jij dat er gebeurt als je het tin eerst op de bout smelt en dat druppeltje daarna op het pootje legt, in plaats van eerst pad en pootje te verwarmen?</p>
         </div>
@@ -865,7 +875,7 @@
     </div>
 
     <!-- Opdracht 4 -->
-    <div class="les">
+    <div class="les" id="les-01-opdracht-4">
       <div class="les-head"><span class="les-nr">OPDRACHT 4</span><h3>Soldeer je oefenprint</h3></div>
       <div class="les-body">
         <span class="wanneer">In de les. Je hebt ongeveer 60–70 minuten.</span>
@@ -908,7 +918,7 @@
     </div>
 
     <!-- Opdracht 5 -->
-    <div class="les">
+    <div class="les" id="les-01-opdracht-5">
       <div class="les-head"><span class="les-nr">OPDRACHT 5</span><h3>Duo-check: eerst controleren, dan pas de batterij</h3></div>
       <div class="les-body">
         <span class="wanneer">In de les.</span>
@@ -932,7 +942,7 @@
           <li>Getest? Beantwoord denkvraag 1.4. Lukt dat niet meer in de les, dan doe je het thuis.</li>
         </ol>
 
-        <div class="denkvraag">
+        <div class="denkvraag" id="vraag-1-4">
           <span class="badge"><span class="num">Denkvraag 1.4</span> <span class="dv-tag">na het testen; lukt het niet meer in de les, dan thuis</span></span>
           <p>Hoe zou jij straks de dikke accukabel aan de drone solderen, vergeleken met een dun pootje op deze print? Wat zou je anders doen, en waarom?</p>
         </div>
@@ -946,7 +956,7 @@
     </div>
 
     <!-- Opdracht 6 -->
-    <div class="les">
+    <div class="les" id="les-01-opdracht-6">
       <div class="les-head"><span class="les-nr">OPDRACHT 6</span><h3>Opruimen, logboek en exitkaart</h3></div>
       <div class="les-body">
         <ol>
@@ -954,7 +964,7 @@
           <li><strong>Was je handen.</strong></li>
           <li>Werk je logboek bij. Zie <strong>Logboekopdracht</strong> hieronder.</li>
           <li><strong>Exitkaart (2 minuten).</strong> Beantwoord deze drie vragen kort op de exitkaart die je van je docent krijgt. Geef hem af voordat je weggaat.
-            <div class="exitkaart">
+            <div class="exitkaart" id="les-01-exitkaart">
               <span class="sj-lbl">Exitkaart les 1 · <a href="werkbladen/checkkaart-les01.html">staat ook op de checkkaart</a></span>
               <ol>
                 <li>Welke fout uit A2 maakte jij het vaakst, en wat was de oorzaak?</li>
@@ -963,7 +973,7 @@
               </ol>
             </div>
           </li>
-          <li><strong>Thuis, vóór les 2: werk je rondleiding uit.</strong> Pak je aantekeningen van de rondleiding erbij. Zet ze in je logboek op de pagina van <strong>deelvraag 1</strong> (<em>Wie werken er in mechatronicabedrijven …</em>). Elk beroep, elke machine en elke werkplaatsregel die je zag, krijgt een eigen regel in de bewijstabel. Bijvoorbeeld:
+          <li id="les-01-rondleiding-uitwerken"><strong>Thuis, vóór les 2: werk je rondleiding uit.</strong> Pak je aantekeningen van de rondleiding erbij. Zet ze in je logboek op de pagina van <strong>deelvraag 1</strong> (<em>Wie werken er in mechatronicabedrijven …</em>). Elk beroep, elke machine en elke werkplaatsregel die je zag, krijgt een eigen regel in de bewijstabel. Bijvoorbeeld:
             <div class="scroll"><table class="wide">
               <thead><tr><th>Bewijs</th><th>Bron</th><th>Wat zegt dit over de deelvraag?</th></tr></thead>
               <tbody><tr><td>Een monteur bouwt een machine in elkaar volgens een tekening en test daarna of alles werkt.</td><td>Rondleiding Summa, les 1</td><td>In een mechatronicabedrijf werken mensen die een tekening kunnen lezen en heel nauwkeurig monteren en testen.</td></tr></tbody>
@@ -983,7 +993,7 @@
     </div>
 
     <div class="prose">
-      <h3 class="kop">Logboekopdracht</h3>
+      <h3 class="kop" id="les-01-logboekopdracht">Logboekopdracht</h3>
       <div class="scroll"><table>
         <thead><tr><th>Wat</th><th style="width:26%">Waar in je logboek</th><th style="width:13%">Wanneer</th></tr></thead>
         <tbody>
@@ -1020,7 +1030,7 @@
         </table></div>
       </div>
 
-      <h3 class="kop">Klaar wanneer</h3>
+      <h3 class="kop" id="les-01-klaar-wanneer">Klaar wanneer</h3>
       <div class="check-kop">Aan het eind van de les</div>
       <ul class="check">
         <li><label><input type="checkbox" data-check="l01-1"><span>je oefenprint is gesoldeerd, door je duo is gecheckt en <strong>werkt</strong> (niet af? dan heb je de check gedaan van wat je al had, en maak je hem af aan het begin van les 3; neem hem dan mee);</span></label></li>
@@ -1057,7 +1067,8 @@
       <div class="tb-cell"><dt>Vertrek en verzamelen</dt><dd><span class="open">[docent regelt: tijd, plek en vervoer]</span></dd></div>
       <div class="tb-cell breed"><dt>Je werkt</dt><dd>in je duo, in twee groepen voor de rondleidingen</dd></div>
     </dl>
-    <div class="werkbladen"><b>Werkbladen</b><a href="werkbladen/werkblad-frencken.html">Werkblad Frencken (online)</a><a href="werkbladen/Werkblad%20Frencken%20-%20leerlingen%20(invulbaar).pdf">Werkblad Frencken (papier)</a><a href="werkbladen/kijkkaart-les02.html">Kijkkaart les 2 (A5)</a><a href="werkbladen/logboek-sjabloon.html">Logboek-sjabloon (A4)</a></div>
+    <div class="werkbladen"><b>Werkbladen</b><a href="werkbladen/werkblad-frencken.html">Werkblad Frencken (online)</a><a href="werkbladen/Werkblad%20Frencken%20-%20leerlingen%20(invulbaar).pdf">Werkblad Frencken (papier)</a><a href="werkbladen/kijkkaart-les02.html">Kijkkaart les 2 (A5)</a></div>
+    <p class="no-print logboek-rij"><a class="logboek-knop" href="logboek.html#logboek-les-02">Open je online logboek · les 2</a></p>
 
     <div class="prose">
       <h3 class="kop">Waarom deze les?</h3>
@@ -1102,11 +1113,11 @@
         </tbody>
       </table></div>
 
-      <h3 class="kop">Deel A · Vóór het bezoek (thuis, ongeveer 45 minuten)</h3>
+      <h3 class="kop" id="les-02-deel-a">Deel A · Vóór het bezoek (thuis, ongeveer 45 minuten)</h3>
     </div>
 
     <!-- Opdracht 1 -->
-    <div class="les">
+    <div class="les" id="les-02-opdracht-1">
       <div class="les-head"><span class="les-nr">OPDRACHT 1</span><h3>Lees en voorspel</h3></div>
       <div class="les-body">
         <ol>
@@ -1115,7 +1126,7 @@
           <li>Beantwoord <strong>denkvraag 2.3</strong> en <strong>denkvraag 2.1a</strong> als voorspelling. <strong>Open de voorbeeldantwoorden nog niet.</strong> Dat doe je pas na het bezoek (deel C).</li>
         </ol>
 
-        <div class="denkvraag">
+        <div class="denkvraag" id="vraag-2-3">
           <span class="badge"><span class="num">Denkvraag 2.3</span> <span class="dv-tag">voorspelling, vóór het bezoek</span></span>
           <p>Wat denk jij dat er gebeurt met jullie drone als de gaten voor één motor 0,5 mm te dicht bij elkaar zitten?</p>
         </div>
@@ -1126,7 +1137,7 @@
         </div>
         <div class="antwoord"><p>Dan passen de boutjes niet meer in de gaten van de motor. Je kunt de motor niet vastzetten, of je moet de gaten groter boren. Dan zit de motor scheef of los. Een drone trilt al flink door de draaiende motoren. Een motor die scheef of los zit, trilt nog meer. Dat verstoort de sensoren in de flight controller, waardoor de drone onrustig vliegt. Het frame wordt uit aluminium gelaserd, dus een fout in de tekening zit er daarna echt in. Daarom moet ik de maten in Onshape goed controleren voordat het bestand naar Summa gaat.</p></div>
 
-        <div class="denkvraag">
+        <div class="denkvraag" id="vraag-2-1a">
           <span class="badge"><span class="num">Denkvraag 2.1a</span> <span class="dv-tag">voorspelling, vóór het bezoek</span></span>
           <p>Hoe denk jij dat Frencken zeker weet dat een onderdeel goed is voordat het naar de klant gaat?</p>
         </div>
@@ -1167,10 +1178,10 @@
       </div>
     </div>
 
-    <div class="prose"><h3 class="kop">Deel B · Tijdens het bezoek (8 december)</h3></div>
+    <div class="prose"><h3 class="kop" id="les-02-deel-b">Deel B · Tijdens het bezoek (8 december)</h3></div>
 
     <!-- Opdracht 3 -->
-    <div class="les">
+    <div class="les" id="les-02-opdracht-3">
       <div class="les-head"><span class="les-nr">OPDRACHT 3</span><h3>Luister, kijk en vraag</h3></div>
       <div class="les-body">
         <p>Tijdens het bezoek schrijf je weinig. Je kijkt en luistert vooral. Je vult alleen je <a href="werkbladen/kijkkaart-les02.html"><strong>kijkkaart</strong></a> in, <strong>in steekwoorden</strong>. Neem hem mee op papier of in je telefoon (als dat mag, zie Veiligheid).</p>
@@ -1204,10 +1215,10 @@
       </div>
     </div>
 
-    <div class="prose"><h3 class="kop">Deel C · Na het bezoek (thuis, vóór les 3, ongeveer 45 minuten)</h3></div>
+    <div class="prose"><h3 class="kop" id="les-02-deel-c">Deel C · Na het bezoek (thuis, vóór les 3, ongeveer 45 minuten)</h3></div>
 
     <!-- Opdracht 4 -->
-    <div class="les">
+    <div class="les" id="les-02-opdracht-4">
       <div class="les-head"><span class="les-nr">OPDRACHT 4</span><h3>Werk je kijkkaart uit</h3></div>
       <div class="les-body">
         <ol>
@@ -1218,7 +1229,7 @@
           <li>Vul de <strong>exitkaart</strong> in (zie onder de denkvragen).</li>
         </ol>
 
-        <div class="denkvraag">
+        <div class="denkvraag" id="vraag-2-1b">
           <span class="badge"><span class="num">Denkvraag 2.1b</span> <span class="dv-tag">na het bezoek</span></span>
           <p>Klopte je voorspelling bij 2.1a? Wat doet Frencken echt om zeker te weten dat een onderdeel goed is? En hoe zou jij straks controleren of jullie busjes en frame goed zijn?</p>
         </div>
@@ -1229,7 +1240,7 @@
         </div>
         <div class="antwoord"><p>Frencken vertrouwt niet op "het zal wel goed zijn". Ze meten. Op de tekening staat de maat en de tolerantie: hoeveel het mag afwijken. Na het maken meten ze met meetinstrumenten of het onderdeel binnen die grenzen valt. Vaak controleren ze het eerste stuk extra goed voordat de rest gemaakt wordt. Bij onze busjes kan ik hetzelfde doen: vooraf de maat en de tolerantie opschrijven, en na het draaien met een schuifmaat meten. Bij het frame kan ik voor het lasersnijden de gaten in Onshape nameten tegen de motor, en na het snijden een bout en de motor proberen. Zo weet ik het zeker en gok ik niet.</p></div>
 
-        <div class="denkvraag">
+        <div class="denkvraag" id="vraag-2-2">
           <span class="badge"><span class="num">Denkvraag 2.2</span> <span class="dv-tag">na het bezoek</span></span>
           <p>Waarom zou Frencken onderdelen laten maken door CNC-machines, terwijl jullie in les 5 de busjes met de hand op de draaibank draaien?</p>
         </div>
@@ -1240,7 +1251,7 @@
         </div>
         <div class="antwoord"><p>Frencken maakt vaak veel dezelfde onderdelen, en elk onderdeel moet precies hetzelfde zijn. Een CNC-machine volgt een programma, dus het honderdste onderdeel is net zo goed als het eerste. Ze kunnen dag en nacht doorwerken en heel ingewikkelde vormen maken. Wij maken maar een paar busjes, één keer. Een CNC-machine programmeren kost dan meer tijd dan het met de hand doen. Het proces is wel hetzelfde: draaien, met een beitel materiaal weghalen tot de maat klopt. Bij ons hangt de nauwkeurigheid af van onszelf, bij Frencken van de machine en het programma. Dat betekent dat ik extra goed moet meten.</p></div>
 
-        <div class="exitkaart">
+        <div class="exitkaart" id="les-02-exitkaart">
           <span class="sj-lbl">Exitkaart les 2 · 2 minuten · <a href="werkbladen/kijkkaart-les02.html">staat op de achterkant van je kijkkaart</a></span>
           <p><strong>Exitkaart (2 minuten).</strong> Beantwoord deze drie vragen kort, zonder iets op te zoeken. Gebruik de exitkaart die je bij het bezoek van je docent krijgt (kwijt? dan een briefje met je naam). Geef hem af aan het begin van les 3.</p>
           <ol>
@@ -1253,7 +1264,7 @@
     </div>
 
     <div class="prose">
-      <h3 class="kop">Logboekopdracht</h3>
+      <h3 class="kop" id="les-02-logboekopdracht">Logboekopdracht</h3>
       <p><em>Thuis, vóór les 3.</em> Frencken levert bewijs voor meerdere deelvragen. Schrijf elk punt als regel in de bewijstabel (Bewijs · Bron · Wat zegt dit over de deelvraag?) op de juiste pagina. Bron is steeds: excursie Frencken, les 2, plus wie of welk onderdeel.</p>
       <div class="scroll"><table>
         <thead><tr><th>Wat</th><th style="width:28%">Bij welke deelvraag</th></tr></thead>
@@ -1293,7 +1304,7 @@
         </table></div>
       </div>
 
-      <h3 class="kop">Klaar wanneer</h3>
+      <h3 class="kop" id="les-02-klaar-wanneer">Klaar wanneer</h3>
       <div class="check-kop">Vóór het bezoek (deel A)</div>
       <ul class="check">
         <li><label><input type="checkbox" data-check="l02-13"><span>je hebt het werkblad Frencken ingevuld en ingeleverd;</span></label></li>
@@ -1841,6 +1852,14 @@
   document.addEventListener('input', function(e){
     var ta = e.target;
     if(ta.matches && ta.matches('textarea[data-vraag]')){ set('vraag-' + ta.dataset.vraag, ta.value); alles(); }
+  });
+  /* antwoord of vinkje gewijzigd in het online logboek (ander tabblad): hier bijwerken */
+  window.addEventListener('storage', function(e){
+    if(!e.key || e.key.indexOf(KEY) !== 0) return;
+    var k = e.key.slice(KEY.length);
+    document.querySelectorAll('textarea[data-vraag]').forEach(function(ta){ if('vraag-' + ta.dataset.vraag === k) ta.value = e.newValue || ''; });
+    document.querySelectorAll('input[data-check]').forEach(function(cb){ if('check-' + cb.dataset.check === k) cb.checked = e.newValue === '1'; });
+    alles();
   });
   document.addEventListener('change', function(e){
     var cb = e.target;
