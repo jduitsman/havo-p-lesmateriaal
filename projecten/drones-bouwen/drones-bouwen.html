@@ -545,7 +545,7 @@
     table.rubric td.n-open{grid-column:1/-1;text-align:left;}
     /* overzichtstabel rubric: toetsvraag ruimer */
     table.overzicht th:nth-child(6),table.overzicht td:nth-child(6){width:26%;}
-    table.overzicht td,table.overzicht th{font-size:8pt;padding:5px 5px;overflow-wrap:anywhere;hyphens:auto;}
+    table.overzicht td,table.overzicht th{font-size:8pt;padding:5px 5px;overflow-wrap:break-word;hyphens:manual;}
     table.overzicht td:nth-child(3),table.overzicht td:nth-child(4),table.overzicht th:nth-child(3),table.overzicht th:nth-child(4){white-space:nowrap;overflow-wrap:normal;width:1%;}
     table.overzicht th:nth-child(3),table.overzicht th:nth-child(4){font-size:6.5pt;letter-spacing:0;}
     table.overzicht .chip{font-size:6.5pt;padding:0 3px;}
@@ -555,6 +555,12 @@
   #les-01-vragen-frencken:target{outline:2px solid var(--blue);outline-offset:6px;border-radius:2px;}
   #les-02-focusonderdeel{scroll-margin-top:24px;}
   #les-02-focusonderdeel:target{outline:2px solid var(--blue);outline-offset:6px;border-radius:2px;}
+
+  /* Koppen lopen door: is een kop te lang naast "Hoort bij …", dan krijgt de kop een eigen regel
+     en schuiven lijn en code eronder, in plaats van dat de kop wordt samengeknepen. */
+  .sec-head{flex-wrap:wrap;row-gap:4px;}
+  .sec-head h2{white-space:normal;flex:0 1 auto;}
+  @media print{ .sec-head h2{font-size:1.2rem;} }
 </style>
 </head>
 <body>

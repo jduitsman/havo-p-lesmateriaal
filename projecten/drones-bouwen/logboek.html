@@ -542,6 +542,30 @@
     .lesblok-kop{break-after:avoid;}
     .voorblad{min-height:240mm;}
   }
+
+  /* Koppen lopen door: is een kop te lang naast "Hoort bij …", dan krijgt de kop een eigen regel
+     en schuiven lijn en code eronder, in plaats van dat de kop wordt samengeknepen. */
+  .sec-head{flex-wrap:wrap;row-gap:4px;}
+  .sec-head h2{white-space:normal;flex:0 1 auto;}
+  @media print{ .sec-head h2{font-size:1.2rem;} }
+  /* Lesknoppen: vaste balk bovenaan, zoals op de leerlingpagina */
+  nav.index{
+    position:sticky;top:0;z-index:30;
+    display:flex;flex-wrap:wrap;gap:0;
+    background:rgba(251,250,247,.94);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--ink);margin-bottom:28px;
+  }
+  nav.index a{
+    flex:1 1 auto;text-align:center;
+    font-family:'Archivo',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.03em;text-transform:uppercase;
+    color:var(--ink);text-decoration:none;padding:11px 10px;
+    border-right:1px solid var(--line);
+  }
+  nav.index a:last-child{border-right:none;}
+  nav.index a:hover{background:var(--blue);color:#fff;}
+  nav.index a.mark{color:var(--red);}
+  nav.index a.mark:hover{background:var(--red);color:#fff;}
+  @media print{ nav.index{display:none!important;} }
 </style>
 </head>
 <body>
@@ -563,6 +587,15 @@
 </div>
 
 <div class="sheet"><div class="frame">
+
+  <nav class="index no-print" aria-label="Knoppen per les">
+    <a href="#voorblad">Voorblad</a>
+    <a href="#deel-1">Deelvragen</a>
+    <a href="#logboek-les-01" class="mark">Les 1</a>
+    <a href="#logboek-les-02" class="mark">Les 2</a>
+    <!-- ═══ NIEUWE LESKNOP HIERBOVEN TOEVOEGEN ═══  (kopieer de regel van de laatste les en verhoog het nummer) -->
+    <a href="drones-bouwen.html">Naar de leerlingpagina</a>
+  </nav>
 
   <section class="voorblad" id="voorblad">
     <div class="titleblock">
