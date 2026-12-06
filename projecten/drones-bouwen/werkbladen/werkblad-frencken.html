@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Werkblad excursie Frencken Mechatronics — HAVO-P Profielproject</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* Huisstijl Agent Studio (templates/huisstijl.html): zelfde variabelen, fonts en randen. */
+  :root{
+    --board:#b9b1a1; --sheet:#fbfaf7; --ink:#22262b; --steel:#767e87;
+    --blue:#1e5f8c; --red:#c43b2e; --amber:#b07a12; --line:#d7d3ca; --grid:rgba(30,95,140,.07);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--board);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .sheet{
+    max-width:1040px;margin:22px auto 40px;background:var(--sheet);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px;border:1px solid #8f8778;box-shadow:0 14px 40px rgba(0,0,0,.22);padding:14px;
+  }
+  .frame{border:1px solid var(--steel);padding:0 clamp(16px,4vw,40px) 36px;}
+  h1,h2,h3{font-family:'Archivo',system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0;}
+  p{margin:0 0 .6em;}
+  a{color:var(--blue);}
+  :focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+
+  /* Titelhoek */
+  .tb-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding:26px 0 14px;}
+  .tb-eyebrow{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;}
+  .tb-top h1{font-size:clamp(1.5rem,3.8vw,2.4rem);letter-spacing:-.02em;text-transform:uppercase;}
+  .tb-top .tagline{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);}
+  .tb-grid{display:grid;grid-template-columns:2fr 1fr 1fr;border:1px solid var(--line);border-top:none;background:#fff;}
+  .tb-cell{padding:8px 12px;border-right:1px solid var(--line);}
+  .tb-cell:last-child{border-right:none;}
+  .tb-cell label{display:block;font-family:'Space Mono',monospace;font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin-bottom:2px;}
+  .tb-cell input{width:100%;border:none;border-bottom:1px solid var(--line);background:transparent;font-family:'Archivo',sans-serif;font-weight:600;font-size:1rem;padding:2px 0;color:var(--ink);}
+  .tb-cell input:focus{outline:none;border-bottom:2px solid var(--blue);}
+
+  /* Opdrachtkader */
+  .opdracht{margin:22px 0 8px;padding:16px 20px;background:#eef4f8;border:1px solid var(--blue);border-left:6px solid var(--blue);}
+  .opdracht p{font-size:1rem;}
+  .opdracht b{font-family:'Archivo',sans-serif;font-weight:700;}
+
+  /* Vragen */
+  .vraag{margin-top:26px;}
+  .vraag h2{display:flex;align-items:baseline;gap:10px;font-size:1.15rem;margin-bottom:6px;}
+  .vraag h2 .nr{font-family:'Space Mono',monospace;font-weight:700;font-size:.78rem;color:#fff;background:var(--blue);padding:2px 8px;}
+  .deel{margin-top:12px;}
+  .deel > p{margin-bottom:6px;}
+  .deel > p .l{font-family:'Space Mono',monospace;font-weight:700;color:var(--blue);margin-right:4px;}
+  textarea.vak{
+    display:block;width:100%;min-height:3.6em;resize:none;overflow:hidden;
+    font-family:'Source Serif 4',Georgia,serif;font-size:1rem;line-height:1.6;
+    padding:8px 12px;border:1px solid var(--line);border-left:3px solid var(--blue);background:#fff;color:var(--ink);
+  }
+  textarea.vak.groot{min-height:6.6em;}
+  textarea.vak.kort{min-height:2.4em;}
+  textarea.vak:focus{outline:2px solid var(--blue);outline-offset:1px;}
+  .afdruk{display:none;}
+  table.cijfers{width:100%;border-collapse:collapse;margin-top:8px;background:#fff;}
+  table.cijfers th{background:var(--ink);color:#fff;font-family:'Archivo',sans-serif;font-weight:600;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:8px 12px;}
+  table.cijfers td{border:1px solid var(--line);padding:6px 10px;vertical-align:top;}
+  table.cijfers td:first-child{width:34%;font-family:'Archivo',sans-serif;font-weight:500;padding-top:12px;}
+  table.cijfers textarea.vak{border:none;border-left:3px solid var(--blue);}
+
+  .voet{margin-top:30px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);}
+
+  /* Knoppen */
+  .knoppen{position:fixed;right:20px;top:20px;z-index:50;display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
+  .knoppen button{font-family:'Archivo',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;border:none;padding:12px 18px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28);}
+  .pdf-btn{background:var(--ink);color:#fff;}
+  .pdf-btn:hover{background:var(--blue);}
+  .wis-btn{background:#fff;color:var(--red);outline:1px solid var(--red);font-size:.68rem!important;padding:8px 12px!important;}
+  .wis-btn:hover{background:var(--red);color:#fff;}
+  .bewaard{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.08em;color:var(--ink);background:rgba(255,255,255,.85);padding:3px 6px;}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+  .tb,.opdracht,.vraag{animation:fadeUp .6s cubic-bezier(.2,.7,.3,1) both;}
+  @media (prefers-reduced-motion:reduce){.tb,.opdracht,.vraag{animation:none;}}
+  @media screen and (max-width:760px){
+    .sheet{margin:0;border:none;padding:8px;}
+    .knoppen{position:static;flex-direction:row;justify-content:flex-end;padding:10px;}
+    .tb-grid{grid-template-columns:1fr 1fr;}
+    .tb-cell:first-child{grid-column:1/-1;border-right:none;border-bottom:1px solid var(--line);}
+  }
+
+  @media print{
+    @page{size:A4;margin:20mm 18mm;}
+    body{background:#fff!important;color:#000!important;font-size:10.5pt;line-height:1.45;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .knoppen,.no-print{display:none!important;}
+    .sheet{max-width:none;margin:0;padding:0;border:none;box-shadow:none;background:#fff;}
+    .frame{border:none;padding:0;}
+    .tb-top{padding-top:0;}
+    .tb,.opdracht,.vraag{animation:none!important;}
+    a{color:#000;text-decoration:none;}
+    h1,h2,h3{break-after:avoid;page-break-after:avoid;}
+    .deel > p,.vraag h2{break-after:avoid;}
+    .vraag{margin-top:16px;}
+    /* In print geen textarea (die kapt af), maar een gewoon blok met de hele tekst */
+    textarea.vak{display:none!important;}
+    .afdruk{
+      display:block;white-space:pre-wrap;overflow-wrap:anywhere;
+      font-family:'Source Serif 4',Georgia,serif;font-size:10.5pt;line-height:1.5;
+      padding:5px 9px;border:1px solid #9aa3ab;border-left:3px solid var(--blue);background:#fff;min-height:2.6em;
+    }
+    .afdruk.groot{min-height:5em;}
+    .afdruk.kort{min-height:1.9em;}
+    table.cijfers,.deel.bijeen{break-inside:avoid;}
+    table.cijfers .afdruk{border:none;border-left:3px solid var(--blue);}
+    table.cijfers td:first-child{padding-top:7px;}
+    .tb-cell input{border-bottom:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="knoppen no-print">
+  <button class="pdf-btn" type="button" onclick="window.print()">↓ Opslaan als PDF / afdrukken</button>
+  <button class="wis-btn" type="button" id="wis">Alles wissen</button>
+  <span class="bewaard" id="bewaard" aria-live="polite">Je antwoorden worden in deze browser bewaard</span>
+</div>
+
+<div class="sheet"><div class="frame">
+
+  <header class="tb">
+    <div class="tb-top">
+      <div>
+        <div class="tb-eyebrow">Drone bouwen · les 2 · deel A, vóór het bezoek</div>
+        <h1>Werkblad excursie Frencken Mechatronics</h1>
+      </div>
+      <span class="tagline">HAVO-P Profielproject · havo 4</span>
+    </div>
+    <div class="tb-grid">
+      <div class="tb-cell"><label for="f-naam">Naam</label><input id="f-naam" type="text" data-veld="naam" autocomplete="name"></div>
+      <div class="tb-cell"><label for="f-klas">Klas</label><input id="f-klas" type="text" data-veld="klas"></div>
+      <div class="tb-cell"><label for="f-datum">Datum</label><input id="f-datum" type="text" data-veld="datum"></div>
+    </div>
+  </header>
+
+  <div class="opdracht">
+    <p><b>Opdracht:</b> Op excursie gaan we naar Frencken Mechatronics in Eindhoven. Bekijk vóór de excursie de website <a href="https://www.frenckengroup.com" target="_blank" rel="noopener"><b>www.frenckengroup.com</b></a> en beantwoord de vijf vragen hieronder. Je vindt de antwoorden op de homepage en de pagina's die je via het menu bereikt. Schrijf in hele zinnen.</p>
+    <p><b>Digitaal invullen:</b> typ je antwoord in een vak; het vak groeit mee. Klik op 'Opslaan als PDF' en sla het bestand op als <i>Frencken - voornaam achternaam.pdf</i> en lever het in zoals je docent heeft aangegeven.</p>
+  </div>
+
+  <section class="vraag">
+    <h2><span class="nr">1</span>Twee bedrijfsonderdelen</h2>
+    <div class="deel">
+      <p>Frencken heeft twee bedrijfsonderdelen: <i>Mechatronics Engineering</i> en <i>Precision Engineering Plastics</i> (APS). Voor welke twee industrieën werkt het onderdeel APS?</p>
+      <textarea class="vak" data-veld="v1" aria-label="Antwoord vraag 1"></textarea>
+    </div>
+  </section>
+
+  <section class="vraag">
+    <h2><span class="nr">2</span>Markten en producten</h2>
+    <div class="deel">
+      <p><span class="l">a)</span> Noem vier markten waarvoor Frencken werkt.</p>
+      <textarea class="vak" data-veld="v2a" aria-label="Antwoord vraag 2a"></textarea>
+    </div>
+    <div class="deel">
+      <p><span class="l">b)</span> Geef één voorbeeldproduct voor de medische markt en één voor de halfgeleidermarkt (chipindustrie).</p>
+      <textarea class="vak" data-veld="v2b" aria-label="Antwoord vraag 2b"></textarea>
+    </div>
+  </section>
+
+  <section class="vraag">
+    <h2><span class="nr">3</span>Kerncijfers</h2>
+    <div class="deel bijeen">
+      <p>Zoek op: hoeveel vestigingen en medewerkers heeft Frencken? In hoeveel landen zitten klanten, en op welke beurs staat het bedrijf genoteerd?</p>
+      <table class="cijfers">
+        <thead><tr><th>Vraag</th><th>Antwoord</th></tr></thead>
+        <tbody>
+          <tr><td>Aantal vestigingen</td><td><textarea class="vak kort" data-veld="v3-vestigingen" aria-label="Aantal vestigingen"></textarea></td></tr>
+          <tr><td>Aantal medewerkers</td><td><textarea class="vak kort" data-veld="v3-medewerkers" aria-label="Aantal medewerkers"></textarea></td></tr>
+          <tr><td>Klanten in … landen</td><td><textarea class="vak kort" data-veld="v3-landen" aria-label="Klanten in hoeveel landen"></textarea></td></tr>
+          <tr><td>Beursnotering</td><td><textarea class="vak kort" data-veld="v3-beurs" aria-label="Beursnotering"></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="vraag">
+    <h2><span class="nr">4</span>Locaties</h2>
+    <div class="deel">
+      <p><span class="l">a)</span> In hoeveel landen heeft Frencken vestigingen?</p>
+      <textarea class="vak kort" data-veld="v4a" aria-label="Antwoord vraag 4a"></textarea>
+    </div>
+    <div class="deel">
+      <p><span class="l">b)</span> Op welke drie plaatsen in Nederland zit het bedrijf?</p>
+      <textarea class="vak kort" data-veld="v4b" aria-label="Antwoord vraag 4b"></textarea>
+    </div>
+    <div class="deel">
+      <p><span class="l">c)</span> In welk land heeft Frencken de meeste vestigingen?</p>
+      <textarea class="vak kort" data-veld="v4c" aria-label="Antwoord vraag 4c"></textarea>
+    </div>
+  </section>
+
+  <section class="vraag">
+    <h2><span class="nr">5</span>Van idee tot product</h2>
+    <div class="deel">
+      <p><span class="l">a)</span> Op de site staan de diensten van Frencken, van het eerste idee tot de levering. Noem er drie.</p>
+      <textarea class="vak" data-veld="v5a" aria-label="Antwoord vraag 5a"></textarea>
+    </div>
+    <div class="deel">
+      <p><span class="l">b)</span> Kies één van die diensten die je zelf ook doet in het technieklokaal. Leg uit hoe jij dat doet.</p>
+      <textarea class="vak groot" data-veld="v5b" aria-label="Antwoord vraag 5b"></textarea>
+    </div>
+  </section>
+
+  <div class="voet"><span>Werkblad excursie Frencken Mechatronics</span><span>HAVO-P Profielproject · havo 4 · Drone bouwen</span></div>
+
+</div></div>
+
+<script>
+(function(){
+  var KEY = 'werkblad-frencken:';
+  var demo = /[?&]demo\b/.test(location.search);   /* ?demo vult lange testantwoorden in, zonder iets op te slaan */
+  function get(k){ try{ return localStorage.getItem(KEY + k); }catch(e){ return null; } }
+  function set(k, v){ if(demo) return; try{ localStorage.setItem(KEY + k, v); }catch(e){} }
+
+  /* Bij elk invulvak hoort een afdrukblok met dezelfde tekst: in print wordt dát getoond, dus nooit afgekapt. */
+  document.querySelectorAll('textarea.vak').forEach(function(ta){
+    var d = document.createElement('div');
+    d.className = 'afdruk' + (ta.classList.contains('groot') ? ' groot' : '') + (ta.classList.contains('kort') ? ' kort' : '');
+    d.setAttribute('aria-hidden', 'true');
+    ta.parentNode.insertBefore(d, ta.nextSibling);
+  });
+
+  function groei(ta){
+    ta.style.height = 'auto';
+    ta.style.height = (ta.scrollHeight + 2) + 'px';
+    var d = ta.nextElementSibling;
+    if(d && d.classList.contains('afdruk')) d.textContent = ta.value;
+  }
+  function allesGroeien(){ document.querySelectorAll('textarea.vak').forEach(groei); }
+
+  var lang = 'Ik denk dat dit een lang testantwoord is. Het vak moet meegroeien met de tekst, en op de afdruk moet alles zichtbaar blijven, ook als het antwoord veel langer is dan het vak in het begin was. ';
+  document.querySelectorAll('[data-veld]').forEach(function(el){
+    var v = demo ? (el.tagName === 'INPUT' ? 'Demo ' + el.dataset.veld : (el.dataset.veld === 'v5b' ? Array(9).join(lang) + '\nNieuwe alinea na een witregel.\n\nEn nog een regel.' : lang + lang)) : get(el.dataset.veld);
+    if(v != null) el.value = v;
+  });
+  allesGroeien();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(allesGroeien);
+  window.addEventListener('resize', allesGroeien);
+  window.addEventListener('beforeprint', allesGroeien);
+
+  document.addEventListener('input', function(e){
+    var el = e.target.closest('[data-veld]'); if(!el) return;
+    set(el.dataset.veld, el.value);
+    if(el.tagName === 'TEXTAREA') groei(el);
+  });
+
+  document.getElementById('wis').addEventListener('click', function(){
+    if(!confirm('Weet je zeker dat je al je antwoorden op dit werkblad wilt wissen? Dit kun je niet ongedaan maken.')) return;
+    document.querySelectorAll('[data-veld]').forEach(function(el){
+      el.value = '';
+      try{ localStorage.removeItem(KEY + el.dataset.veld); }catch(e){}
+    });
+    allesGroeien();
+  });
+})();
+</script>
+</body>
+</html>

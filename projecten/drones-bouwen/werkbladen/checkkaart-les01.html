@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkkaart les 1 — Drone bouwen · HAVO-P</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @page{size:A5 portrait;margin:6.5mm;}
+  :root{--w:148mm;--h:210mm;--m:6.5mm;}
+
+  :root{--board:#b9b1a1;--sheet:#fbfaf7;--ink:#22262b;--steel:#767e87;--blue:#1e5f8c;--red:#c43b2e;--amber:#b07a12;--line:#d7d3ca;--grid:rgba(30,95,140,.07);--regel:#bdb7ab;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--board);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Archivo',system-ui,sans-serif;font-weight:700;margin:0;line-height:1.1;}
+  p{margin:0 0 2mm;}
+  .blad{width:var(--w);min-height:var(--h);margin:8mm auto;background:#fff;padding:var(--m);box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative;display:flex;flex-direction:column;}
+  .kop{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:3mm;}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:6.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);}
+  .kop h1{font-size:15pt;text-transform:uppercase;letter-spacing:-.01em;}
+  .tag{font-family:'Space Mono',monospace;font-weight:700;font-size:6.5pt;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--blue);padding:1mm 2mm;white-space:nowrap;}
+  .tag.rood{background:var(--red);}
+  .velden{display:grid;gap:0;border:1px solid var(--line);border-top:none;margin:-3mm 0 3mm;}
+  .velden div{padding:1.2mm 2mm;border-right:1px solid var(--line);min-height:9mm;}
+  .velden div:last-child{border-right:none;}
+  .velden dt,.lbl{font-family:'Space Mono',monospace;font-size:5.8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);display:block;}
+  .instr{font-size:8.5pt;line-height:1.35;margin-bottom:2.5mm;}
+  table{border-collapse:collapse;width:100%;}
+  th{background:var(--ink);color:#fff;font-family:'Archivo',sans-serif;font-weight:600;font-size:6.5pt;letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:1.4mm 1.8mm;}
+  td{border:1px solid var(--line);vertical-align:top;padding:1.4mm 1.8mm;font-size:8pt;line-height:1.3;}
+  td.onderdeel{background:#f4f2ec;}
+  td.onderdeel b{font-family:'Archivo',sans-serif;font-size:8.5pt;display:block;margin-bottom:.8mm;}
+  td.onderdeel i{color:#3c434a;font-size:7.4pt;}
+  .vak{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid var(--blue);vertical-align:-0.6mm;background:#fff;}
+  td.c{text-align:center;vertical-align:middle;}
+  .regels{background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--r) - .25mm),var(--regel) calc(var(--r) - .25mm),var(--regel) var(--r));}
+  .sec{font-family:'Archivo',sans-serif;font-weight:700;font-size:8.5pt;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);margin:3mm 0 1.5mm;}
+  .sec.rood{color:var(--red);}
+  .werkregel{background:var(--ink);color:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:7.5pt;padding:1.8mm 3mm;margin:2mm 0;}
+  .werkregel span{color:#8fc4e6;}
+  .knip{border-top:1.5px dashed var(--steel);margin:4mm 0 0;padding-top:3mm;position:relative;}
+  .knip::before{content:"✂ knip af en lever in";position:absolute;top:-2.3mm;left:4mm;background:#fff;padding:0 2mm;font-family:'Space Mono',monospace;font-size:6pt;color:var(--steel);letter-spacing:.08em;}
+  .exit{border:1.5px solid var(--red);padding:2.5mm 3mm;}
+  .exit h2{font-size:9.5pt;text-transform:uppercase;color:var(--red);margin-bottom:1.5mm;}
+  .exit ol{margin:0;padding-left:4.5mm;font-size:8.2pt;line-height:1.3;}
+  .exit li{margin-bottom:1.2mm;}
+  .schaal{display:flex;gap:2mm;margin-top:1mm;font-family:'Space Mono',monospace;font-size:7pt;align-items:center;}
+  .schaal span.b{display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border:1.2px solid var(--ink);}
+  .voet{margin-top:auto;padding-top:2mm;display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:5.8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);}
+  .knoppen{position:fixed;right:14px;top:14px;display:flex;gap:8px;z-index:9;}
+  .knoppen button{font-family:'Archivo',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;border:none;padding:11px 16px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);}
+  .knoppen button:hover{background:var(--blue);}
+  [contenteditable]{outline:none;}
+  [contenteditable]:focus{background-color:rgba(30,95,140,.05);}
+  @media print{
+    body{background:#fff;}
+    .blad{margin:0;box-shadow:none;width:auto;min-height:calc(var(--h) - 2*var(--m) - 1.5mm);padding:0;break-after:page;}
+    .blad:last-child{break-after:auto;}
+    .knoppen{display:none!important;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    [contenteditable]:focus{background:none;}
+  }
+
+
+  table.chk td{height:5.4mm;vertical-align:middle;padding:.9mm 1.8mm;font-size:7.6pt;}
+  .blad.check .sec{margin:2.2mm 0 1.2mm;}
+  .blad.check .werkregel{margin:1.5mm 0;}
+  .blad.check .knip{margin-top:2.5mm;padding-top:2.5mm;}
+  table.chk th:not(:first-child){text-align:center;width:19%;}
+  .exit .r{height:6mm;}
+  .blad.check .velden div{min-height:8mm;}
+  .blad.check .kop{margin-bottom:2mm;}
+  .blad.check table.chk th{padding:1mm 1.8mm;}
+  .blad.check .schaal span.b{width:5mm;height:5mm;}
+
+</style>
+</head>
+<body>
+<div class="knoppen"><button onclick="window.print()">↓ Afdrukken / PDF</button></div>
+
+<div class="blad check">
+  <div class="kop">
+    <div><div class="eyebrow">Drone bouwen · HAVO-P Profielproject · havo 4 · les 1</div><h1>Checkkaart solderen</h1></div>
+    <span class="tag">di 1 december</span>
+  </div>
+  <dl class="velden" style="grid-template-columns:1fr 1fr">
+    <div><dt>Naam</dt></div><div><dt>Duo-partner (keurt)</dt></div>
+  </dl>
+
+  <div class="sec">A · Soldeercheck na 3 soldeerverbindingen <span style="font-weight:500;text-transform:none;color:var(--steel)">(opdracht 4, je duo keurt)</span></div>
+  <table class="chk">
+    <thead><tr><th>Check</th><th style="width:13%">Verb. 1</th><th style="width:13%">Verb. 2</th><th style="width:13%">Verb. 3</th></tr></thead>
+    <tbody>
+      <tr><td>Kegelvormig en glanzend (loodvrij: iets matter)</td><td class="c"><span class="vak"></span></td><td class="c"><span class="vak"></span></td><td class="c"><span class="vak"></span></td></tr>
+      <tr><td>Geen brug: nergens tin tussen twee pads</td><td class="c"><span class="vak"></span></td><td class="c"><span class="vak"></span></td><td class="c"><span class="vak"></span></td></tr>
+    </tbody>
+  </table>
+  <p class="instr" style="margin:1.2mm 0 0">Alle drie goed? Ga door. Eén niet goed? Zoek samen de oorzaak in A2, herstel hem en maak dan pas de volgende soldeerverbinding.</p>
+
+  <div class="sec">C · Duo-check: eerst controleren, dan pas de batterij <span style="font-weight:500;text-transform:none;color:var(--steel)">(opdracht 5)</span></div>
+  <table class="chk">
+    <thead><tr><th>Check</th><th>Print van mij</th><th>Print van mijn duo</th></tr></thead>
+    <tbody>
+      <tr><td>1. Alle soldeerverbindingen kegelvormig en glanzend (bij loodvrij tin iets matter)</td><td class="c"><span class="vak"></span></td><td class="c"><span class="vak"></span></td></tr><tr><td>2. Geen bruggen: nergens tin tussen twee pads</td><td class="c"><span class="vak"></span></td><td class="c"><span class="vak"></span></td></tr><tr><td>3. LED, elco en diode staan goed om</td><td class="c"><span class="vak"></span></td><td class="c"><span class="vak"></span></td></tr><tr><td>4. Transistor staat zoals op de printopdruk</td><td class="c"><span class="vak"></span></td><td class="c"><span class="vak"></span></td></tr><tr><td>5. Alle pootjes afgeknipt</td><td class="c"><span class="vak"></span></td><td class="c"><span class="vak"></span></td></tr><tr><td>6. Geen losse tinbolletjes of draadjes op de print</td><td class="c"><span class="vak"></span></td><td class="c"><span class="vak"></span></td></tr>
+      <tr><td><b>Pas als 1 t/m 6 kloppen:</b> batterij erin, testen</td><td style="font-size:6.6pt;line-height:1.5;white-space:nowrap"><span class="vak"></span> werkt<br><span class="vak"></span> fout gezocht (A2)</td><td style="font-size:6.6pt;line-height:1.5;white-space:nowrap"><span class="vak"></span> werkt<br><span class="vak"></span> fout gezocht (A2)</td></tr>
+    </tbody>
+  </table>
+  <div class="werkregel">Werkregel voor het hele project: <span>eerst controleren, dan pas spanning erop.</span></div>
+  <p class="instr" style="margin-bottom:0">Klopt er iets niet? Herstel het eerst. Gebruik desoldeerlint of vraag om hulp. Wordt iets heet of ruik je iets? <b>Batterij er meteen uit.</b></p>
+
+  <div class="knip">
+    <div class="exit">
+      <h2>Exitkaart les 1 <span style="font-family:'Space Mono',monospace;font-size:6.5pt;color:var(--steel);text-transform:none;letter-spacing:.04em">· 2 minuten · afgeven voordat je weggaat</span></h2>
+      <div style="font-size:7.5pt;margin-bottom:1mm">Naam: ______________________________</div>
+      <ol>
+        <li>Welke fout uit A2 maakte jij het vaakst, en wat was de oorzaak?<div class="r regels" style="--r:4.5mm"></div></li>
+        <li>Wat is de werkregel van dit project?<div class="r regels" style="--r:4.5mm;height:4.5mm"></div></li>
+        <li>Hoe zeker ben je dat je in les 7 een goede soldeerverbinding aan de drone kunt maken?
+          <div class="schaal" style="margin-top:.5mm">helemaal niet zeker <span class="b">1</span><span class="b">2</span><span class="b">3</span><span class="b">4</span> heel zeker</div></li>
+      </ol>
+    </div>
+  </div>
+  <div class="voet"><span>Checkkaart les 1 · per leerling</span><span>HAVO-P Profielproject · havo 4</span></div>
+</div>
+
+
+</body>
+</html>

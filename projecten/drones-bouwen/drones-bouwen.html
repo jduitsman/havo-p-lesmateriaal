@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drone bouwen — HAVO-P Profielproject</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board:#b9b1a1;      /* werkbank */
+    --sheet:#fbfaf7;      /* tekenblad */
+    --ink:#22262b;        /* grafiet */
+    --steel:#767e87;      /* maatlijnen, bijschrift */
+    --blue:#1e5f8c;       /* blauwdruk: de constructie */
+    --red:#c43b2e;        /* machinerood: de waarschuwing */
+    --amber:#b07a12;      /* veiligheid */
+    --line:#d7d3ca;
+    --grid:rgba(30,95,140,.07);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--board);
+    color:var(--ink);
+    font-family:'Source Serif 4',Georgia,serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Het blad ---------- */
+  .sheet{
+    max-width:1040px;
+    margin:22px auto 40px;
+    background:var(--sheet);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                     linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px;
+    border:1px solid #8f8778;
+    box-shadow:0 14px 40px rgba(0,0,0,.22);
+    padding:14px;
+  }
+  .frame{border:1px solid var(--steel);padding:0 clamp(16px,4vw,40px) 40px;}
+
+  h1,h2,h3,h4{font-family:'Archivo',system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0;}
+  p{margin:0 0 .8em;}
+  p:last-child{margin-bottom:0;}
+  strong{font-weight:600;}
+  .mono{font-family:'Space Mono',ui-monospace,monospace;}
+  a{color:var(--blue);}
+  :focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+
+  /* ---------- Titelhoek ---------- */
+  .titleblock{margin:0 0 6px;}
+  .tb-top{
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+    border-bottom:2px solid var(--ink);padding:26px 0 14px;
+  }
+  .tb-eyebrow{
+    font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--blue);
+  }
+  .tb-top h1{font-size:clamp(1.7rem,4.6vw,3rem);letter-spacing:-.02em;text-transform:uppercase;}
+  .tb-top .tagline{font-size:1.02rem;color:var(--steel);font-style:italic;max-width:34ch;text-align:right;}
+  .tb-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    border:1px solid var(--line);border-top:none;
+  }
+  .tb-cell{padding:9px 12px;border-right:1px solid var(--line);}
+  .tb-cell:last-child{border-right:none;}
+  .tb-cell dt{
+    font-family:'Space Mono',monospace;font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--steel);margin-bottom:2px;
+  }
+  .tb-cell dd{margin:0;font-family:'Archivo',sans-serif;font-weight:600;font-size:.95rem;}
+
+  /* ---------- Signatuur: technische doorsnede (hero) ---------- */
+  .figuur{border:1px solid var(--steel);background:var(--sheet);margin:18px 0 4px;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px;
+    animation:fadeUp .7s cubic-bezier(.2,.7,.3,1) both;animation-delay:.12s;}
+  .figuur svg{display:block;width:100%;height:auto;}
+  .figuur .fig-txt{font-family:'Space Mono',monospace;fill:var(--steel);letter-spacing:.02em;}
+  .figuur figcaption{border-top:1px solid var(--line);padding:8px 14px;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);}
+  .figuur figcaption b{color:var(--blue);font-weight:700;}
+  @media (prefers-reduced-motion:reduce){.figuur{animation:none;}}
+
+  /* ---------- Bladindex (nav) ---------- */
+  nav.index{
+    position:sticky;top:0;z-index:30;
+    display:flex;flex-wrap:wrap;gap:0;
+    background:rgba(251,250,247,.94);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--ink);margin-bottom:34px;
+  }
+  nav.index a{
+    flex:1 1 auto;text-align:center;
+    font-family:'Archivo',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.03em;text-transform:uppercase;
+    color:var(--ink);text-decoration:none;padding:11px 10px;
+    border-right:1px solid var(--line);
+  }
+  nav.index a:last-child{border-right:none;}
+  nav.index a:hover{background:var(--blue);color:#fff;}
+  nav.index a.mark{color:var(--red);}
+  nav.index a.mark:hover{background:var(--red);color:#fff;}
+
+  /* ---------- Secties ---------- */
+  section{margin-bottom:46px;scroll-margin-top:58px;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;}
+  .sec-head h2{font-size:1.5rem;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;}
+  .sec-head .rule{flex:1;height:1px;background:var(--line);}
+  .sec-head .code{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--steel);letter-spacing:.1em;white-space:nowrap;}
+  .lead{font-size:1.12rem;}
+  .prose{max-width:none;}
+  .prose h3{font-family:'Archivo',sans-serif;font-size:1.05rem;text-transform:uppercase;letter-spacing:.03em;color:var(--blue);margin:22px 0 6px;}
+
+  /* ---------- Denkstimulerende vraag — het signatuurkader ---------- */
+  .denkvraag{
+    position:relative;margin:22px 0;padding:16px 20px 16px 22px;
+    background:#eef4f8;border:1px solid var(--blue);border-left:6px solid var(--blue);
+  }
+  .denkvraag .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Space Mono',monospace;font-weight:700;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+    color:#fff;background:var(--blue);padding:4px 10px;margin-bottom:10px;
+  }
+  .denkvraag .badge .num{font-size:.74rem;}
+  .denkvraag .badge::before{content:"?";font-size:.9rem;line-height:1;}
+  .denkvraag p{font-family:'Archivo',sans-serif;font-weight:600;font-size:1.08rem;line-height:1.4;color:var(--ink);margin:0;}
+
+  /* ---------- Leerdoelen ---------- */
+  ol.doelen{list-style:none;margin:0;padding:0;counter-reset:d;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 30px;}
+  ol.doelen li{
+    counter-increment:d;position:relative;padding:10px 0 10px 40px;border-bottom:1px dotted var(--line);
+  }
+  ol.doelen li::before{
+    content:counter(d,decimal-leading-zero);position:absolute;left:0;top:12px;
+    font-family:'Space Mono',monospace;font-size:.76rem;font-weight:700;color:var(--blue);
+  }
+  ol.doelen li strong{font-family:'Archivo',sans-serif;font-weight:600;}
+
+  /* ---------- Deelvragen ---------- */
+  ol.deelvragen{list-style:none;margin:0;padding:0;counter-reset:v;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);}
+  ol.deelvragen li{counter-increment:v;background:var(--sheet);padding:14px 18px 14px 46px;font-size:1.04rem;position:relative;}
+  ol.deelvragen li::before{content:counter(v);position:absolute;left:16px;top:15px;font-family:'Space Mono',monospace;font-weight:700;font-size:.8rem;color:var(--red);}
+  ol.deelvragen li b{font-family:'Archivo',sans-serif;font-weight:700;color:var(--blue);}
+
+  /* ---------- Tabellen ---------- */
+  .scroll{overflow-x:auto;border:1px solid var(--line);}
+  table{border-collapse:collapse;width:100%;background:var(--sheet);font-size:.9rem;}
+  table.wide{min-width:820px;}
+  th,td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line);}
+  th:last-child,td:last-child{border-right:none;}
+  thead th{
+    background:var(--ink);color:#fff;
+    font-family:'Archivo',sans-serif;font-weight:600;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;
+  }
+  tbody tr:nth-child(even) td{background:rgba(30,95,140,.03);}
+  td .num{font-family:'Space Mono',monospace;font-weight:700;color:var(--blue);}
+  td.mono,.mono td{font-family:'Space Mono',monospace;}
+  .dl-badge{font-family:'Space Mono',monospace;font-weight:700;font-size:.72rem;color:var(--red);white-space:nowrap;}
+
+  /* ---------- Planning: lessen ---------- */
+  .les{border:1px solid var(--line);margin-bottom:14px;background:var(--sheet);}
+  .les-head{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:10px 16px;background:#f4f2ec;}
+  .les-nr{font-family:'Space Mono',monospace;font-weight:700;font-size:.78rem;color:#fff;background:var(--blue);padding:3px 8px;letter-spacing:.06em;white-space:nowrap;}
+  .les-head.key .les-nr{background:var(--red);}
+  .les-head h3{font-size:1.12rem;flex:1;}
+  .les-body{padding:14px 16px 16px;}
+  .les-body p{font-size:.98rem;}
+  .les-dl{
+    display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 12px;
+    border-left:3px solid var(--red);background:#faf1f0;
+  }
+  .les-dl .lbl{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);}
+  .les-dl .val{font-family:'Archivo',sans-serif;font-weight:700;font-size:.92rem;}
+  .tussen{
+    display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:8px 16px;
+    border:1px dashed var(--steel);background:#f4f2ec;
+    font-family:'Space Mono',monospace;font-size:.78rem;color:#3c434a;
+  }
+  .tussen b{font-family:'Space Mono',monospace;font-weight:700;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);white-space:nowrap;}
+  .callout{
+    margin:18px 0;padding:14px 18px;border:1px solid var(--red);border-left:5px solid var(--red);background:#faf1f0;
+    font-size:.98rem;
+  }
+  .callout b{font-family:'Archivo',sans-serif;font-weight:700;}
+
+  /* ---------- Twee kolommen (mag wel / mag niet, mat) ---------- */
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .box{border:1px solid var(--line);padding:16px;background:var(--sheet);}
+  .box h3{font-size:1rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;}
+  .box ul{list-style:none;margin:0;padding:0;}
+  .box li{padding:5px 0 5px 18px;position:relative;font-size:.97rem;}
+  .box li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:1px;background:var(--steel);}
+  .box.wel{border-left:5px solid var(--blue);}
+  .box.wel h3{color:var(--blue);}
+  .box.wel li::before{background:var(--blue);width:8px;height:8px;top:9px;border-radius:0;}
+  .box.niet{border-left:5px solid var(--red);}
+  .box.niet h3{color:var(--red);}
+  .box.niet li::before{content:"×";background:none;font-family:'Space Mono',monospace;font-weight:700;color:var(--red);top:4px;width:auto;}
+  .box b{font-family:'Archivo',sans-serif;font-weight:600;}
+  .veiligheid{border:1px solid var(--amber);border-left:5px solid var(--amber);background:#fdf8ec;}
+  .veiligheid h3{color:var(--amber);}
+  .veiligheid li::before{background:var(--amber);}
+  .veiligheid b{font-family:'Archivo',sans-serif;font-weight:700;}
+
+  /* ---------- Genummerde uitleg (redenen, patroon) ---------- */
+  ol.redenen{counter-reset:r;list-style:none;margin:14px 0;padding:0;}
+  ol.redenen li{counter-increment:r;position:relative;padding:8px 0 8px 40px;border-bottom:1px dotted var(--line);font-size:.98rem;}
+  ol.redenen li::before{content:counter(r);position:absolute;left:0;top:9px;font-family:'Space Mono',monospace;font-weight:700;font-size:.82rem;color:var(--blue);}
+  ul.patroon{list-style:none;margin:14px 0;padding:0;}
+  ul.patroon li{position:relative;padding:7px 0 7px 20px;border-bottom:1px dotted var(--line);font-size:.98rem;}
+  ul.patroon li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:9px;border:1.5px solid var(--blue);}
+  ul.patroon b{font-family:'Archivo',sans-serif;font-weight:600;}
+  .werkregel{
+    margin:16px 0;padding:12px 18px;background:var(--ink);color:var(--sheet);
+    font-family:'Space Mono',monospace;font-weight:700;font-size:.92rem;letter-spacing:.02em;
+  }
+  .werkregel span{color:#8fc4e6;}
+
+  /* ---------- Producten deliverables tabel: nummerkolom ---------- */
+  td.pnr{font-family:'Space Mono',monospace;font-weight:700;color:var(--blue);text-align:center;width:34px;}
+
+  /* ---------- Randvoorwaarden ---------- */
+  .rv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+
+  /* ---------- Rubric ---------- */
+  .part{
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+    padding:16px 0;margin:56px 0 26px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  }
+  .part h2{font-size:1.7rem;text-transform:uppercase;}
+  .part p{margin:0;font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);}
+  table.rubric{min-width:900px;}
+  table.rubric thead th{position:sticky;top:0;}
+  table.rubric tr td.crit{min-width:200px;background:#f4f2ec;}
+  td.crit strong{display:block;font-family:'Archivo',sans-serif;font-size:.95rem;margin-bottom:5px;}
+  td.crit .vraag{font-style:italic;font-size:.82rem;color:#3c434a;display:block;margin-bottom:8px;}
+  .chip{display:inline-block;font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:1px 6px;border:1px solid;}
+  .chip-prod{color:var(--blue);border-color:var(--blue);}
+  .chip-proc{color:var(--red);border-color:var(--red);}
+  .weging{display:block;margin-top:6px;font-family:'Space Mono',monospace;font-weight:700;font-size:.9rem;}
+  table.rubric tr td.n1{background:#faf1f0;} table.rubric tr td.n2{background:#fdf8ec;} table.rubric tr td.n3{background:#f1f5f2;} table.rubric tr td.n4{background:#eaf1f6;}
+  .weegtabel td.lvl-tot{font-family:'Archivo',sans-serif;font-weight:700;}
+  .lbl-proc{color:var(--red);} .lbl-prod{color:var(--blue);}
+  .niveau-legenda{display:flex;gap:0;flex-wrap:wrap;margin:0 0 16px;border:1px solid var(--line);}
+  .niveau-legenda span{flex:1;min-width:120px;padding:8px 12px;font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;border-right:1px solid var(--line);}
+  .niveau-legenda span:last-child{border-right:none;}
+  .niveau-legenda .l1{background:#faf1f0;color:var(--red);}
+  .niveau-legenda .l2{background:#fdf8ec;color:var(--amber);}
+  .niveau-legenda .l3{background:#f1f5f2;color:#2c7a4b;}
+  .niveau-legenda .l4{background:#eaf1f6;color:var(--blue);}
+  ol.tips{list-style:none;margin:0;padding:0;counter-reset:t;}
+  ol.tips li{counter-increment:t;position:relative;padding:12px 0 12px 44px;border-bottom:1px dotted var(--line);}
+  ol.tips li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:14px;font-family:'Space Mono',monospace;font-weight:700;font-size:.76rem;color:var(--red);}
+  ol.tips strong{font-family:'Archivo',sans-serif;}
+
+  /* ---------- Verantwoording eindtermen ---------- */
+  table.eindtermen{min-width:760px;}
+  table.eindtermen td.etnr{font-family:'Space Mono',monospace;font-weight:700;color:var(--blue);text-align:center;width:34px;}
+  table.eindtermen td.ettitel{min-width:150px;}
+  table.eindtermen td.ettitel strong{font-family:'Archivo',sans-serif;font-weight:600;}
+  tr.domein-rij td{background:#f4f2ec;font-family:'Archivo',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);}
+  .dek{display:inline-block;font-family:'Space Mono',monospace;font-weight:700;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;white-space:nowrap;border:1px solid;}
+  .dek-sterk{color:#2c7a4b;border-color:#2c7a4b;background:#f1f5f2;}
+  .dek-deels{color:var(--amber);border-color:var(--amber);background:#fdf8ec;}
+  .dek-niet{color:var(--red);border-color:var(--red);background:#faf1f0;}
+
+  /* ---------- Denkvraag: zelf antwoorden + reveal ---------- */
+  .zelf{margin:16px 0;padding:14px 16px;border:1px dashed var(--steel);background:#fbfaf6;}
+  .zelf label{display:block;font-family:'Archivo',sans-serif;font-weight:600;font-size:.92rem;margin-bottom:8px;color:var(--ink);}
+  .zelf-input{
+    width:100%;box-sizing:border-box;resize:vertical;min-height:78px;
+    font-family:'Source Serif 4',Georgia,serif;font-size:1rem;line-height:1.7;
+    padding:10px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);
+  }
+  .zelf-input:focus{outline:2px solid var(--blue);outline-offset:1px;}
+  .toon-btn{
+    margin-top:10px;
+    font-family:'Archivo',sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;
+    background:var(--blue);color:#fff;border:none;padding:10px 16px;cursor:pointer;
+  }
+  .toon-btn:hover{background:var(--ink);}
+  .antwoord{display:none;margin:12px 0;padding:2px 0 2px 14px;border-left:3px solid var(--blue);}
+  .antwoord::before{
+    content:"Voorbeeldantwoord";display:block;
+    font-family:'Space Mono',monospace;font-weight:700;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 8px;
+  }
+  .antwoord.open{display:block;}
+
+  /* ---------- PDF-knop ---------- */
+  .pdf{
+    position:fixed;right:20px;top:20px;z-index:50;
+    font-family:'Archivo',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--ink);color:#fff;border:none;padding:13px 20px;cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.3);
+  }
+  .pdf:hover{background:var(--blue);}
+  .pdf::before{content:"↓ ";}
+
+  /* ---------- Voet ---------- */
+  footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);}
+
+  /* ---------- Laadanimatie ---------- */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+  .titleblock,section,.part{animation:fadeUp .6s cubic-bezier(.2,.7,.3,1) both;}
+  section:nth-of-type(2){animation-delay:.05s;}
+  section:nth-of-type(3){animation-delay:.1s;}
+  @media (prefers-reduced-motion:reduce){
+    .titleblock,section,.part{animation:none;}
+  }
+
+  /* ---------- Responsief ---------- */
+  @media (max-width:820px){
+    .cols2,.rv-grid{grid-template-columns:1fr;}
+    .tb-top .tagline{text-align:left;}
+  }
+  @media (max-width:560px){
+    body{font-size:16px;}
+    .sheet{margin:0;border:none;padding:8px;}
+    .frame{padding:0 14px 28px;}
+    .sec-head .code{display:none;}
+    .part p{display:none;}
+    .pdf{right:10px;top:10px;padding:10px 14px;font-size:.7rem;}
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    @page{size:A4;margin:20mm 18mm;}
+    body{background:#fff!important;color:#000!important;font-size:11pt;line-height:1.5;}
+    .sheet{max-width:none;margin:0;padding:0;border:none;box-shadow:none;background:#fff;background-image:none;}
+    .frame{border:none;padding:0;}
+    .pdf,nav.index,.no-print,.toon-btn{display:none!important;}
+    .antwoord{display:none!important;}
+    .zelf{break-inside:avoid;}
+    .zelf-input{min-height:96px;}
+    .titleblock,section,.part{animation:none!important;}
+    .tb-top{padding-top:0;}
+    section{margin-bottom:22px;}
+    .les,.box,.scroll,.denkvraag,.callout,.werkregel,.les-dl,.tussen{break-inside:avoid;}
+    tr,td,th{break-inside:avoid;}
+    thead{display:table-header-group;}
+    h1,h2,h3,h4{break-after:avoid;}
+    .part{margin-top:24px;break-before:auto;}
+    thead th{position:static;}
+    /* tabellen passen op A4: geen scrollvak, geen vaste minimumbreedte */
+    .scroll{overflow:visible;}
+    /* rubric op A4: criterium als kop over de volle breedte, daaronder de 4 niveaus naast elkaar */
+    table.rubric{min-width:0;width:100%;background:none;}
+    .rubric-wrap{border:none;break-inside:auto;}
+    table.rubric,table.rubric tbody{display:block;}
+    table.rubric thead{display:none;}
+    table.rubric tr{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-bottom:10px;}
+    table.rubric td{padding:7px 8px;font-size:9.5pt;line-height:1.4;overflow-wrap:break-word;}
+    table.rubric tr td.crit{grid-column:1/-1;min-width:0;}
+    table.rubric td.crit .vraag{margin-bottom:4px;}
+    table.rubric td.crit .chip,table.rubric td.crit .weging{display:inline-block;margin:0 8px 0 0;}
+    table.rubric td.n1::before,table.rubric td.n2::before,table.rubric td.n3::before,table.rubric td.n4::before{
+      display:block;margin-bottom:4px;font-family:'Space Mono',monospace;font-size:7pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    }
+    table.rubric td.n1::before{content:"Onvoldoende";color:var(--red);}
+    table.rubric td.n2::before{content:"Voldoende";color:var(--amber);}
+    table.rubric td.n3::before{content:"Goed";color:#2c7a4b;}
+    table.rubric td.n4::before{content:"Uitstekend";color:var(--blue);}
+    a{color:#000;text-decoration:none;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     AANVULLINGEN — Drone bouwen
+     Het sjabloon hierboven is ongewijzigd. Onderstaande componenten zijn
+     gebouwd in dezelfde taal: dezelfde variabelen, randen en fonts.
+     ══════════════════════════════════════════════════════════════════ */
+
+  /* Stempel CONCEPT in de titelhoek */
+  .stempel{display:inline-block;vertical-align:middle;margin-left:14px;position:relative;top:-4px;
+    font-family:'Space Mono',monospace;font-weight:700;font-size:.68rem;letter-spacing:.18em;
+    color:var(--red);border:2px solid var(--red);padding:2px 9px;transform:rotate(-2deg);}
+  .tb-cell.breed{grid-column:1/-1;border-top:1px solid var(--line);border-right:none;}
+
+  /* Open punt: [rechte haken] — nog in te vullen */
+  .open{font-family:'Space Mono',monospace;font-size:.84em;color:var(--amber);background:#fdf8ec;padding:0 3px;}
+
+  /* Lesverwijzing achter een deelvraag */
+  .lesref{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--steel);margin-left:6px;white-space:nowrap;}
+
+  /* Sectiekop die mag afbreken (lange titels) */
+  .sec-head.wrap h2{white-space:normal;}
+  .sec-head.wrap{align-items:flex-end;}
+
+  /* Deel-kop met korte toelichting eronder */
+  .part-intro{margin:-12px 0 26px;font-size:1rem;}
+
+  /* ---------- Lesblok ---------- */
+  .lesblok-kop{display:flex;align-items:flex-start;gap:16px;border-top:2px solid var(--ink);padding-top:16px;}
+  .lesblok-kop .les-nr{font-size:.92rem;padding:6px 11px;margin-top:2px;}
+  .lesblok-kop h2{font-size:clamp(1.3rem,3vw,1.9rem);text-transform:uppercase;letter-spacing:-.01em;margin-top:6px;}
+  .lesblok .tb-grid{border-top:1px solid var(--line);margin:14px 0 22px;}
+  h3.kop{font-family:'Archivo',sans-serif;font-size:1.05rem;text-transform:uppercase;letter-spacing:.03em;color:var(--blue);margin:28px 0 8px;}
+  .lesblok .les{margin-top:14px;}
+  .lesblok .les-head h3{font-size:1.05rem;}
+  .les-body h4{font-family:'Archivo',sans-serif;font-size:.86rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink);margin:16px 0 6px;}
+  .les-body ol,.les-body ul,.prose ol,.prose ul{margin:6px 0 12px;padding-left:1.4em;}
+  .les-body li,.prose li{margin:3px 0;}
+  .les-body .scroll,.prose .scroll{margin:10px 0 14px;}
+  .wanneer{display:block;margin-bottom:10px;font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.04em;color:var(--steel);}
+
+  /* Na deze les kun je — lesdoelenblok */
+  .lesdoelen{margin:18px 0;padding:14px 18px 10px;background:#eef4f8;border:1px solid var(--blue);border-left:6px solid var(--blue);}
+  .lesdoelen h3{font-family:'Archivo',sans-serif;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:0 0 8px;}
+  .lesdoelen ul{list-style:none;margin:0;padding:0;}
+  .lesdoelen li{position:relative;padding:5px 0 5px 22px;border-bottom:1px dotted rgba(30,95,140,.25);}
+  .lesdoelen li:last-child{border-bottom:none;}
+  .lesdoelen li::before{content:"→";position:absolute;left:0;top:5px;font-family:'Space Mono',monospace;font-weight:700;color:var(--blue);}
+
+  /* Denkvraag: wanneer-label in de badge */
+  .denkvraag .badge .dv-tag{background:#fff;color:var(--blue);padding:0 6px;margin-left:2px;letter-spacing:.08em;}
+
+  /* Sjabloon (logboekpagina) */
+  .sjabloon{margin:14px 0;padding:14px 18px;border:1px dashed var(--blue);background:#fff;}
+  .sjabloon .sj-lbl{display:block;margin-bottom:8px;font-family:'Space Mono',monospace;font-weight:700;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);}
+  .sjabloon td{height:30px;}
+
+  /* Checklist — Klaar wanneer */
+  .check-kop{font-family:'Archivo',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:18px 0 2px;}
+  ul.check{list-style:none;margin:4px 0 10px;padding:0;border-top:1px solid var(--line);}
+  ul.check li{border-bottom:1px dotted var(--line);}
+  ul.check label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer;font-size:.98rem;}
+  ul.check input{-webkit-appearance:none;appearance:none;flex:none;width:18px;height:18px;margin:4px 0 0;
+    border:1.5px solid var(--blue);background:#fff;cursor:pointer;display:grid;place-content:center;}
+  ul.check input:checked{background:var(--blue);}
+  ul.check input:checked::after{content:"✓";color:#fff;font-size:13px;line-height:1;font-weight:700;}
+  ul.check input:checked + span{color:var(--steel);}
+
+  .lesblok .box.veiligheid{margin-top:28px;}
+  .box.proces{border-left:5px solid var(--red);}
+  .box.proces h3,.box.wel h3 .chip{margin-right:6px;}
+  .rubric-meta{border-top:1px solid var(--line);margin-bottom:16px;}
+  .formatief .les-head{margin-top:8px;border:1px solid var(--line);}
+  /* Keuzeblokken (start A / start B) */
+  .keuze h3{color:var(--blue);}
+
+  /* Notitie (status, verdeling) */
+  .notitie{margin:16px 0;padding:12px 16px;border:1px solid var(--line);border-left:5px solid var(--steel);background:#f4f2ec;font-size:.95rem;}
+  .notitie b{font-family:'Archivo',sans-serif;font-weight:700;}
+
+  /* Rubric: open niveaus over vier kolommen */
+  table.rubric tr td.n-open{background:#f4f2ec;color:var(--steel);text-align:center;vertical-align:middle;font-family:'Space Mono',monospace;font-size:.78rem;}
+  table.rubric thead th small{display:block;font-weight:500;letter-spacing:.04em;opacity:.8;}
+  table.overzicht td:nth-child(3){font-family:'Space Mono',monospace;font-weight:700;white-space:nowrap;}
+
+  /* Mini-rubric (formatief, drie niveaus) */
+  table.mini td.m1{background:#faf1f0;} table.mini td.m2{background:#f1f5f2;} table.mini td.m3{background:#eaf1f6;}
+  table.mini thead th:nth-child(1){background:var(--red);}
+  table.mini thead th:nth-child(2){background:#2c7a4b;}
+  table.mini thead th:nth-child(3){background:var(--blue);}
+  table.vink td:not(:first-child),table.vink th:not(:first-child){text-align:center;white-space:nowrap;}
+  tr.tussenkop td{background:#f4f2ec!important;font-family:'Archivo',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;}
+  .formatief{border-top:1px solid var(--line);padding-top:6px;margin-top:30px;scroll-margin-top:58px;}
+  .formatief h4{font-family:'Archivo',sans-serif;font-size:.92rem;margin:18px 0 6px;}
+  .formatief h4 em{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:.88rem;color:#3c434a;}
+
+  /* Kleurcodetabel: compact */
+  table.kleurcode th,table.kleurcode td{padding:7px 6px;text-align:center;}
+  table.kleurcode td:first-child,table.kleurcode th:first-child{text-align:left;}
+
+  @media (max-width:560px){
+    .lesblok-kop{flex-direction:column;gap:8px;}
+  }
+
+
+  /* Think-first: knop uit tot er eigen tekst staat */
+  .toon-btn:disabled{background:#d7d3ca;color:#4a4f55;cursor:not-allowed;text-transform:none;letter-spacing:.02em;font-weight:600;}
+  .lesblok-kop .kop-tekst{flex:1;}
+  .print-antwoorden{flex:none;align-self:center;font-family:'Archivo',sans-serif;font-weight:700;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;
+    background:var(--sheet);color:var(--blue);border:1.5px solid var(--blue);padding:9px 12px;cursor:pointer;}
+  .print-antwoorden:hover{background:var(--blue);color:#fff;}
+  .print-antwoorden::before{content:"⎙ ";}
+  #print-antwoorden{display:none;}
+  /* Exitkaart */
+  .exitkaart{margin:10px 0 6px;padding:10px 14px;border:1px dashed var(--red);background:#fff;}
+  .exitkaart .sj-lbl{color:var(--red);}
+  .exitkaart .sj-lbl a{color:var(--red);}
+  .exitkaart ol{margin:4px 0 0;padding-left:1.3em;}
+  /* Werkbladen-strip */
+  .werkbladen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-8px 0 20px;font-family:'Space Mono',monospace;font-size:.7rem;}
+  .werkbladen b{letter-spacing:.12em;text-transform:uppercase;color:var(--steel);font-weight:700;margin-right:4px;}
+  .werkbladen a{border:1px solid var(--blue);padding:4px 9px;text-decoration:none;background:#fff;}
+  .werkbladen a:hover{background:var(--blue);color:#fff;}
+  @media (max-width:560px){ .print-antwoorden{align-self:flex-start;} }
+  @media print{
+    .print-antwoorden,.werkbladen{display:none!important;}
+    body.pa-modus .sheet,body.pa-modus .pdf{display:none!important;}
+    body.pa-modus #print-antwoorden{display:block!important;}
+    #print-antwoorden .pa-kop{border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:14px;}
+    #print-antwoorden h1{font-family:'Archivo',sans-serif;font-size:18pt;text-transform:uppercase;margin:2px 0;}
+    #print-antwoorden .pa-vraag{break-inside:avoid;border-left:4px solid var(--blue);padding:4px 0 4px 12px;margin:0 0 14px;}
+    #print-antwoorden .pa-vraag b{font-family:'Space Mono',monospace;font-size:8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);}
+    #print-antwoorden .pa-v{font-family:'Archivo',sans-serif;font-weight:600;margin:2px 0 6px;}
+    #print-antwoorden .pa-a{white-space:pre-wrap;margin:0;}
+    #print-antwoorden .pa-leeg{color:#777;font-style:italic;margin:0;}
+  }
+  /* ---------- Print-aanvullingen ---------- */
+  @media print{
+    .stempel{transform:none;}
+    table.wide{min-width:0;}
+    /* elk deel en elke les op een nieuw blad */
+    .part.nieuw-blad{break-before:page;}
+    section.lesblok + section.lesblok{break-before:page;}
+    .lesblok-kop{break-after:avoid;}
+    /* lange opdrachten en veiligheidsblokken mogen over een blad heen lopen */
+    .lesblok .les,.box.veiligheid{break-inside:auto;}
+    .les-head{break-after:avoid;}
+    .lesdoelen,.sjabloon,.notitie,ul.check li{break-inside:avoid;}
+    .denkvraag{break-after:avoid;}
+    /* invulvak als lege schrijfruimte; voorbeeldantwoord blijft verborgen */
+    .zelf-input{display:none!important;}
+    .zelf::after{content:"";display:block;height:36mm;
+      background:repeating-linear-gradient(to bottom,transparent 0,transparent 8.7mm,#b5b0a5 8.7mm,#b5b0a5 9mm);}
+    .zelf label{font-size:9.5pt;}
+    ul.check input{border-color:#000;}
+    table{font-size:9.5pt;}
+    th,td{padding:6px 8px;}
+    .sec-head h2{white-space:normal;}
+    /* lange tabellen in een veiligheidsblok mogen doorlopen, zodat kop en tabel bij elkaar blijven */
+    .box.veiligheid .scroll{break-inside:auto;}
+    /* rubric: open niveaus over de volle breedte */
+    table.rubric td.n-open{grid-column:1/-1;text-align:left;}
+    /* overzichtstabel rubric: toetsvraag ruimer */
+    table.overzicht th:nth-child(6),table.overzicht td:nth-child(6){width:26%;}
+    table.overzicht td,table.overzicht th{font-size:8pt;padding:5px 5px;overflow-wrap:anywhere;hyphens:auto;}
+    table.overzicht td:nth-child(3),table.overzicht td:nth-child(4),table.overzicht th:nth-child(3),table.overzicht th:nth-child(4){white-space:nowrap;overflow-wrap:normal;width:1%;}
+    table.overzicht th:nth-child(3),table.overzicht th:nth-child(4){font-size:6.5pt;letter-spacing:0;}
+    table.overzicht .chip{font-size:6.5pt;padding:0 3px;}
+    #lesschema td.mono{white-space:nowrap;}
+  }
+  #les-01-vragen-frencken{scroll-margin-top:24px;}
+  #les-01-vragen-frencken:target{outline:2px solid var(--blue);outline-offset:6px;border-radius:2px;}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     DRONE BOUWEN — leerlingpagina (groeit elke week met één les)
+
+     Opbouw:
+       DEEL A  De opzet          — letterlijk uit lessenreeks-concept.pdf p.1–3. NIET herschrijven.
+       DEEL B  Lessen            — één blok per les, tussen LES NN START / LES NN EINDE.
+       DEEL C  Achtergrond       — secties A1, A2, … met id="a1", id="a2", …
+       DEEL D  Beoordeling       — eindrubric + formatieve lijst per les.
+
+     Een les toevoegen: zie lessen/LEESMIJ.md. Zoek naar "HIERBOVEN TOEVOEGEN".
+     ══════════════════════════════════════════════════════════════════ -->
+
+<button class="pdf" onclick="window.print()">Download als PDF</button>
+
+<div class="sheet"><div class="frame">
+
+  <!-- ════════════════════════════════════════════════════════════════
+       DEEL A — DE OPZET (intact overgenomen uit lessenreeks-concept.pdf, pagina 1–3)
+       ════════════════════════════════════════════════════════════════ -->
+
+  <!-- ── Titelhoek ── -->
+  <div class="titleblock">
+    <div class="tb-top">
+      <div>
+        <div class="tb-eyebrow">HAVO-P · Profielproject · havo 4 · met Summa Mechatronica</div>
+        <h1>Drone bouwen <span class="stempel">Concept</span></h1>
+      </div>
+      <div class="tagline">Opzet van de lessenreeks, met elke week een nieuwe les erbij.</div>
+    </div>
+    <dl class="tb-grid">
+      <div class="tb-cell"><dt>Lesdag</dt><dd>dinsdag 13:00–16:00</dd></div>
+      <div class="tb-cell"><dt>Periode</dt><dd>1 dec 2026 – 23 feb 2027</dd></div>
+      <div class="tb-cell"><dt>Bijeenkomsten</dt><dd>10</dd></div>
+      <div class="tb-cell"><dt>Groepen</dt><dd>duo's, elk 4 motoren</dd></div>
+      <div class="tb-cell breed"><dt>Eindproduct</dt><dd>werkende drone</dd></div>
+    </dl>
+  </div>
+
+  <!-- ── Bladindex ── -->
+  <nav class="index">
+    <a href="#kader">Kader</a>
+    <a href="#deelvragen">Deelvragen</a>
+    <a href="#leerdoelen">Leerdoelen</a>
+    <a href="#lesschema">Lesschema</a>
+    <a href="#les-01" class="mark">Les 1</a>
+    <a href="#les-02" class="mark">Les 2</a>
+    <!-- ═══ NIEUWE LES-LINK HIERBOVEN TOEVOEGEN ═══  (kopieer de regel van de laatste les en verhoog het nummer) -->
+    <a href="#achtergrond">Achtergrond</a>
+    <a href="#beoordeling">Beoordeling</a>
+  </nav>
+
+  <!-- ── 01 Kader ── -->
+  <section id="kader">
+    <div class="sec-head"><h2>Kader</h2><div class="rule"></div><div class="code">01</div></div>
+    <div class="prose">
+      <p class="lead">Havo 4-leerlingen bouwen in duo's een drone bij Summa Mechatronica. Elk duo krijgt een eigen set van vier motoren en ontwerpt daar zelf het frame bij. De theorie wordt per les gegeven door een vakdocent van Summa met eigen expertise.</p>
+
+      <h3>Wat de leerlingen maken</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Nr</th><th>Onderdeel</th><th>Techniek</th><th>Wie doet wat</th></tr></thead>
+        <tbody>
+          <tr><td class="pnr">1</td><td><strong>Frame</strong></td><td>Onshape → lasersnijden aluminium</td><td>Leerlingen tekenen op basis van de eigen motoren; Summa lasert</td></tr>
+          <tr><td class="pnr">2</td><td><strong>Busjes</strong></td><td>Draaibank</td><td>Leerlingen draaien zelf</td></tr>
+          <tr><td class="pnr">3</td><td><strong>Onderstel</strong></td><td>Onshape → 3D-printen</td><td>Leerlingen ontwerpen zelf; houdt de motoren vrij van hoog gras</td></tr>
+          <tr><td class="pnr">4</td><td><strong>Elektronica</strong></td><td>Solderen en monteren</td><td>Leerlingen solderen en monteren alle onderdelen <span class="open">[onderdelenset nog te bevestigen]</span></td></tr>
+          <tr><td class="pnr">—</td><td><strong>Oefenprintplaat</strong></td><td>Solderen</td><td>Soldeeroefening op 1 december (les 1), individueel; staat los van de drone</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Vaste lesopbouw op Summa</h3>
+      <div class="scroll"><table>
+        <thead><tr><th style="width:26%">Tijd</th><th>Onderdeel</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">13:00–13:30</td><td>Theorie door een vakdocent van Summa</td></tr>
+          <tr><td class="mono">13:30–15:40</td><td>Practicum</td></tr>
+          <tr><td class="mono">15:40–16:00</td><td>Opruimen, logboek bijwerken, deelvraag van de week</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ── 02 Deelvragen ── -->
+  <section id="deelvragen">
+    <div class="sec-head"><h2>Deelvragen</h2><div class="rule"></div><div class="code">02 · 5W1H · concept</div></div>
+    <p>Zes vragen als rode draad: geïntroduceerd in les 1, doorlopend beantwoord met bewijs in het logboek, samengevat in de presentatie.</p>
+    <ol class="deelvragen">
+      <li><b>Wie</b> werken er in mechatronicabedrijven aan technologie zoals drones, en wat doen zij precies? <span class="lesref">les 1–2</span></li>
+      <li><b>Wat</b> bepalen de motoren van een drone voor het ontwerp van het frame? <span class="lesref">les 3–4</span></li>
+      <li><b>Waar</b> moeten de motoren en de andere onderdelen op een drone zitten, en waarom daar? <span class="lesref">les 4–6</span></li>
+      <li><b>Wanneer</b> is een drone veilig om aan te sluiten, te testen en te vliegen? <span class="lesref">les 7–9</span></li>
+      <li><b>Waarom</b> kiezen ontwerpers voor een drone verschillende materialen, zoals aluminium voor het frame en PLA voor het onderstel? <span class="lesref">les 5–6</span></li>
+      <li><b>Hoe</b> werken motor, ESC, flight controller en accu samen zodat een drone vliegt? <span class="lesref">les 7–8</span></li>
+    </ol>
+  </section>
+
+  <!-- ── 03 Leerdoelen ── -->
+  <section id="leerdoelen">
+    <div class="sec-head"><h2>Leerdoelen</h2><div class="rule"></div><div class="code">03</div></div>
+    <p>De leerling kan:</p>
+    <ol class="doelen">
+      <li>onderbouwen welk werk of welke opleiding in de mechatronica wel of niet bij hem of haar past, met voorbeelden van wat mensen doen bij de bezochte opleidingen en bedrijven (zoals Summa en Frencken);</li>
+      <li>uit de gegevens van de eigen motoren en onderdelen een eisenlijst voor het frame opstellen, en bij elke eis uitleggen waar die vandaan komt;</li>
+      <li>in Onshape een eigen frame en onderstel ontwerpen die aan de eisenlijst voldoen en maatvast genoeg zijn om te lasersnijden en te 3D-printen;</li>
+      <li>busjes draaien op de draaibank en met een schuifmaat aantonen dat ze binnen de tolerantie vallen;</li>
+      <li>de elektronica van de drone solderen en alle onderdelen op het frame monteren volgens de vaste werkwijze;</li>
+      <li>met een multimeter spanning en doorverbinding meten, en zo een fout vinden voordat er spanning op de schakeling komt;</li>
+      <li>de drone in de goede volgorde veilig aansluiten, testen en vliegen, en bij elke stap uitleggen welk risico die stap voorkomt;</li>
+      <li>met een blokschema uitleggen hoe accu, ESC's, motoren, flight controller en ontvanger samenwerken, en wat de gyro daarin terugkoppelt;</li>
+      <li>bij elke deelvraag in het logboek bewijs verzamelen door te kijken, te meten, te vragen en te maken, en het eigen antwoord daarop bijstellen;</li>
+      <li>de drone en het ontwerpproces presenteren langs de zes deelvragen, en elke ontwerpkeuze onderbouwen met bewijs uit het logboek.</li>
+    </ol>
+  </section>
+
+  <!-- ── 04 Lesschema ── -->
+  <section id="lesschema">
+    <div class="sec-head"><h2>Lesschema</h2><div class="rule"></div><div class="code">04</div></div>
+    <div class="scroll"><table>
+      <thead><tr><th style="width:5%">#</th><th style="width:12%">Datum</th><th style="width:19%">Theorie (30 min)</th><th>Practicum</th><th style="width:25%">Deliverable</th></tr></thead>
+      <tbody>
+        <tr><td><span class="num">1</span></td><td class="mono">di 1 dec</td><td>Rondleiding Summa · soldeerdemo</td><td>Kick-off; oefenprintplaat solderen (individueel)</td><td>Logboek gestart + werkende oefenprintplaat</td></tr>
+        <tr><td><span class="num">2</span></td><td class="mono">di 8 dec</td><td>—</td><td>Excursie Frencken Europe B.V.: rondleidingen + Trial Day</td><td>Kijkkaart + vragen aan een expert in het logboek</td></tr>
+        <tr><td><span class="num">3</span></td><td class="mono">di 15 dec</td><td>Multimeter</td><td>Doormeten; eigen motoren onderzoeken</td><td>Motorspecificatieblad</td></tr>
+        <tr><td><span class="num">4</span></td><td class="mono">di 5 jan</td><td>Motoren</td><td>Eisen frame; Onshape start</td><td>Eisenlijst + eerste model</td></tr>
+        <tr><td><span class="num">5</span></td><td class="mono">di 12 jan</td><td>Busjes draaien</td><td>Busjes draaien; frame definitief</td><td>Busjes + frame-bestand</td></tr>
+        <tr><td><span class="num">6</span></td><td class="mono">di 19 jan</td><td><span class="open">[Onshape / 3D-printen]</span></td><td>Frame monteren; onderstel ontwerpen</td><td>Frame gemonteerd + onderstel-bestand</td></tr>
+        <tr><td><span class="num">7</span></td><td class="mono">di 26 jan</td><td><span class="open">[Drone-elektronica]</span></td><td>Componenten solderen; doormeten</td><td>Elektronica gesoldeerd</td></tr>
+        <tr><td><span class="num">8</span></td><td class="mono">di 2 feb</td><td>Programmeren drone</td><td>Configureren; bench test; onderstel monteren</td><td>Bench test OK</td></tr>
+        <tr><td><span class="num">9</span></td><td class="mono">di 16 feb</td><td><span class="open">[Vliegen: regels, pre-flight]</span></td><td>Testvlucht; presentatie voorbereiden</td><td>Vluchtlog + conceptpresentatie</td></tr>
+        <tr><td><span class="num">10</span></td><td class="mono">di 23 feb</td><td>—</td><td>Presentaties</td><td>Presentatie + logboek</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><b>Doorlooptijd tussen de lessen.</b> Het frame moet op 12 januari definitief zijn zodat Summa het vóór 19 januari kan lasersnijden. Het onderstel gaat op 19 januari naar de 3D-printer en wordt op 2 februari gemonteerd. <span class="open">[Wie regelt dit en hoeveel tijd is nodig?]</span></div>
+  </section>
+
+  <!-- ════════════════ EINDE DEEL A ════════════════ -->
+
+  <!-- ════════════════════════════════════════════════════════════════
+       DEEL B — LESSEN
+       Elke les staat tussen  LES NN START  en  LES NN EINDE.
+       Nieuwe les: kopieer het hele blok van de vorige les, plak het
+       boven de marker "NIEUWE LES HIERBOVEN TOEVOEGEN" en pas aan.
+       Denkvragen: geef elke textarea een uniek data-vraag (bv. "3.1");
+       daaronder wordt het antwoord in de browser bewaard.
+       ════════════════════════════════════════════════════════════════ -->
+
+  <div class="part nieuw-blad" id="lessen"><h2>Deel B — Lessen</h2><p>Elke week komt er een les bij</p></div>
+
+  <!-- ═══ LES 01 START ═══ -->
+  <section id="les-01" class="lesblok">
+    <div class="lesblok-kop">
+      <span class="les-nr">LES 1</span>
+      <div class="kop-tekst">
+        <div class="tb-eyebrow">Drone bouwen · HAVO-P Profielproject · havo 4</div>
+        <h2>Kick-off op Summa en je eerste soldeerwerk</h2>
+      </div>
+      <button class="print-antwoorden no-print" type="button">Mijn antwoorden afdrukken</button>
+    </div>
+    <dl class="tb-grid">
+      <div class="tb-cell"><dt>Datum</dt><dd>Dinsdag 1 december</dd></div>
+      <div class="tb-cell"><dt>Tijd</dt><dd>13:00–16:00</dd></div>
+      <div class="tb-cell"><dt>Plek</dt><dd>Summa Mechatronica</dd></div>
+      <div class="tb-cell breed"><dt>Je werkt</dt><dd>de rondleiding met de groep, het solderen alleen, de check met je duo</dd></div>
+    </dl>
+    <div class="werkbladen"><b>Werkbladen</b><a href="werkbladen/checkkaart-les01.html">Checkkaart les 1 (A5)</a><a href="werkbladen/logboek-sjabloon.html">Logboek-sjabloon (A4)</a></div>
+
+    <div class="prose">
+      <h3 class="kop">Waarom deze les?</h3>
+      <p>De komende tien weken bouw je met je duo een echte drone. Die bouw je hier, op Summa Mechatronica, in een werkplaats waar mbo-studenten worden opgeleid tot technicus. Vandaag zie je eerst wie hier werken en wat ze doen.</p>
+      <p>Daarna soldeer je je eerste printplaat. Die print staat los van de drone. Maar in les 7 soldeer je de motoren en de accukabel aan jullie drone. Een slechte soldeerverbinding betekent dan: een motor die hapert of zelfs kortsluiting op de accu. Vandaag leer je het daarom eerst op een kleine, veilige print. Iedereen soldeert zelf, zodat straks iedereen het kan.</p>
+
+      <div class="lesdoelen">
+        <h3>Na deze les kun je</h3>
+        <ul>
+          <li>een soldeerverbinding maken volgens de vaste werkwijze: eerst pad en pootje verwarmen, dan het tin erbij;</li>
+          <li>met de checklist een goede en een slechte soldeerverbinding uit elkaar houden, en bij een slechte soldeerverbinding de oorzaak noemen;</li>
+          <li>bij elk onderdeel met een plus- en minkant bepalen hoe het op de print moet;</li>
+          <li>je eigen print en die van je duo controleren en herstellen voordat de batterij erin gaat;</li>
+          <li>drie beroepen of opleidingen bij Summa beschrijven: wat doen die mensen en wat moeten ze kunnen?</li>
+        </ul>
+      </div>
+
+      <h3 class="kop">Programma</h3>
+      <div class="scroll"><table>
+        <thead><tr><th style="width:16%">Tijd</th><th>Wat</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">13:00</td><td>Ontvangst en kennismaking met Summa</td></tr>
+          <tr><td class="mono">13:10</td><td>Rondleiding door de werkplaatsen (opdracht 1)</td></tr>
+          <tr><td class="mono">14:05</td><td>Kick-off: de zes deelvragen en je logboek (opdracht 2)</td></tr>
+          <tr><td class="mono">14:15</td><td>Voorspellen, demo: zo maak je een goede soldeerverbinding, veiligheidsinstructie (opdracht 3)</td></tr>
+          <tr><td class="mono">14:30</td><td>Solderen, ieder voor zich (opdracht 4)</td></tr>
+          <tr><td class="mono">15:35</td><td>Duo-check, batterij erin, testen (opdracht 5)</td></tr>
+          <tr><td class="mono">15:45</td><td>Opruimen, logboek bijwerken en exitkaart (opdracht 6)</td></tr>
+          <tr><td class="mono">16:00</td><td>Einde</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tussen"><b>Niet af?</b> <span><strong>Is je print om 15:35 nog niet af?</strong> Doe dan eerst de duo-check van wat je al hebt. Je maakt hem af aan het begin van les 3.</span></div>
+
+      <p><strong>Wat doe je in de les, wat thuis?</strong></p>
+      <div class="scroll"><table>
+        <thead><tr><th style="width:50%">In de les</th><th>Thuis, vóór les 2 (8 december)</th></tr></thead>
+        <tbody>
+          <tr><td>Steekwoorden tijdens de rondleiding (opdracht 1)</td><td>Je observaties van de rondleiding netjes uitwerken bij deelvraag 1</td></tr>
+          <tr><td>Je zes eerste gokken (opdracht 2)</td><td>Denkvraag 1.2</td></tr>
+          <tr><td>Denkvraag 1.3, solderen, soldeercheck, duo-check, denkvraag 1.4</td><td>Je twee vragen voor Frencken (opdracht 6)</td></tr>
+          <tr><td>Foto's van je beste en slechtste soldeerverbinding, en je drie zinnen over het solderen</td><td>Denkvraag 1.4, als die in de les niet meer lukte</td></tr>
+          <tr><td>Exitkaart (opdracht 6)</td><td><strong>Deel A van les 2</strong> (ongeveer 45 minuten): werkblad Frencken, lezen, voorspellen, je vragen afmaken en met je duo een focus kiezen</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 class="kop">Je logboek</h3>
+      <p>Je krijgt een logboek-sjabloon <span class="open">[docent: op papier of digitaal]</span>. Daarin staat al een pagina voor elk van de zes deelvragen. Elke pagina ziet er zo uit:</p>
+      <div class="werkbladen" style="margin:0 0 12px"><b>Sjabloon</b><a href="werkbladen/logboek-sjabloon.html">Logboek-sjabloon: printen of digitaal invullen</a></div>
+      <div class="sjabloon">
+        <span class="sj-lbl">Logboekpagina</span>
+        <p><strong>Deelvraag [nummer]:</strong> [de deelvraag]</p>
+        <p><strong>Mijn eerste gok</strong> (les 1, datum): …</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Bewijs — wat zag, mat, vroeg of maakte ik?</th><th>Bron — waar, van wie, welke les?</th><th>Wat zegt dit over de deelvraag?</th></tr></thead>
+          <tbody><tr><td></td><td></td><td></td></tr></tbody>
+        </table></div>
+        <p><strong>Mijn antwoord nu</strong> (met datum; streep door wat niet meer klopt): …</p>
+      </div>
+      <p>Elke keer dat je iets ontdekt, schrijf je een nieuwe regel in de tabel. Zo wordt alles wat je opschrijft bewijs. In les 10 gebruik je dat bewijs in je presentatie.</p>
+      <p>Achter de zes deelvraagpagina's is ruimte voor de rest: je reflectie, foto's en vragen.</p>
+
+      <h3 class="kop">Opdrachten</h3>
+    </div>
+
+    <!-- Opdracht 1 -->
+    <div class="les">
+      <div class="les-head"><span class="les-nr">OPDRACHT 1</span><h3>Rondleiding: wie werkt hier en wat doen ze?</h3></div>
+      <div class="les-body">
+        <span class="wanneer">In de les: steekwoorden. Thuis: uitwerken.</span>
+        <p>Je loopt mee door de werkplaatsen van Summa. Neem je logboek of telefoon mee. Schrijf in steekwoorden:</p>
+        <ol>
+          <li><strong>Minstens drie beroepen of opleidingen</strong> die je tegenkomt: wat doen die mensen, en wat moeten ze daarvoor kunnen?</li>
+          <li><strong>Minstens twee machines of technieken</strong> die je ziet, en waar ze voor dienen. Weet je de naam niet? Vraag het of beschrijf wat de machine doet.</li>
+          <li><strong>Minstens twee werkplaatsregels</strong> die je ziet (borden, kleding, gedrag).</li>
+          <li><strong>Eén ding dat je aanspreekt</strong>: een machine, een beroep of een stuk werk. Waarom?</li>
+        </ol>
+
+        <div class="denkvraag">
+          <span class="badge"><span class="num">Denkvraag 1.1</span></span>
+          <p>Wat denk jij dat een technicus in deze werkplaats moet kunnen dat je níet uit een boek kunt leren?</p>
+        </div>
+        <div class="zelf">
+          <label for="dv-1-1">Schrijf eerst zelf je antwoord. Kijk daarna pas naar het voorbeeldantwoord.</label>
+          <textarea class="zelf-input" id="dv-1-1" data-vraag="1.1" placeholder="Jouw antwoord…"></textarea>
+          <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
+        </div>
+        <div class="antwoord"><p>Vooral dingen die je in je handen en ogen moet krijgen. Bijvoorbeeld voelen of een machine goed loopt, horen dat een boor bot is, of zien dat een soldeerverbinding niet goed gevloeid is. Ook netjes en veilig werken in een gedeelde werkplaats leer je door het te doen. Een boek vertelt je de regels, maar ervaring leert je wanneer iets "niet klopt". Daarom soldeer je vandaag zelf, in plaats van er alleen over te lezen.</p></div>
+      </div>
+    </div>
+
+    <!-- Opdracht 2 -->
+    <div class="les">
+      <div class="les-head"><span class="les-nr">OPDRACHT 2</span><h3>De zes deelvragen: je kompas</h3></div>
+      <div class="les-body">
+        <span class="wanneer">In de les: je gokken. Thuis: denkvraag 1.2.</span>
+        <p>Je bouwt niet zomaar een drone. Je zoekt tien weken lang antwoord op zes deelvragen. Ze volgen de <strong>5W1H-methode</strong>: wie, wat, waar, wanneer, waarom en hoe.</p>
+        <ol class="deelvragen">
+          <li><b>Wie</b> werken er in mechatronicabedrijven aan technologie zoals drones, en wat doen zij precies?</li>
+          <li><b>Wat</b> bepalen de motoren van een drone voor het ontwerp van het frame?</li>
+          <li><b>Waar</b> moeten de motoren en de andere onderdelen op een drone zitten, en waarom daar?</li>
+          <li><b>Wanneer</b> is een drone veilig om aan te sluiten, te testen en te vliegen?</li>
+          <li><b>Waarom</b> kiezen ontwerpers voor een drone verschillende materialen, zoals aluminium voor het frame en PLA voor het onderstel?</li>
+          <li><b>Hoe</b> werken motor, ESC, flight controller en accu samen zodat een drone vliegt?</li>
+        </ol>
+        <p style="margin-top:12px">Elke les verzamel je bewijs voor één of meer deelvragen. Bewijs is iets wat je zelf gezien, gemeten, gevraagd of gemaakt hebt: een observatie, een meting, een antwoord van een expert, een foto, een schets.</p>
+        <h4>Wat je doet</h4>
+        <ol>
+          <li>Pak je logboek. Er staat al een pagina per deelvraag in.</li>
+          <li>Schrijf bij elke deelvraag in één zin <strong>je eerste gok</strong>. Gokken mag. Dit is je startpunt.</li>
+          <li><strong>Thuis:</strong> zet je steekwoorden van de rondleiding in de bewijstabel van deelvraag 1. Gebruik voor elk beroep een eigen regel. Bron: rondleiding Summa, les 1.</li>
+        </ol>
+
+        <div class="denkvraag">
+          <span class="badge"><span class="num">Denkvraag 1.2</span> <span class="dv-tag">thuis</span></span>
+          <p>Waarom zou het handig zijn om nu al op te schrijven wat je denkt, terwijl je het antwoord nog niet weet?</p>
+        </div>
+        <div class="zelf">
+          <label for="dv-1-2">Schrijf eerst zelf je antwoord. Kijk daarna pas naar het voorbeeldantwoord.</label>
+          <textarea class="zelf-input" id="dv-1-2" data-vraag="1.2" placeholder="Jouw antwoord…"></textarea>
+          <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
+        </div>
+        <div class="antwoord"><p>Omdat je aan het eind kunt laten zien wat je geleerd hebt. Als ik nu denk dat het frame "gewoon zo licht mogelijk" moet zijn, en in les 4 ontdek ik dat de motorafstand en het boorpatroon alles bepalen, dan zie ik dat verschil terug. Dat is sterk bewijs in mijn presentatie. Ook weet ik nu al waar ik op moet letten bij rondleidingen en theorie: ik zoek gericht naar wat mijn gok bevestigt of tegenspreekt.</p></div>
+      </div>
+    </div>
+
+    <!-- Opdracht 3 -->
+    <div class="les">
+      <div class="les-head"><span class="les-nr">OPDRACHT 3</span><h3>Voorspel, kijk en lees: hoe ontstaat een goede soldeerverbinding?</h3></div>
+      <div class="les-body">
+        <span class="wanneer">In de les.</span>
+        <ol>
+          <li><strong>Beantwoord eerst denkvraag 1.3.</strong> Je weet het nog niet, dus gok.</li>
+          <li><strong>Kijk naar de demo.</strong> Let op drie dingen: <strong>waar</strong> de bout de print raakt, <strong>wanneer</strong> het tin erbij komt, en <strong>hoe lang</strong> het duurt. Klopte je voorspelling?</li>
+          <li><strong>Luister naar de veiligheidsinstructie</strong> en lees het blok <strong>Veiligheid</strong> onderaan deze les.</li>
+          <li><strong>Lees</strong> in <em>Achtergrond &amp; vakkennis</em> sectie <a href="#a1"><strong>A1 Solderen: zo maak je een goede soldeerverbinding</strong></a>. Open daarna pas het voorbeeldantwoord.</li>
+        </ol>
+
+        <div class="denkvraag">
+          <span class="badge"><span class="num">Denkvraag 1.3</span> <span class="dv-tag">vóór de demo</span></span>
+          <p>Wat denk jij dat er gebeurt als je het tin eerst op de bout smelt en dat druppeltje daarna op het pootje legt, in plaats van eerst pad en pootje te verwarmen?</p>
+        </div>
+        <div class="zelf">
+          <label for="dv-1-3">Schrijf eerst zelf je antwoord. Kijk daarna pas naar het voorbeeldantwoord.</label>
+          <textarea class="zelf-input" id="dv-1-3" data-vraag="1.3" placeholder="Jouw antwoord…"></textarea>
+          <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
+        </div>
+        <div class="antwoord"><p>Dan krijg je waarschijnlijk een koude soldeerverbinding. Het tin is wel gesmolten, maar het pad en het pootje zijn nog koud. Het tin stolt dan meteen als bolletje bovenop, zonder echt aan het koper te hechten. Het ziet er dof en korrelig uit en het pootje kan los zitten. Soms werkt het eerst, maar valt het later uit als de print trilt. Bij een drone, die flink trilt, is dat een groot probleem. Daarom: eerst pad en pootje warm, dan het tin tegen het pootje, zodat het tin naar de warmte toe vloeit.</p></div>
+      </div>
+    </div>
+
+    <!-- Opdracht 4 -->
+    <div class="les">
+      <div class="les-head"><span class="les-nr">OPDRACHT 4</span><h3>Soldeer je oefenprint</h3></div>
+      <div class="les-body">
+        <span class="wanneer">In de les. Je hebt ongeveer 60–70 minuten.</span>
+        <p>Je soldeert de kit <span class="open">[naam kit]</span> helemaal zelf.</p>
+
+        <h4>Voor je begint</h4>
+        <ol>
+          <li>Zet de <strong>afzuiging aan</strong> en je <strong>bril op</strong>.</li>
+          <li>Leg de onderdelen en de bouwbeschrijving naast je. Controleer met de componentenlijst of alles er is.</li>
+          <li>Zoek in <em>Achtergrond &amp; vakkennis</em> sectie <a href="#a3"><strong>A3</strong></a> op welke onderdelen een plus- en minkant hebben. Zet in je bouwbeschrijving een streepje bij elk onderdeel waar je op de richting moet letten.</li>
+        </ol>
+
+        <h4>Kies je start (keuze)</h4>
+        <div class="cols2 keuze">
+          <div class="box wel"><h3>Start A</h3><p>Je hebt nog nooit gesoldeerd. Maak eerst 5 soldeerverbindingen op een restprintje of gaatjesprint. Pas daarna begin je aan de echte print.</p></div>
+          <div class="box wel"><h3>Start B</h3><p>Je hebt al eens gesoldeerd. Begin meteen aan de echte print.</p></div>
+        </div>
+
+        <h4>Solderen</h4>
+        <ol start="4">
+          <li>Werk van <strong>laag naar hoog</strong>: eerst de weerstanden en de diode (die liggen plat), dan het IC-voetje (als je kit dat heeft), dan condensatoren, LED's en transistor, als laatste de knop en de batterijhouder of draden. Zo valt er niets uit de print als je hem omdraait.</li>
+          <li>Controleer bij elk onderdeel met een streepje: <strong>staat het goed om?</strong> Pas dan solderen.</li>
+          <li>Soldeer elke soldeerverbinding volgens de werkwijze uit <a href="#a1">A1</a>. Veeg de punt van je bout af voor elke soldeerverbinding.</li>
+        </ol>
+
+        <div class="callout"><b>Stop na je eerste 3 soldeerverbindingen: soldeercheck.</b> Dit geldt voor iedereen, ook bij Start B. Laat je duo je drie soldeerverbindingen keuren met de eerste twee regels van de checklist uit opdracht 5 (kegelvormig en glanzend, geen bruggen). Zijn ze alle drie goed? Ga door. Is er één niet goed? Kijk samen in <a href="#a2">A2</a> wat de oorzaak is. Herstel hem eerst en maak dan pas de volgende soldeerverbinding. Twijfel je allebei? Steek je hand op.</div>
+
+        <ol start="7">
+          <li>Knip de pootjes af, ongeveer 1 mm boven de soldeerverbinding. Houd je hand erover, zodat het draadje niet wegschiet.</li>
+          <li>Klaar met solderen? Leg je bout in de houder en ga naar opdracht 5. <strong>De batterij komt pas na de duo-check.</strong></li>
+        </ol>
+
+        <h4>Snel klaar? Kies een uitdaging</h4>
+        <ul class="patroon">
+          <li>Soldeer een losse draad aan een groter pad: strip de draad, vertin hem, en soldeer hem vast. Dit is precies wat je in les 7 aan de drone doet.</li>
+          <li>Maak op een restprint bewust een foute soldeerverbinding (een brug) en haal die weer weg met desoldeerlint.</li>
+          <li>Help een klasgenoot met zijn of haar check.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Opdracht 5 -->
+    <div class="les">
+      <div class="les-head"><span class="les-nr">OPDRACHT 5</span><h3>Duo-check: eerst controleren, dan pas de batterij</h3></div>
+      <div class="les-body">
+        <span class="wanneer">In de les.</span>
+        <p>Je controleert de print van je duo-partner, en je partner controleert de jouwe. Gebruik deze checklist. Zet een vinkje als het klopt.</p>
+        <div class="scroll"><table class="vink">
+          <thead><tr><th>Check</th><th>Print van mij</th><th>Print van mijn duo</th></tr></thead>
+          <tbody>
+            <tr><td>1. Alle soldeerverbindingen kegelvormig en glanzend (bij loodvrij tin iets matter)</td><td>☐</td><td>☐</td></tr>
+            <tr><td>2. Geen bruggen: nergens tin tussen twee pads</td><td>☐</td><td>☐</td></tr>
+            <tr><td>3. LED, elco en diode staan goed om</td><td>☐</td><td>☐</td></tr>
+            <tr><td>4. Transistor staat zoals op de printopdruk</td><td>☐</td><td>☐</td></tr>
+            <tr><td>5. Alle pootjes afgeknipt</td><td>☐</td><td>☐</td></tr>
+            <tr><td>6. Geen losse tinbolletjes of draadjes op de print</td><td>☐</td><td>☐</td></tr>
+          </tbody>
+        </table></div>
+        <ol>
+          <li>Klopt er iets niet? Herstel het eerst. Gebruik desoldeerlint of vraag om hulp.</li>
+          <li>Alles goed? Haal je batterij <span class="open">[naam kit: batterij]</span> op en zet hem erin.</li>
+          <li>Werkt de print? Gefeliciteerd. Werkt hij niet? Haal de batterij eruit en zoek de fout met de tabel in <a href="#a2">A2</a>.</li>
+          <li>Wordt iets heet of ruik je iets? <strong>Batterij er meteen uit.</strong></li>
+          <li>Getest? Beantwoord denkvraag 1.4. Lukt dat niet meer in de les, dan doe je het thuis.</li>
+        </ol>
+
+        <div class="denkvraag">
+          <span class="badge"><span class="num">Denkvraag 1.4</span> <span class="dv-tag">na het testen; lukt het niet meer in de les, dan thuis</span></span>
+          <p>Hoe zou jij straks de dikke accukabel aan de drone solderen, vergeleken met een dun pootje op deze print? Wat zou je anders doen, en waarom?</p>
+        </div>
+        <div class="zelf">
+          <label for="dv-1-4">Schrijf eerst zelf je antwoord. Kijk daarna pas naar het voorbeeldantwoord.</label>
+          <textarea class="zelf-input" id="dv-1-4" data-vraag="1.4" placeholder="Jouw antwoord…"></textarea>
+          <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
+        </div>
+        <div class="antwoord"><p>De accukabel is veel dikker en het pad op de ESC is veel groter. Er zit dus veel meer koper, en koper voert warmte snel af. Met dezelfde dunne punt en temperatuur krijg je het niet warm genoeg en maak je een koude soldeerverbinding. Ik zou een dikkere punt gebruiken, iets heter solderen, en de draad en het pad eerst apart vertinnen. Ik zou ook extra goed controleren, want een foute soldeerverbinding aan de accukant kan kortsluiting op de LiPo geven, en dat is brandgevaar. Op deze print is een foute soldeerverbinding alleen een LED die niet brandt.</p></div>
+      </div>
+    </div>
+
+    <!-- Opdracht 6 -->
+    <div class="les">
+      <div class="les-head"><span class="les-nr">OPDRACHT 6</span><h3>Opruimen, logboek en exitkaart</h3></div>
+      <div class="les-body">
+        <ol>
+          <li>Zet je soldeerstation uit. Vertin de punt en leg de bout in de houder om af te koelen.</li>
+          <li><strong>Was je handen.</strong></li>
+          <li>Werk je logboek bij. Zie <strong>Logboekopdracht</strong> hieronder.</li>
+          <li><strong>Exitkaart (2 minuten).</strong> Beantwoord deze drie vragen kort op de exitkaart die je van je docent krijgt. Geef hem af voordat je weggaat.
+            <div class="exitkaart">
+              <span class="sj-lbl">Exitkaart les 1 · <a href="werkbladen/checkkaart-les01.html">staat ook op de checkkaart</a></span>
+              <ol>
+                <li>Welke fout uit A2 maakte jij het vaakst, en wat was de oorzaak?</li>
+                <li>Wat is de werkregel van dit project?</li>
+                <li>Hoe zeker ben je dat je in les 7 een goede soldeerverbinding aan de drone kunt maken? Kies 1 (helemaal niet zeker) tot 4 (heel zeker).</li>
+              </ol>
+            </div>
+          </li>
+          <li><strong>Thuis, vóór les 2: werk je rondleiding uit.</strong> Pak je aantekeningen van de rondleiding erbij. Zet ze in je logboek op de pagina van <strong>deelvraag 1</strong> (<em>Wie werken er in mechatronicabedrijven …</em>). Elk beroep, elke machine en elke werkplaatsregel die je zag, krijgt een eigen regel in de bewijstabel. Bijvoorbeeld:
+            <div class="scroll"><table class="wide">
+              <thead><tr><th>Bewijs</th><th>Bron</th><th>Wat zegt dit over de deelvraag?</th></tr></thead>
+              <tbody><tr><td>Een monteur bouwt een machine in elkaar volgens een tekening en test daarna of alles werkt.</td><td>Rondleiding Summa, les 1</td><td>In een mechatronicabedrijf werken mensen die een tekening kunnen lezen en heel nauwkeurig monteren en testen.</td></tr></tbody>
+            </table></div>
+            Schrijf onder de tabel ook <strong>wat je aansprak</strong> en waarom. Bijvoorbeeld: <em>"De CNC-machine sprak me aan, omdat je met een computer iets heel precies kunt laten maken. Ik wil weten of dat een beroep voor mij is."</em></li>
+          <li id="les-01-vragen-frencken"><strong>Thuis, vóór les 2: bedenk je vragen voor Frencken.</strong> Schrijf in je logboek <strong>minstens twee vragen</strong> op die je volgende week aan de mensen van Frencken wilt stellen. Schrijf achter elke vraag bij welke deelvraag hij hoort en wat je hoopt te weten te komen. Bijvoorbeeld:
+            <div class="scroll"><table class="wide">
+              <thead><tr><th>Mijn vraag</th><th>Deelvraag</th><th>Wat ik hoop te weten te komen</th></tr></thead>
+              <tbody>
+                <tr><td>Wat heb jij moeten leren om hier te werken, en wat vind je het leukst aan je werk?</td><td>1 (Wie)</td><td>Welke opleiding je nodig hebt voor dit werk, en of het bij mij past.</td></tr>
+                <tr><td>Waarom maken jullie dit onderdeel van aluminium en niet van staal of kunststof?</td><td>5 (Waarom)</td><td>Waar je op let als je een materiaal kiest, zodat ik dat bij ons frame kan gebruiken.</td></tr>
+              </tbody>
+            </table></div>
+            Meer tips staan bij <a href="#les-02-opdracht-2">les 2, opdracht 2 (Bereid je vragen voor)</a>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h3 class="kop">Logboekopdracht</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Wat</th><th style="width:26%">Waar in je logboek</th><th style="width:13%">Wanneer</th></tr></thead>
+        <tbody>
+          <tr><td>Je eerste gok bij alle zes deelvragen</td><td>De zes deelvraagpagina's</td><td>In de les</td></tr>
+          <tr><td>Een foto van je <strong>beste</strong> en je <strong>slechtste</strong> soldeerverbinding, met uitleg: wat maakt je beste soldeerverbinding goed, en welke fout uit A2 zie je bij je slechtste soldeerverbinding? Wat was de oorzaak?</td><td>Achter de deelvraagpagina's</td><td>In de les</td></tr>
+          <tr><td>Drie zinnen over jezelf en het solderen (zie hieronder)</td><td>Achter de deelvraagpagina's</td><td>In de les</td></tr>
+          <tr><td>Je rondleiding uitgewerkt: drie beroepen of opleidingen (wat doen ze, wat moeten ze kunnen), twee machines of technieken, twee werkplaatsregels, en wat je aansprak. Elk punt als regel in de bewijstabel (Bewijs · Bron · Wat zegt dit)</td><td><strong>Deelvraag 1 (Wie)</strong></td><td>Thuis</td></tr>
+          <tr><td>Denkvraag 1.2</td><td>Achter de deelvraagpagina's</td><td>Thuis</td></tr>
+          <tr><td>Minstens twee vragen voor Frencken, met de deelvraag erachter</td><td>Achter de deelvraagpagina's</td><td>Thuis</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Drie zinnen over het solderen:</strong></p>
+      <ul class="patroon">
+        <li><b>Dit ging goed:</b> wat lukte je, en hoe merkte je dat?</li>
+        <li><b>Dit was lastig:</b> waar liep je vast, en wat deed je toen?</li>
+        <li><b>Volgende keer:</b> wat doe je in les 7, aan de drone, anders of hetzelfde?</li>
+      </ul>
+
+      <div class="box veiligheid">
+        <h3>Veiligheid</h3>
+        <div class="werkregel">Werkregel voor het hele project: <span>eerst controleren, dan pas spanning erop.</span></div>
+        <div class="scroll"><table>
+          <thead><tr><th style="width:38%">Gevaar</th><th>Wat je doet</th></tr></thead>
+          <tbody>
+            <tr><td>De soldeerbout is ongeveer 350 °C, ook de metalen schacht</td><td>Bout altijd in de houder. Nooit aan het snoer trekken. Nooit iets aangeven over de bout heen. Verbrand? Meteen 10 minuten koelen onder lauw water en het melden.</td></tr>
+            <tr><td>Rook van het solderen (komt van de flux in het tin) prikkelt je longen</td><td>Afzuiging aan <strong>vóór</strong> je eerste soldeerverbinding. Hang niet boven de rook.</td></tr>
+            <tr><td>Lood in sommige soorten tin <span class="open">[navragen bij Summa welk tin]</span></td><td>Niet eten of drinken aan je werkplek. Handen wassen na het solderen en voor de pauze.</td></tr>
+            <tr><td>Wegspringend tin en afgeknipte pootjes</td><td>Bril op, bij het solderen én bij het knippen. Hand over het pootje als je knipt.</td></tr>
+            <tr><td>Elco verkeerd om: kan opzwellen of openbarsten</td><td>Duo-check vóór de batterij erin gaat.</td></tr>
+            <tr><td>Kortsluiting bij het testen</td><td>Batterij pas na de check. Iets heet of ruikt het? Batterij eruit. Leg de batterij niet op een metalen tafel of tussen losse draadjes.</td></tr>
+            <tr><td>Brand</td><td>Geen papier, jassen of tassen naast de bout. Na afloop: station uit en laten afkoelen.</td></tr>
+            <tr><td>Werkplaats Summa</td><td>De werkplaatsregels van Summa gelden altijd <span class="open">[door Summa aan te leveren]</span>.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <h3 class="kop">Klaar wanneer</h3>
+      <div class="check-kop">Aan het eind van de les</div>
+      <ul class="check">
+        <li><label><input type="checkbox" data-check="l01-1"><span>je oefenprint is gesoldeerd, door je duo is gecheckt en <strong>werkt</strong> (niet af? dan heb je de check gedaan van wat je al had, en maak je hem af aan het begin van les 3; neem hem dan mee);</span></label></li>
+        <li><label><input type="checkbox" data-check="l01-2"><span>je eerste gok staat bij alle zes deelvragen;</span></label></li>
+        <li><label><input type="checkbox" data-check="l01-3"><span>je foto's van je beste en slechtste soldeerverbinding staan in je logboek, met bij je slechtste de fout en de oorzaak, en je drie zinnen over het solderen;</span></label></li>
+        <li><label><input type="checkbox" data-check="l01-4"><span>je werkplek is opgeruimd en je bout is uit;</span></label></li>
+        <li><label><input type="checkbox" data-check="l01-9"><span>je exitkaart is ingevuld en afgegeven.</span></label></li>
+      </ul>
+      <div class="check-kop">Vóór les 2 (thuis)</div>
+      <ul class="check">
+        <li><label><input type="checkbox" data-check="l01-5"><span>je hebt je aantekeningen van de rondleiding in je logboek gezet, op de pagina van deelvraag 1: elk beroep, elke machine en elke werkplaatsregel op een eigen regel in de bewijstabel, plus wat je aansprak en waarom (opdracht 6, stap 5);</span></label></li>
+        <li><label><input type="checkbox" data-check="l01-6"><span>denkvraag 1.2 is beantwoord;</span></label></li>
+        <li><label><input type="checkbox" data-check="l01-7"><span>je hebt minstens twee vragen voor Frencken, met de deelvraag erachter en wat je hoopt te weten te komen (opdracht 6, stap 6);</span></label></li>
+        <li><label><input type="checkbox" data-check="l01-8"><span>je hebt <strong>deel A van les 2</strong> gedaan (Vóór het bezoek, ongeveer 45 minuten): het werkblad Frencken ingevuld, A5 en A6 gelezen, je voorspellingen bij denkvraag 2.3 en 2.1a opgeschreven, je vragen afgemaakt volgens les 2, opdracht 2 (deelvraag + wat je hoopt te weten te komen), en met je duo een focusonderdeel gekozen.</span></label></li>
+      </ul>
+    </div>
+  </section>
+  <!-- ═══ LES 01 EINDE ═══ -->
+
+  <!-- ═══ LES 02 START ═══ -->
+  <section id="les-02" class="lesblok">
+    <div class="lesblok-kop">
+      <span class="les-nr">LES 2</span>
+      <div class="kop-tekst">
+        <div class="tb-eyebrow">Drone bouwen · HAVO-P Profielproject · havo 4</div>
+        <h2>Excursie naar Frencken: hoe maak je iets heel precies?</h2>
+      </div>
+      <button class="print-antwoorden no-print" type="button">Mijn antwoorden afdrukken</button>
+    </div>
+    <dl class="tb-grid">
+      <div class="tb-cell"><dt>Datum</dt><dd>Dinsdag 8 december</dd></div>
+      <div class="tb-cell"><dt>Tijd</dt><dd>13:30–15:45</dd></div>
+      <div class="tb-cell"><dt>Plek</dt><dd>Frencken Europe B.V.</dd></div>
+      <div class="tb-cell"><dt>Vertrek en verzamelen</dt><dd><span class="open">[docent regelt: tijd, plek en vervoer]</span></dd></div>
+      <div class="tb-cell breed"><dt>Je werkt</dt><dd>in je duo, in twee groepen voor de rondleidingen</dd></div>
+    </dl>
+    <div class="werkbladen"><b>Werkbladen</b><a href="werkbladen/werkblad-frencken.html">Werkblad Frencken (online)</a><a href="werkbladen/Werkblad%20Frencken%20-%20leerlingen%20(invulbaar).pdf">Werkblad Frencken (papier)</a><a href="werkbladen/kijkkaart-les02.html">Kijkkaart les 2 (A5)</a><a href="werkbladen/logboek-sjabloon.html">Logboek-sjabloon (A4)</a></div>
+
+    <div class="prose">
+      <h3 class="kop">Waarom deze les?</h3>
+      <p>Frencken is een hightech maakbedrijf. Ze maken onderdelen en modules voor machines van andere bedrijven, bijvoorbeeld voor chipmachines en medische apparatuur. Die onderdelen moeten op een honderdste millimeter kloppen.</p>
+      <p>Voor jullie drone is dat precies het punt. In les 5 draai je zelf busjes op de draaibank, en jullie frame wordt uit aluminium gelaserd. Zit een gat of busje een paar tiende millimeter verkeerd, dan past de motor niet. Bij Frencken zie je hoe professionals zorgen dat alles past. En je ziet waar je na een opleiding in de mechatronica kunt werken.</p>
+
+      <div class="lesdoelen">
+        <h3>Na deze les kun je</h3>
+        <ul>
+          <li>uitleggen wat tolerantie is en waarom die voor jullie frame en busjes telt;</li>
+          <li>met een voorbeeld van Frencken uitleggen hoe je controleert of een onderdeel goed is, en hoe jullie dat bij jullie busjes en frame kunnen doen;</li>
+          <li>open vragen voorbereiden en stellen aan een expert, en beoordelen of het antwoord bruikbaar was;</li>
+          <li>onderbouwen welk werk of welke opleiding in deze sector jou wel of niet aanspreekt, met wat je bij Frencken zag.</li>
+        </ul>
+      </div>
+
+      <h3 class="kop">Programma</h3>
+      <div class="scroll"><table>
+        <thead><tr><th style="width:18%">Tijd</th><th>Wat</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Vóór 8 december</td><td>Thuis voorbereiden (deel A, ongeveer 45 minuten)</td></tr>
+          <tr><td class="mono">13:30</td><td>Wie is Frencken en wat maken ze?</td></tr>
+          <tr><td class="mono">13:45</td><td>Presentatie door twee hbo-studenten</td></tr>
+          <tr><td class="mono">14:00</td><td>Groep 1: rondleiding productiehal DB12 boven · Groep 2: rondleiding Engineering Lab</td></tr>
+          <tr><td class="mono">14:15</td><td>Wissel</td></tr>
+          <tr><td class="mono">14:30</td><td>Wandelen naar H16</td></tr>
+          <tr><td class="mono">14:45</td><td>Groep 1: rondleiding Machinefabriek · Groep 2: Trial Day (zelf iets maken)</td></tr>
+          <tr><td class="mono">15:15</td><td>Wissel</td></tr>
+          <tr><td class="mono">15:45</td><td>Afsluiting</td></tr>
+          <tr><td class="mono">Vóór 15 december</td><td>Thuis uitwerken (deel C, ongeveer 45 minuten)</td></tr>
+        </tbody>
+      </table></div>
+      <p>In welke groep je zit, hoor je van je docent <span class="open">[docent deelt in]</span>.</p>
+
+      <p>De les heeft drie delen:</p>
+      <div class="scroll"><table>
+        <thead><tr><th style="width:26%">Deel</th><th style="width:30%">Wanneer</th><th>Wat</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A · Vóór het bezoek</strong></td><td>Thuis, vóór 8 december</td><td>Lezen, voorspellen, vragen voorbereiden</td></tr>
+          <tr><td><strong>B · Tijdens het bezoek</strong></td><td>8 december</td><td>Kijken, luisteren, vragen stellen, steekwoorden op je kijkkaart</td></tr>
+          <tr><td><strong>C · Na het bezoek</strong></td><td>Thuis, vóór les 3 (15 december), ongeveer 45 minuten</td><td>Uitwerken in je logboek, voorspelling bijstellen, exitkaart</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 class="kop">Deel A · Vóór het bezoek (thuis, ongeveer 45 minuten)</h3>
+    </div>
+
+    <!-- Opdracht 1 -->
+    <div class="les">
+      <div class="les-head"><span class="les-nr">OPDRACHT 1</span><h3>Lees en voorspel</h3></div>
+      <div class="les-body">
+        <ol>
+          <li>Maak het <strong>werkblad Frencken</strong>: <a href="werkbladen/werkblad-frencken.html">online invullen</a> (de vakken groeien mee met je antwoord) of de <a href="werkbladen/Werkblad%20Frencken%20-%20leerlingen%20(invulbaar).pdf">versie op papier</a> (ongeveer 25 minuten). Je zoekt op de website van Frencken op wat het bedrijf maakt, voor welke markten, waar het zit en welke diensten het levert, van idee tot product. Vul het in op de computer of print het, en lever het in zoals je docent aangeeft. Zo weet je bij het bezoek al wat je gaat zien.</li>
+          <li>Lees in <em>Achtergrond &amp; vakkennis</em> sectie <a href="#a5"><strong>A5 Wat doet een precisie-maakbedrijf?</strong></a> en <a href="#a6"><strong>A6 Tolerantie</strong></a>. Dan weet je waar je bij Frencken op moet letten.</li>
+          <li>Beantwoord <strong>denkvraag 2.3</strong> en <strong>denkvraag 2.1a</strong> als voorspelling. <strong>Open de voorbeeldantwoorden nog niet.</strong> Dat doe je pas na het bezoek (deel C).</li>
+        </ol>
+
+        <div class="denkvraag">
+          <span class="badge"><span class="num">Denkvraag 2.3</span> <span class="dv-tag">voorspelling, vóór het bezoek</span></span>
+          <p>Wat denk jij dat er gebeurt met jullie drone als de gaten voor één motor 0,5 mm te dicht bij elkaar zitten?</p>
+        </div>
+        <div class="zelf">
+          <label for="dv-2-3">Schrijf eerst zelf je antwoord. Open het voorbeeldantwoord pas na het bezoek.</label>
+          <textarea class="zelf-input" id="dv-2-3" data-vraag="2.3" data-ontgrendel-na="2.1b" data-ontgrendel-tekst="Kan pas na het bezoek (deel C)" placeholder="Jouw antwoord…"></textarea>
+          <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
+        </div>
+        <div class="antwoord"><p>Dan passen de boutjes niet meer in de gaten van de motor. Je kunt de motor niet vastzetten, of je moet de gaten groter boren. Dan zit de motor scheef of los. Een drone trilt al flink door de draaiende motoren. Een motor die scheef of los zit, trilt nog meer. Dat verstoort de sensoren in de flight controller, waardoor de drone onrustig vliegt. Het frame wordt uit aluminium gelaserd, dus een fout in de tekening zit er daarna echt in. Daarom moet ik de maten in Onshape goed controleren voordat het bestand naar Summa gaat.</p></div>
+
+        <div class="denkvraag">
+          <span class="badge"><span class="num">Denkvraag 2.1a</span> <span class="dv-tag">voorspelling, vóór het bezoek</span></span>
+          <p>Hoe denk jij dat Frencken zeker weet dat een onderdeel goed is voordat het naar de klant gaat?</p>
+        </div>
+        <div class="zelf">
+          <label for="dv-2-1a">Schrijf eerst zelf je antwoord. In deel C stel je het bij (denkvraag 2.1b). Open het voorbeeldantwoord pas na het bezoek.</label>
+          <textarea class="zelf-input" id="dv-2-1a" data-vraag="2.1a" data-ontgrendel-na="2.1b" data-ontgrendel-tekst="Kan pas na het bezoek (deel C)" placeholder="Jouw antwoord…"></textarea>
+          <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
+        </div>
+        <div class="antwoord"><p>Ik denk dat ze niet op hun gevoel vertrouwen maar meten. Op de tekening staat bij elke maat hoeveel die mag afwijken. Na het maken meten ze met meetinstrumenten of het onderdeel daarbinnen valt. Misschien meten ze niet elk onderdeel, maar wel het eerste en daarna een paar steekproeven. Een onderdeel dat buiten de maat valt, wordt afgekeurd.</p></div>
+      </div>
+    </div>
+
+    <!-- Opdracht 2 -->
+    <div class="les" id="les-02-opdracht-2">
+      <div class="les-head"><span class="les-nr">OPDRACHT 2</span><h3>Bereid je vragen voor</h3></div>
+      <div class="les-body">
+        <p>Bij Frencken mag je vragen stellen aan de hbo-studenten en aan de begeleiders van de rondleidingen. Een goede vraag levert meer op dan een uur luisteren.</p>
+        <ol>
+          <li>Pak de <strong>minstens twee vragen</strong> die je bij les 1 hebt opgeschreven (<a href="#les-01-vragen-frencken">les 1, opdracht 6, stap 6</a>: daar staan ook twee voorbeelden).</li>
+          <li>Zorg dat je vragen <strong>open</strong> zijn: ze beginnen met <em>wie, wat, waarom, hoe</em> of <em>wanneer</em>. Een vraag waar je "ja" of "nee" op kunt zeggen, levert weinig op.</li>
+          <li>Maak minstens één vraag over <strong>de mensen</strong> (opleiding, werk) en minstens één over <strong>de techniek</strong> (hoe maken of meten ze iets).</li>
+          <li>Schrijf achter elke vraag <strong>bij welke deelvraag hij hoort</strong> en <strong>wat je hoopt te weten te komen</strong>.</li>
+          <li>Spreek met je duo af wie welke vraag stelt, zodat jullie niet hetzelfde vragen.</li>
+          <li><strong>Kies je focus</strong> (keuze): kies met je duo <strong>één onderdeel</strong> van de rondleiding waar jullie extra goed op letten (productiehal, Engineering Lab, machinefabriek of Trial Day). Daar stel je je techniekvraag. Schrijf in je logboek waarom jullie dat onderdeel kozen.</li>
+        </ol>
+        <h4>Voorbeelden om je op weg te helpen (bedenk zelf je eigen vragen)</h4>
+        <ul class="patroon">
+          <li>Hoe zag jullie weg eruit van de middelbare school naar dit werk? <em>(deelvraag 1)</em></li>
+          <li>Hoe controleren jullie of een onderdeel precies genoeg is? <em>(deelvraag 2)</em></li>
+          <li>Waarom maken jullie zoveel onderdelen van aluminium? <em>(deelvraag 5)</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prose"><h3 class="kop">Deel B · Tijdens het bezoek (8 december)</h3></div>
+
+    <!-- Opdracht 3 -->
+    <div class="les">
+      <div class="les-head"><span class="les-nr">OPDRACHT 3</span><h3>Luister, kijk en vraag</h3></div>
+      <div class="les-body">
+        <p>Tijdens het bezoek schrijf je weinig. Je kijkt en luistert vooral. Je vult alleen je <a href="werkbladen/kijkkaart-les02.html"><strong>kijkkaart</strong></a> in, <strong>in steekwoorden</strong>. Neem hem mee op papier of in je telefoon (als dat mag, zie Veiligheid).</p>
+        <ol>
+          <li>Luister bij de introductie: wat maakt Frencken, en <strong>voor wie</strong>?</li>
+          <li>Luister naar de twee hbo-studenten: welke opleiding doen ze, en wat doen ze bij Frencken?</li>
+          <li>Stel je vragen. Noteer het antwoord en <strong>wie</strong> antwoordde (functie, opleiding; geen naam).</li>
+          <li>Vul bij elk onderdeel van de rondleiding één regel in op je kijkkaart.</li>
+        </ol>
+
+        <div class="sjabloon">
+          <span class="sj-lbl">Kijkkaart</span>
+          <div class="scroll"><table>
+            <thead><tr><th style="width:40%">Onderdeel</th><th>Wat zag ik? (steekwoorden)</th><th>Wat lijkt op onze drone? (steekwoorden)</th></tr></thead>
+            <tbody>
+              <tr><td>Introductie + hbo-studenten</td><td></td><td></td></tr>
+              <tr><td>Productiehal DB12 — <em>let op: schoon werken, vaste volgorde, wanneer controleren ze?</em></td><td></td><td></td></tr>
+              <tr><td>Engineering Lab — <em>let op: tekenen op de computer, meetinstrumenten, hoe nauwkeurig?</em></td><td></td><td></td></tr>
+              <tr><td>Machinefabriek H16 — <em>let op: draaien en frezen, materialen, wat doet de machine, wat de mens?</em></td><td></td><td></td></tr>
+              <tr><td>Trial Day — <em>let op: wat maak je, hoe nauwkeurig moet het?</em> <span class="open">[navragen wat er gemaakt wordt]</span></td><td></td><td></td></tr>
+            </tbody>
+          </table></div>
+          <div class="scroll"><table>
+            <thead><tr><th style="width:40%">Mijn vraag</th><th>Wie antwoordde (functie)</th><th>Antwoord (steekwoorden)</th></tr></thead>
+            <tbody>
+              <tr><td>1.</td><td></td><td></td></tr>
+              <tr><td>2.</td><td></td><td></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose"><h3 class="kop">Deel C · Na het bezoek (thuis, vóór les 3, ongeveer 45 minuten)</h3></div>
+
+    <!-- Opdracht 4 -->
+    <div class="les">
+      <div class="les-head"><span class="les-nr">OPDRACHT 4</span><h3>Werk je kijkkaart uit</h3></div>
+      <div class="les-body">
+        <ol>
+          <li>Zet je kijkkaart over in je logboek. Maak van elke regel een regel in de bewijstabel van de deelvraag die past (Bewijs · Bron · Wat zegt dit over de deelvraag?). Zie <strong>Logboekopdracht</strong> hieronder.</li>
+          <li>Voeg bij elk onderdeel een <strong>schets of foto</strong> toe (foto alleen als het mocht).</li>
+          <li>Beantwoord <strong>denkvraag 2.2</strong> en <strong>denkvraag 2.1b</strong>.</li>
+          <li>Open daarna pas de voorbeeldantwoorden van 2.1a, 2.1b, 2.2 en 2.3. Vergelijk ze met jouw antwoorden. Wat had je goed voorspeld, en wat niet?</li>
+          <li>Vul de <strong>exitkaart</strong> in (zie onder de denkvragen).</li>
+        </ol>
+
+        <div class="denkvraag">
+          <span class="badge"><span class="num">Denkvraag 2.1b</span> <span class="dv-tag">na het bezoek</span></span>
+          <p>Klopte je voorspelling bij 2.1a? Wat doet Frencken echt om zeker te weten dat een onderdeel goed is? En hoe zou jij straks controleren of jullie busjes en frame goed zijn?</p>
+        </div>
+        <div class="zelf">
+          <label for="dv-2-1b">Schrijf eerst zelf je antwoord. Kijk daarna pas naar het voorbeeldantwoord.</label>
+          <textarea class="zelf-input" id="dv-2-1b" data-vraag="2.1b" placeholder="Jouw antwoord…"></textarea>
+          <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
+        </div>
+        <div class="antwoord"><p>Frencken vertrouwt niet op "het zal wel goed zijn". Ze meten. Op de tekening staat de maat en de tolerantie: hoeveel het mag afwijken. Na het maken meten ze met meetinstrumenten of het onderdeel binnen die grenzen valt. Vaak controleren ze het eerste stuk extra goed voordat de rest gemaakt wordt. Bij onze busjes kan ik hetzelfde doen: vooraf de maat en de tolerantie opschrijven, en na het draaien met een schuifmaat meten. Bij het frame kan ik voor het lasersnijden de gaten in Onshape nameten tegen de motor, en na het snijden een bout en de motor proberen. Zo weet ik het zeker en gok ik niet.</p></div>
+
+        <div class="denkvraag">
+          <span class="badge"><span class="num">Denkvraag 2.2</span> <span class="dv-tag">na het bezoek</span></span>
+          <p>Waarom zou Frencken onderdelen laten maken door CNC-machines, terwijl jullie in les 5 de busjes met de hand op de draaibank draaien?</p>
+        </div>
+        <div class="zelf">
+          <label for="dv-2-2">Schrijf eerst zelf je antwoord. Kijk daarna pas naar het voorbeeldantwoord.</label>
+          <textarea class="zelf-input" id="dv-2-2" data-vraag="2.2" placeholder="Jouw antwoord…"></textarea>
+          <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
+        </div>
+        <div class="antwoord"><p>Frencken maakt vaak veel dezelfde onderdelen, en elk onderdeel moet precies hetzelfde zijn. Een CNC-machine volgt een programma, dus het honderdste onderdeel is net zo goed als het eerste. Ze kunnen dag en nacht doorwerken en heel ingewikkelde vormen maken. Wij maken maar een paar busjes, één keer. Een CNC-machine programmeren kost dan meer tijd dan het met de hand doen. Het proces is wel hetzelfde: draaien, met een beitel materiaal weghalen tot de maat klopt. Bij ons hangt de nauwkeurigheid af van onszelf, bij Frencken van de machine en het programma. Dat betekent dat ik extra goed moet meten.</p></div>
+
+        <div class="exitkaart">
+          <span class="sj-lbl">Exitkaart les 2 · 2 minuten · <a href="werkbladen/kijkkaart-les02.html">staat op de achterkant van je kijkkaart</a></span>
+          <p><strong>Exitkaart (2 minuten).</strong> Beantwoord deze drie vragen kort, zonder iets op te zoeken. Gebruik de exitkaart die je bij het bezoek van je docent krijgt (kwijt? dan een briefje met je naam). Geef hem af aan het begin van les 3.</p>
+          <ol>
+            <li>Wat is tolerantie? Leg het uit in je eigen woorden en met een getal.</li>
+            <li>Welke vraag aan Frencken leverde het meeste op, en waarom?</li>
+            <li>Hoe zeker ben je dat je in les 5 je busjes binnen de tolerantie kunt draaien en dat met een schuifmaat kunt laten zien? Kies 1 (helemaal niet zeker) tot 4 (heel zeker).</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h3 class="kop">Logboekopdracht</h3>
+      <p><em>Thuis, vóór les 3.</em> Frencken levert bewijs voor meerdere deelvragen. Schrijf elk punt als regel in de bewijstabel (Bewijs · Bron · Wat zegt dit over de deelvraag?) op de juiste pagina. Bron is steeds: excursie Frencken, les 2, plus wie of welk onderdeel.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Wat</th><th style="width:28%">Bij welke deelvraag</th></tr></thead>
+        <tbody>
+          <tr><td>Wie werken er bij Frencken, met welke opleiding, en wat doen ze? Frencken is zelf een mechatronicabedrijf: dit is direct bewijs. Vergelijk ook met Summa: Summa leidt technici op voor bedrijven als Frencken. Welke beroepen van Summa zag je terug bij Frencken?</td><td><strong>1 (Wie)</strong></td></tr>
+          <tr><td>Je vragen. Noteer per vraag: de vraag, wie antwoordde (functie, opleiding), het antwoord, en in één zin: was het antwoord bruikbaar? Wat zou je de volgende keer anders vragen?</td><td>De deelvraag die je achter de vraag schreef</td></tr>
+          <tr><td>Wat Frencken doet om onderdelen precies genoeg te maken en te controleren (tolerantie, meten)</td><td><strong>2 (Wat)</strong></td></tr>
+          <tr><td>Wat je zag over aluminium: waarom gebruiken ze het, en hoe wordt het bewerkt?</td><td><strong>5 (Waarom)</strong></td></tr>
+          <tr><td>Je uitgewerkte kijkkaart: per onderdeel een observatie, een schets of foto, en een koppeling met de drone</td><td>Bij de deelvraag die past</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Drie zinnen over jezelf</strong> (achter de deelvraagpagina's):</p>
+      <ul class="patroon">
+        <li><b>Dit sprak me aan:</b> welk onderdeel, welk werk of welk beroep? Waarom?</li>
+        <li><b>Dit spreekt me minder aan:</b> wat zou je zelf niet willen doen, en waarom niet?</li>
+        <li><b>Past dit bij mij?</b> Zou je ooit bij een bedrijf als Frencken willen werken, of een opleiding in deze richting willen doen? Leg uit.</li>
+      </ul>
+      <div class="tussen"><b>Gok bijstellen</b> <span><strong>Stel je gok bij.</strong> Kijk naar je eerste gok bij deelvraag 1, 2 en 5. Klopt hij nog? Zet er de datum bij, streep door wat niet klopt en schrijf je nieuwe antwoord eronder (bij <em>Mijn antwoord nu</em>).</span></div>
+
+      <div class="box veiligheid lesveilig">
+        <h3>Veiligheid en gedrag bij een bedrijfsbezoek</h3>
+        <p>Frencken is een werkplek, geen museum. Er wordt gewerkt aan dure machines en geheime producten van klanten.</p>
+        <div class="scroll"><table>
+          <thead><tr><th style="width:24%">Aandachtspunt</th><th>Wat je doet</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Fotograferen</strong></td><td>Waarschijnlijk mag je niet fotograferen, omdat producten van klanten geheim zijn <span class="open">[navragen bij Frencken]</span>. Mag het niet? Dan maak je na afloop schetsen bij je kijkkaart.</td></tr>
+            <tr><td><strong>Kleding</strong></td><td>Dichte, platte schoenen. Lang haar in een staart. Geen loshangende sjaals of koorden (die kunnen in een draaiende machine komen).</td></tr>
+            <tr><td><strong>Beschermingsmiddelen</strong></td><td>In de hal en de machinefabriek krijg je misschien een veiligheidsbril, overschoenen of speciale kleding <span class="open">[navragen bij Frencken]</span>. Draag wat je krijgt. In een schone ruimte (cleanroom) geen make-up of parfum.</td></tr>
+            <tr><td><strong>Looproutes</strong></td><td>Blijf op de gemarkeerde paden. Loop niet achter of tussen machines. Geef heftrucks en rijdende robots altijd voorrang.</td></tr>
+            <tr><td><strong>Aanraken</strong></td><td>Raak niets aan zonder toestemming van de begeleider.</td></tr>
+            <tr><td><strong>Lawaai</strong></td><td>In de machinefabriek kan het lawaaiig zijn. Draag gehoorbescherming als die wordt aangeboden. Blijf dicht bij de begeleider zodat je hem of haar verstaat.</td></tr>
+            <tr><td><strong>Trial Day</strong></td><td>Volg de instructie van Frencken precies. Hun regels gelden.</td></tr>
+            <tr><td><strong>Wandeling naar H16</strong></td><td>Blijf bij je groep. Je loopt over een bedrijfsterrein met verkeer.</td></tr>
+            <tr><td><strong>Mobiel</strong></td><td>Weg tijdens de rondleidingen, behalve voor je kijkkaart als je docent en Frencken dat goedvinden <span class="open">[navragen]</span>. Anders neem je de kijkkaart op papier mee.</td></tr>
+            <tr><td><strong>Aanmelden</strong></td><td>Misschien moet je je bij de ingang registreren of iets tekenen <span class="open">[navragen bij Frencken]</span>. Neem je identiteitsbewijs mee <span class="open">[navragen of nodig]</span>.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <h3 class="kop">Klaar wanneer</h3>
+      <div class="check-kop">Vóór het bezoek (deel A)</div>
+      <ul class="check">
+        <li><label><input type="checkbox" data-check="l02-13"><span>je hebt het werkblad Frencken ingevuld en ingeleverd;</span></label></li>
+        <li><label><input type="checkbox" data-check="l02-1"><span>je hebt A5 en A6 gelezen;</span></label></li>
+        <li><label><input type="checkbox" data-check="l02-2"><span>je hebt denkvraag 2.3 en 2.1a als voorspelling beantwoord;</span></label></li>
+        <li><label><input type="checkbox" data-check="l02-3"><span>je hebt minstens twee open vragen, met bij elke vraag de deelvraag en wat je hoopt te weten te komen;</span></label></li>
+        <li><label><input type="checkbox" data-check="l02-4"><span>je hebt met je duo een focusonderdeel gekozen.</span></label></li>
+      </ul>
+      <div class="check-kop">Tijdens het bezoek (deel B)</div>
+      <ul class="check">
+        <li><label><input type="checkbox" data-check="l02-5"><span>je kijkkaart heeft bij alle vier de onderdelen van de rondleiding een regel;</span></label></li>
+        <li><label><input type="checkbox" data-check="l02-6"><span>je hebt minstens één vraag zelf gesteld en het antwoord en de functie van wie antwoordde genoteerd.</span></label></li>
+      </ul>
+      <div class="check-kop">Na het bezoek (deel C), deadline begin les 3 (dinsdag 15 december)</div>
+      <ul class="check">
+        <li><label><input type="checkbox" data-check="l02-7"><span>je kijkkaart is uitgewerkt in de bewijstabellen van deelvraag 1, 2 en 5, met schetsen of foto's;</span></label></li>
+        <li><label><input type="checkbox" data-check="l02-8"><span>bij elke vraag staat of het antwoord bruikbaar was;</span></label></li>
+        <li><label><input type="checkbox" data-check="l02-9"><span>je hebt denkvraag 2.1b en 2.2 beantwoord en je voorspellingen vergeleken met de voorbeeldantwoorden;</span></label></li>
+        <li><label><input type="checkbox" data-check="l02-10"><span>je drie zinnen over wat je wel en niet aanspreekt staan in je logboek;</span></label></li>
+        <li><label><input type="checkbox" data-check="l02-11"><span>je gok bij deelvraag 1, 2 en 5 is bijgesteld, met datum;</span></label></li>
+        <li><label><input type="checkbox" data-check="l02-12"><span>je exitkaart is ingevuld en ligt klaar om af te geven.</span></label></li>
+      </ul>
+    </div>
+  </section>
+  <!-- ═══ LES 02 EINDE ═══ -->
+
+  <!-- ═══ NIEUWE LES HIERBOVEN TOEVOEGEN ═══ -->
+
+  <!-- ════════════════════════════════════════════════════════════════
+       DEEL C — ACHTERGROND & VAKKENNIS (bron: lessen/achtergrond.md)
+       Nieuwe sectie: kopieer een sectie-blok, geef het id="aN",
+       plak het boven de marker en voeg een regel toe aan de indextabel.
+       ════════════════════════════════════════════════════════════════ -->
+
+  <div class="part nieuw-blad" id="achtergrond"><h2>Deel C — Achtergrond &amp; vakkennis</h2><p>HAVO-P Profielproject · havo 4 · met Summa Mechatronica</p></div>
+
+  <section id="achtergrond-index">
+    <p class="lead">Hier staat de theorie die je nodig hebt bij de opdrachten. Elke sectie vermeldt bij welke les hij hoort. Elke week komen er nieuwe secties bij.</p>
+    <div class="scroll"><table>
+      <thead><tr><th style="width:9%">Sectie</th><th>Onderwerp</th><th style="width:34%">Hoort bij</th></tr></thead>
+      <tbody>
+        <tr><td class="pnr"><a href="#a1">A1</a></td><td>Solderen: zo maak je een goede soldeerverbinding</td><td>Les 1</td></tr>
+        <tr><td class="pnr"><a href="#a2">A2</a></td><td>Soldeerfouten herkennen en herstellen</td><td>Les 1</td></tr>
+        <tr><td class="pnr"><a href="#a3">A3</a></td><td>De onderdelen op je oefenprint</td><td>Les 1 (ook les 3)</td></tr>
+        <tr><td class="pnr"><a href="#a4">A4</a></td><td>Van oefenprint naar drone</td><td>Les 1, vooruitblik op les 7</td></tr>
+        <tr><td class="pnr"><a href="#a5">A5</a></td><td>Wat doet een precisie-maakbedrijf?</td><td>Les 2 (lezen vóór het bezoek)</td></tr>
+        <tr><td class="pnr"><a href="#a6">A6</a></td><td>Tolerantie: hoe precies is precies genoeg?</td><td>Les 2 (lezen vóór het bezoek; ook les 4, 5)</td></tr>
+        <!-- ═══ NIEUWE INDEXREGEL HIERBOVEN TOEVOEGEN ═══ -->
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ─── A1 START ─── -->
+  <section id="a1">
+    <div class="sec-head wrap"><h2>A1 · Solderen: zo maak je een goede soldeerverbinding</h2><div class="rule"></div><div class="code">Hoort bij: les 1</div></div>
+    <div class="prose">
+      <p>Solderen is twee metalen delen vastmaken met gesmolten tin. Op je print verbind je een <strong>pootje</strong> van een onderdeel met een <strong>pad</strong>: het koperen ringetje rond het gaatje. Het tin is meer dan lijm. Het zorgt ook dat de stroom van het pootje naar het koperspoor kan.</p>
+      <p>In het soldeertin zit <strong>flux</strong>. Flux maakt het metaal schoon, zodat het tin goed hecht. De rook die je ziet, komt van die flux. Daarom zet je de afzuiging aan.</p>
+      <h3>Zo maak je een soldeerverbinding (samen 2–4 seconden)</h3>
+      <ol class="redenen">
+        <li>Veeg de punt van de bout af aan het sponsje of de messingwol.</li>
+        <li>Zet de punt tegen het pad <strong>én</strong> het pootje tegelijk. Wacht ongeveer 1 seconde.</li>
+        <li>Houd het tin tegen het pootje, aan de andere kant dan de bout. Het tin smelt en vloeit rond het pootje.</li>
+        <li>Haal het tin weg.</li>
+        <li>Haal de bout weg.</li>
+        <li>Beweeg niets tot het tin gestold is.</li>
+      </ol>
+      <div class="werkregel">Het geheim: <span>je verwarmt het werkstuk, niet het tin.</span> Het tin vloeit vanzelf naar de warmste plek.</div>
+      <h3>Een goede soldeerverbinding</h3>
+      <ul class="patroon">
+        <li>is <b>glanzend</b> (loodvrij tin is van zichzelf iets matter, dat is normaal);</li>
+        <li>heeft de vorm van een <b>kegel of vulkaan</b> die vloeiend overloopt van het pad naar het pootje;</li>
+        <li>bedekt het pad helemaal;</li>
+        <li>laat het pootje nog zien: het verdwijnt niet in een bol.</li>
+      </ul>
+      <p><strong>Volgorde op de print:</strong> van laag naar hoog. Eerst de platte onderdelen (weerstanden, diode), dan de hogere. Zo blijven de onderdelen liggen als je de print omdraait om te solderen.</p>
+      <p><strong>De punt van je bout:</strong> een vuile, zwarte punt geeft warmte slecht door. Dat is de meest voorkomende oorzaak van slechte soldeerverbindingen bij beginners. Veeg hem af voor elke soldeerverbinding. Aan het eind van de les vertin je de punt (een beetje tin erop), zodat hij niet oxideert.</p>
+    </div>
+  </section>
+  <!-- ─── A1 EINDE ─── -->
+
+  <!-- ─── A2 START ─── -->
+  <section id="a2">
+    <div class="sec-head wrap"><h2>A2 · Soldeerfouten herkennen en herstellen</h2><div class="rule"></div><div class="code">Hoort bij: les 1</div></div>
+    <div class="scroll"><table>
+      <thead><tr><th style="width:15%">Fout</th><th>Zo zie je het</th><th>Oorzaak</th><th>Zo herstel je het</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Koude soldeerverbinding</strong></td><td>Dof, korrelig bolletje dat niet in het pad overloopt. Het pootje kan wiebelen.</td><td>Pad of pootje was niet warm genoeg. Of het tin is op de bout gesmolten in plaats van op het werkstuk.</td><td>Bout opnieuw tegen pad én pootje, 2–3 seconden, met een beetje vers tin.</td></tr>
+        <tr><td><strong>Brug</strong></td><td>Tin verbindt twee pads met elkaar.</td><td>Te veel tin, of te lang bezig.</td><td>Desoldeerlint erop en de bout erop drukken; het lint zuigt het tin op. Of de schone bout tussen de pads door trekken.</td></tr>
+        <tr><td><strong>Te veel tin</strong></td><td>Grote bol. Je ziet de vorm van het pootje niet meer.</td><td>Te lang tin toegevoerd.</td><td>Overtollig tin weghalen met desoldeerlint.</td></tr>
+        <tr><td><strong>Te weinig tin</strong></td><td>Gat rond het pootje; het pad is niet helemaal bedekt.</td><td>Te vroeg gestopt.</td><td>Bijwerken met een beetje tin.</td></tr>
+        <tr><td><strong>Verkeerd om</strong></td><td>LED brandt niet, elco wordt warm, de schakeling doet niets.</td><td>Niet op de printopdruk gelet.</td><td>Desolderen en omdraaien. Dat is lastig, dus: eerst controleren, dan solderen.</td></tr>
+        <tr><td><strong>Losgekomen pad</strong></td><td>Het koperen ringetje zit los of is weg.</td><td>Te lang (meer dan 5 seconden) of te heet verhit, of aan het pootje getrokken.</td><td>Docent erbij. Vaak kan een draadje naar het volgende punt op hetzelfde spoor.</td></tr>
+        <tr><td><strong>Verbrand onderdeel</strong></td><td>Bruine plek, gesmolten LED.</td><td>De bout te lang tegen het onderdeel zelf.</td><td>Onderdeel vervangen.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <!-- ─── A2 EINDE ─── -->
+
+  <!-- ─── A3 START ─── -->
+  <section id="a3">
+    <div class="sec-head wrap"><h2>A3 · De onderdelen op je oefenprint</h2><div class="rule"></div><div class="code">Hoort bij: les 1</div></div>
+    <div class="prose">
+      <p><em>Hoort bij: les 1. In les 3 meet je ze door met de multimeter.</em></p>
+      <p>Je kit <span class="open">[naam kit]</span> bevat een aantal van deze onderdelen. Sommige hebben een <strong>polariteit</strong>: een pluskant en een minkant. Die moeten goed om, anders werkt de schakeling niet of gaat er iets stuk.</p>
+      <div class="scroll"><table>
+        <thead><tr><th style="width:15%">Onderdeel</th><th>Wat doet het?</th><th style="width:12%">Polariteit?</th><th style="width:30%">Zo herken je de richting</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Weerstand</strong></td><td>Remt de stroom. Hoe groter de weerstand, hoe minder stroom er loopt bij dezelfde spanning. Vaak staat hij vóór een LED, zodat die niet te veel stroom krijgt.</td><td>Nee</td><td>Maakt niet uit hoe je hem plaatst. De waarde lees je af met de kleurcode (zie hieronder).</td></tr>
+          <tr><td><strong>LED</strong></td><td>Lampje dat licht geeft als de stroom de goede kant op loopt. Zonder weerstand ervoor gaat hij stuk.</td><td><strong>Ja</strong></td><td>Lang pootje = plus (anode). Platte kant aan de rand = min (kathode).</td></tr>
+          <tr><td><strong>Condensator (keramisch)</strong></td><td>Slaat heel even een beetje elektrische lading op en geeft die weer af. Klein, plat, vaak geel of blauw.</td><td>Nee</td><td>Maakt niet uit.</td></tr>
+          <tr><td><strong>Elco</strong> (elektrolytische condensator)</td><td>Ook een condensator, maar groter: een cilindertje. Vangt spanningsdips op, of bepaalt samen met een weerstand hoe snel iets knippert.</td><td><strong>Ja</strong></td><td>Streep met minnetjes op de zijkant = min. Kort pootje = min. Verkeerd om kan hij opzwellen of openbarsten.</td></tr>
+          <tr><td><strong>Diode</strong></td><td>Eenrichtingsklep: stroom kan er maar één kant door. Beschermt bijvoorbeeld tegen een batterij die verkeerd om zit.</td><td><strong>Ja</strong></td><td>Streep op de diode = min (kathode). Die streep staat ook op de printopdruk.</td></tr>
+          <tr><td><strong>Transistor</strong></td><td>Elektronische schakelaar. Een kleine stroom op het middelste pootje (de basis) zet een grotere stroom aan of uit tussen de andere twee pootjes. Zo kan een zwak signaal een LED of zoemer aansturen.</td><td><strong>Ja</strong> (drie pootjes)</td><td>Leg de platte kant zoals op de printopdruk. Type: <span class="open">[naam kit: bijv. BC547]</span>.</td></tr>
+          <tr><td><strong>IC-voetje</strong></td><td>Houder waar later een chip in gaat. Zo hoef je de chip zelf niet te verhitten.</td><td><strong>Ja</strong></td><td>Het inkepinkje op het voetje komt boven het inkepinkje op de printopdruk.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>De kleurcode van een weerstand (4 ringen)</h3>
+      <div class="scroll"><table class="kleurcode">
+        <thead><tr><th>Kleur</th><th>zwart</th><th>bruin</th><th>rood</th><th>oranje</th><th>geel</th><th>groen</th><th>blauw</th><th>violet</th><th>grijs</th><th>wit</th></tr></thead>
+        <tbody><tr><td><strong>Cijfer</strong></td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr></tbody>
+      </table></div>
+      <ul class="patroon">
+        <li>Ring 1 en ring 2: de eerste twee cijfers.</li>
+        <li>Ring 3: hoeveel nullen erachter.</li>
+        <li>Ring 4 (meestal goud): hoe nauwkeurig de weerstand is. Goud = 5 % afwijking mag.</li>
+      </ul>
+      <p>Begin met lezen aan de kant <strong>tegenover</strong> de gouden ring.</p>
+      <div class="werkregel">Voorbeeld: bruin – zwart – rood – goud = 1, 0, twee nullen = <span>1000 Ω = 1 kΩ</span>, mag 5 % afwijken.</div>
+      <p>Twijfel je over een kleur? In les 3 meet je de waarde met de multimeter.</p>
+    </div>
+  </section>
+  <!-- ─── A3 EINDE ─── -->
+
+  <!-- ─── A4 START ─── -->
+  <section id="a4">
+    <div class="sec-head wrap"><h2>A4 · Van oefenprint naar drone</h2><div class="rule"></div><div class="code">Hoort bij: les 1, vooruitblik op les 7</div></div>
+    <div class="prose">
+      <p>In les 7 soldeer je de elektronica van jullie drone. Het is <strong>dezelfde techniek als op je oefenprint, maar op een veel grotere schaal</strong>.</p>
+      <div class="scroll"><table>
+        <thead><tr><th style="width:40%">Op je oefenprint</th><th>Aan jullie drone</th></tr></thead>
+        <tbody>
+          <tr><td>Een dun pootje op een klein pad</td><td>Drie draden per motor, twaalf per drone, op de pads van de ESC (de motorregelaar)</td></tr>
+          <tr><td>Weinig warmte nodig, 2–3 seconden</td><td>Een dikke accukabel met XT60-stekker op de grote stroompads. Veel meer koper, dus veel meer warmte nodig</td></tr>
+          <tr><td>Een paar volt, heel kleine stroom</td><td>Een 4S-LiPo-accu: 14,8 volt (16,8 volt als hij vol is), stromen van tientallen ampères</td></tr>
+          <tr><td>Foute soldeerverbinding: de LED brandt niet</td><td>Foute soldeerverbinding: de motor hapert, de ESC brandt door, of kortsluiting op de accu, met <strong>brandgevaar</strong></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Wat je vandaag al leert en straks nodig hebt</h3>
+      <ul class="patroon">
+        <li>pad en draad tegelijk verwarmen;</li>
+        <li>een koude soldeerverbinding herkennen;</li>
+        <li>polariteit: rood = plus, zwart = min;</li>
+        <li>de werkregel: <b>eerst controleren, dan pas spanning erop.</b></li>
+      </ul>
+      <p><strong>Wat er in les 7 bij komt:</strong> een dikkere punt en een hogere temperatuur, draad en pad eerst apart vertinnen, en krimpkous over de draad schuiven <strong>vóór</strong> je soldeert (achteraf kan het niet meer).</p>
+    </div>
+  </section>
+  <!-- ─── A4 EINDE ─── -->
+
+  <!-- ─── A5 START ─── -->
+  <section id="a5">
+    <div class="sec-head wrap"><h2>A5 · Wat doet een precisie-maakbedrijf?</h2><div class="rule"></div><div class="code">Hoort bij: les 2 — lees dit vóór het bezoek</div></div>
+    <div class="prose">
+      <p>Frencken is een <strong>toeleverancier</strong> in de hightech maakindustrie. Dat betekent: ze maken geen eigen eindproduct dat je in de winkel koopt. Ze maken onderdelen en complete modules voor bedrijven die machines bouwen, zoals chipmachines, medische apparatuur en meetapparatuur. De klant bepaalt de eisen; Frencken zorgt dat het onderdeel precies volgens die eisen wordt gemaakt.</p>
+      <p>Dat lijkt op wat jullie doen: jullie motoren bepalen de eisen, jullie frame moet daaraan voldoen.</p>
+      <h3>Van idee tot onderdeel: de stappen</h3>
+      <div class="scroll"><table>
+        <thead><tr><th style="width:20%">Stap</th><th>Wat gebeurt er?</th><th style="width:28%">Bij jullie drone</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ontwerpen</strong> (engineering)</td><td>Een engineer tekent het onderdeel op de computer (CAD). De tekening is de taal tussen ontwerper en machine: elke maat staat erop, met hoeveel die mag afwijken.</td><td>Het frame en onderstel tekenen in Onshape (les 4–6)</td></tr>
+          <tr><td><strong>Verspanen</strong> (machinefabriek)</td><td>Een CNC-machine haalt materiaal weg tot de juiste vorm overblijft. Bij <strong>draaien</strong> draait het werkstuk en staat de beitel stil (ronde vormen). Bij <strong>frezen</strong> draait het gereedschap en beweegt het over het werkstuk (vlakken, sleuven, gaten). CNC betekent dat een computerprogramma de machine bestuurt.</td><td>Busjes draaien op de draaibank (les 5); het frame wordt gelaserd</td></tr>
+          <tr><td><strong>Meten en controleren</strong></td><td>Na het maken wordt gemeten of alles binnen de grenzen valt. Vaak wordt het eerste stuk extra goed gecontroleerd.</td><td>Busjes nameten, frame controleren voor de montage</td></tr>
+          <tr><td><strong>Assembleren</strong> (productiehal)</td><td>Onderdelen worden in een vaste volgorde samengebouwd, soms in een <strong>cleanroom</strong>: een stofvrije ruimte met speciale kleding, omdat een stofje een chipmachine kan verstoren.</td><td>De drone in een vaste volgorde monteren, met controle na elke stap</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Waarom aluminium?</strong> Aluminium is licht, stijf, roest niet en is goed te verspanen en te lasersnijden. Daarom zie je het veel in de machinebouw. Het is ook een deel van het antwoord op deelvraag 5.</p>
+      <p><strong>Wie werken er?</strong> In zo'n bedrijf werken mensen van mbo-niveau (bijvoorbeeld monteurs en CNC-operators, opgeleid op scholen als Summa), hbo-niveau (bijvoorbeeld engineers en werkvoorbereiders) en universitair niveau. Ze werken samen: de engineer tekent, de operator maakt, de kwaliteitscontroleur meet.</p>
+    </div>
+  </section>
+  <!-- ─── A5 EINDE ─── -->
+
+  <!-- ─── A6 START ─── -->
+  <section id="a6">
+    <div class="sec-head wrap"><h2>A6 · Tolerantie: hoe precies is precies genoeg?</h2><div class="rule"></div><div class="code">Hoort bij: les 2, 4, 5</div></div>
+    <div class="prose">
+      <p><em>Hoort bij: les 2 — lees dit vóór het bezoek. Je gebruikt dit weer in les 4 (frame-eisen) en les 5 (busjes draaien).</em></p>
+      <p>Geen enkel onderdeel is ooit <strong>precies</strong> de maat op de tekening. Er zit altijd een klein verschil in. De <strong>tolerantie</strong> zegt hoeveel een maat mag afwijken en toch goed is.</p>
+      <div class="werkregel">Voorbeeld: op een tekening staat <span>10,0 ± 0,1 mm</span>. Dan is alles tussen <span>9,9 mm</span> en <span>10,1 mm</span> goed. Een busje van 10,05 mm is goedgekeurd. Een busje van 10,2 mm is afgekeurd.</div>
+      <p><strong>Hoe kleiner de tolerantie, hoe duurder en moeilijker.</strong> Je hebt betere machines nodig, meer tijd en nauwkeuriger meetinstrumenten. Een ontwerper kiest daarom een tolerantie die <strong>zo groot mag als kan, en zo klein moet als nodig is</strong>.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Waar</th><th style="width:44%">Typische tolerantie</th></tr></thead>
+        <tbody>
+          <tr><td>Onderdeel voor een chipmachine bij een hightech toeleverancier</td><td>honderdsten tot duizendsten van een millimeter (0,01–0,001 mm)</td></tr>
+          <tr><td>Jullie busjes en de gaten in het frame</td><td>enkele tienden van een millimeter (0,1–0,2 mm)</td></tr>
+          <tr><td>Een houten kast uit de bouwmarkt</td><td>ongeveer een millimeter</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Waarom is dit belangrijk voor jullie drone?</strong> Het frame, de busjes, de boutjes en de motoren moeten precies in elkaar passen. Elk onderdeel heeft een kleine afwijking. Als die afwijkingen allemaal dezelfde kant op vallen, past het niet meer. Daarom spreek je vooraf af hoeveel elke maat mag afwijken, en daarom meet je na.</p>
+      <h3>Meetinstrumenten (van grof naar fijn)</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Instrument</th><th>Nauwkeurigheid</th><th>Gebruik</th></tr></thead>
+        <tbody>
+          <tr><td>Liniaal of rolmaat</td><td>ongeveer 0,5–1 mm</td><td>grove lengtes</td></tr>
+          <tr><td>Schuifmaat</td><td>0,05–0,02 mm</td><td>busjes, gaten, dikte van plaat</td></tr>
+          <tr><td>Micrometer</td><td>0,01 mm</td><td>heel precieze buitenmaten</td></tr>
+          <tr><td>Meetklok</td><td>0,01 mm</td><td>of iets recht of rond draait</td></tr>
+          <tr><td>Coördinatenmeetmachine (CMM)</td><td>duizendsten van een mm</td><td>complete onderdelen automatisch nameten</td></tr>
+        </tbody>
+      </table></div>
+      <p>In les 5 gebruik je zelf een schuifmaat om je busjes te controleren.</p>
+    </div>
+  </section>
+  <!-- ─── A6 EINDE ─── -->
+
+  <!-- ═══ NIEUWE ACHTERGRONDSECTIE HIERBOVEN TOEVOEGEN ═══ -->
+
+  <!-- ════════════════════════════════════════════════════════════════
+       DEEL D — BEOORDELING (bron: rubric.md)
+       Eindrubric: vul een rij in zodra de niveaus bekend zijn (vervang de
+       td.n-open door vier cellen n1–n4).
+       Nieuwe formatieve lijst: kopieer een FORMATIEF-blok en plak het
+       boven de marker.
+       Beoordelingstips en "bijhouden per les" staan NIET op deze pagina
+       (docentinhoud → docentenhandleiding).
+       ════════════════════════════════════════════════════════════════ -->
+
+  <div class="part nieuw-blad" id="beoordeling"><h2>Deel D — Beoordeling</h2><p>Groeiend document · bijgewerkt t/m les 2</p></div>
+
+  <section id="rubric">
+    <div class="sec-head"><h2>Eindrubric</h2><div class="rule"></div><div class="code">Deel 1 · skelet</div></div>
+
+    <dl class="tb-grid rubric-meta">
+      <div class="tb-cell"><dt>Klas</dt><dd>HAVO 4</dd></div>
+      <div class="tb-cell"><dt>Vak</dt><dd>HAVO-P Profielproject</dd></div>
+      <div class="tb-cell"><dt>Partner</dt><dd>Summa Mechatronica</dd></div>
+      <div class="tb-cell"><dt>Werkvorm</dt><dd>duo's (logboek en soldeerwerk individueel)</dd></div>
+    </dl>
+
+    <div class="notitie"><b>Bijgewerkt t/m les 2; de andere niveaus volgen.</b> De niveaus van <strong>Vakmanschap — soldeerwerk</strong> en <strong>Logboek met deelvragen en bewijs</strong> zijn al compleet. De rest komt erbij in de les waarin je aan dat werk begint.</div>
+
+    <h3 class="kop">Overzicht: criteria, weging en toetsvraag</h3>
+    <div class="scroll"><table class="overzicht">
+      <thead><tr><th>#</th><th style="width:13%">Criterium</th><th>Weging</th><th>Soort</th><th style="width:17%">Meet leerdoel(en)</th><th style="width:26%">Toetsvraag</th><th>Bewijs komt uit</th><th>Niveaus</th></tr></thead>
+      <tbody>
+        <tr><td class="pnr">1</td><td><strong>Frameontwerp en tekening (Onshape)</strong></td><td>20%</td><td><span class="chip chip-prod">Product</span></td><td><strong>LD 2</strong> eisenlijst · <strong>LD 3</strong> ontwerpen in Onshape</td><td>Hebben jullie uit de gegevens van je eigen motoren en onderdelen een eisenlijst gemaakt, kun je bij elke eis uitleggen waar hij vandaan komt, en voldoet jullie eigen frame- en onderstelontwerp aan die eisen en is het maatvast genoeg om te lasersnijden en te 3D-printen?</td><td>Motorspecificatieblad (les 3), eisenlijst (les 4), Onshape-bestanden (les 5–6)</td><td>volgen bij les 4–6</td></tr>
+        <tr><td class="pnr">2</td><td><strong>Vakmanschap: busjes, montage, soldeerwerk</strong></td><td>25%</td><td><span class="chip chip-prod">Product</span></td><td><strong>LD 4</strong> busjes + tolerantie (2b) · <strong>LD 5</strong> solderen en monteren (2a, 2c) · <strong>LD 6</strong> doormeten vóór spanning (2a)</td><td>Liggen je busjes aantoonbaar binnen de tolerantie (gemeten met de schuifmaat), zijn soldeerwerk en montage volgens de vaste werkwijze gedaan, en heb je met de multimeter gecontroleerd vóór er spanning op kwam?</td><td>Busjes + meetwaarden (les 5), montage (les 6, 8), soldeerwerk en doormeting drone (les 7)</td><td><strong>2a soldeerwerk: ingevuld</strong> · 2b busjes en 2c montage: volgen bij les 5–6 en 8</td></tr>
+        <tr><td class="pnr">3</td><td><strong>Werkende drone (bench test / testvlucht)</strong></td><td>20%</td><td><span class="chip chip-prod">Product</span></td><td><strong>LD 7</strong> veilig aansluiten, testen, vliegen + risico per stap · ook <strong>LD 6</strong> (meten) en <strong>LD 8</strong> (werking)</td><td>Doorstaat jullie drone de bench test en de testvlucht, hebben jullie elke stap in de goede volgorde gedaan, en kun je bij elke stap van bench test en pre-flight check uitleggen welk risico die stap voorkomt?</td><td>Bench test (les 8), pre-flight check en vluchtlog (les 9)</td><td>volgen bij les 8–9</td></tr>
+        <tr><td class="pnr">4</td><td><strong>Logboek met deelvragen en bewijs</strong></td><td>20%</td><td><span class="chip chip-proc">Proces</span></td><td><strong>LD 9</strong> bewijs verzamelen en antwoord bijstellen · levert ook bewijs voor <strong>LD 1</strong> (deelvraag 1; LD 1 zelf wordt beoordeeld in criterium 5)</td><td>Heb je de zes deelvragen vanaf les 1 bijgehouden, met bewijs dat je zelf zag, mat, vroeg of maakte, en laat je zien hoe je antwoord veranderde?</td><td>Logboek, elke les; eindcontrole les 10</td><td><strong>ingevuld</strong></td></tr>
+        <tr><td class="pnr">5</td><td><strong>Presentatie</strong></td><td>15%</td><td><span class="chip chip-prod">Product</span></td><td><strong>LD 10</strong> presenteren langs de deelvragen + keuzes onderbouwen · <strong>LD 8</strong> blokschema · <strong>LD 1</strong> loopbaanreflectie</td><td>Presenteren jullie de drone en het ontwerpproces langs de zes deelvragen, onderbouw je elke ontwerpkeuze met bewijs uit het logboek, leg je met een blokschema uit hoe accu, ESC's, motoren, flight controller en ontvanger samenwerken (en wat de gyro terugkoppelt), en onderbouw je welk werk of welke opleiding in de mechatronica wel of niet bij jou past?</td><td>Conceptpresentatie (les 9), presentatie en blokschema (les 10; blokschema-opdracht in les 7–8), reflectiezinnen in het logboek</td><td>volgen bij les 9–10</td></tr>
+        <tr class="tussenkop"><td></td><td>Totaal</td><td>100%</td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table></div>
+    <p class="notitie"><b>Alle tien leerdoelen worden gemeten:</b> LD 1 (5, bewijs via 4) · LD 2 en 3 (1) · LD 4 (2b) · LD 5 (2a, 2c) · LD 6 (2a, 3) · LD 7 (3) · LD 8 (3, 5) · LD 9 (4) · LD 10 (5).</p>
+
+    <h3 class="kop">Rubric</h3>
+    <div class="niveau-legenda">
+      <span class="l1">Onvoldoende (1–5)</span><span class="l2">Voldoende (6–7)</span>
+      <span class="l3">Goed (8–9)</span><span class="l4">Uitstekend (10)</span>
+    </div>
+    <div class="scroll rubric-wrap"><table class="rubric">
+      <thead><tr><th>Criterium</th><th>Onvoldoende <small>1–5</small></th><th>Voldoende <small>6–7</small></th><th>Goed <small>8–9</small></th><th>Uitstekend <small>10</small></th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="crit"><strong>1. Frameontwerp en tekening (Onshape)</strong><span class="vraag">LD 2, 3</span><span class="chip chip-prod">Product</span><span class="weging">20%</span></td>
+          <td class="n-open" colspan="4">[niveaus volgen bij les 4–6]</td>
+        </tr>
+        <tr>
+          <td class="crit"><strong>2a. Vakmanschap — soldeerwerk drone</strong><span class="vraag">LD 5, 6 · beoordeeld in les 7, aan de drone; de oefenprint telt niet mee</span><span class="chip chip-prod">Product</span><span class="weging">deel van 25%</span></td>
+          <td class="n1">Bij de oplevering heeft minstens één soldeerverbinding een fout uit A2 (koud, brug, te weinig tin) die niet is hersteld. <strong>Of:</strong> de accukabel zit verkeerd om (rood niet op +). <strong>Of:</strong> de accu is aangesloten vóórdat de verbindingen zijn doorgemeten en gecheckt. <strong>Of:</strong> de leerling heeft het eigen deel van het soldeerwerk niet zelf gedaan.</td>
+          <td class="n2">Alle soldeerverbindingen zijn glanzend (loodvrij: iets matter) en kegelvormig, er zijn geen bruggen en geen losse tinbolletjes of draadeindjes. Polariteit klopt overal (rood = +, zwart = −). Vóór de accu erop ging, is de leerling de verbindingen nagelopen met de checklist en heeft hij doorgemeten op kortsluiting; die meting staat in het logboek. Fouten die bij de check zijn gevonden, zijn hersteld.</td>
+          <td class="n3">Alles van Voldoende, en: draden zijn op lengte geknipt en netjes langs het frame gelegd. Over elke blanke verbinding zit krimpkous, ook over de XT60-contacten. Bij de controle door de docent hoeft niets meer hersteld te worden. Voor elke fout die de leerling zelf heeft hersteld, staat in het logboek wat de oorzaak was (in de woorden van A2).</td>
+          <td class="n4">Alles van Goed, en: de leerling kiest zelf de juiste punt en temperatuur voor de dikke accukabel en vertint draad en pad apart, zonder dat de docent het hoeft voor te doen. De leerling test elke motorverbinding ook mechanisch (voorzichtig trekken) en noteert per motor het resultaat van de doormeting. Hij keurt aantoonbaar het werk van een ander duo of helpt een klasgenoot een fout te vinden.</td>
+        </tr>
+        <tr>
+          <td class="crit"><strong>2b. Vakmanschap — busjes</strong><span class="vraag">LD 4: binnen de tolerantie, aangetoond met de schuifmaat</span><span class="chip chip-prod">Product</span><span class="weging">deel van 25%</span></td>
+          <td class="n-open" colspan="4">[niveaus volgen bij les 5]</td>
+        </tr>
+        <tr>
+          <td class="crit"><strong>2c. Vakmanschap — montage</strong><span class="vraag">LD 5</span><span class="chip chip-prod">Product</span><span class="weging">deel van 25%</span></td>
+          <td class="n-open" colspan="4">[niveaus volgen bij les 6 en 8]</td>
+        </tr>
+        <tr>
+          <td class="crit"><strong>3. Werkende drone (bench test / testvlucht)</strong><span class="vraag">LD 7, ook 6 en 8 · niveaus moeten de risico-uitleg per stap meten</span><span class="chip chip-prod">Product</span><span class="weging">20%</span></td>
+          <td class="n-open" colspan="4">[niveaus volgen bij les 8–9]</td>
+        </tr>
+        <tr>
+          <td class="crit"><strong>4. Logboek met deelvragen en bewijs</strong><span class="vraag">LD 9 · individueel</span><span class="chip chip-proc">Proces</span><span class="weging">20%</span></td>
+          <td class="n1">Er ontbreekt een van de drie momenten. <strong>Moment 1:</strong> de eerste gok ontbreekt bij twee of meer van de zes deelvragen. <strong>Of moment 2:</strong> bij twee of meer deelvragen staat geen enkele bewijsregel, of de regels missen steeds de kolom <em>Bron</em> of <em>Wat zegt dit over de deelvraag?</em>. Het logboek is in drie of meer lessen niet bijgewerkt. <strong>Of moment 3:</strong> bij <em>Mijn antwoord nu</em> staat een antwoord zonder verwijzing naar bewijs, of het ontbreekt.</td>
+          <td class="n2"><strong>De zes 5W1H-deelvragen (Wie, Wat, Waar, Wanneer, Waarom, Hoe) zijn beantwoord met bewijs uit het logboek, op alle drie de momenten. Moment 1:</strong> bij alle zes staat een eerste gok met datum uit les 1. <strong>Moment 2:</strong> bij elke deelvraag staan minstens twee bewijsregels met alle drie de kolommen ingevuld (<strong>Bewijs</strong> · <strong>Bron</strong> · <strong>Wat zegt dit</strong>), uit de lessen waarin die deelvraag speelt. Het logboek is elke les bijgewerkt (hooguit één les gemist, later ingehaald). <strong>Moment 3:</strong> bij elke deelvraag staat <em>Mijn antwoord nu</em> met datum, en dat antwoord verwijst naar minstens één bewijsregel.</td>
+          <td class="n3">Alles van Voldoende, en: bij elke deelvraag staan minstens drie bewijsregels, van minstens twee soorten (gezien, gemeten, gevraagd, gemaakt). Bij minstens drie deelvragen is de gok zichtbaar bijgesteld: doorgestreept, met datum en een nieuw antwoord. In de kolom <em>Wat zegt dit</em> legt de leerling een verband met de deelvraag of de eigen drone, en herhaalt hij niet alleen wat er in de kolom <em>Bewijs</em> staat.</td>
+          <td class="n4">Alles van Goed, en: bij minstens één deelvraag zet de leerling bewijs naast elkaar dat niet hetzelfde zegt (bijvoorbeeld Summa tegenover Frencken, of een gok tegenover een meting) en legt hij uit welk bewijs zwaarder weegt en waarom. Het logboek bevat bewijs dat de leerling uit zichzelf heeft verzameld, buiten de opdrachten om (een extra meting, een eigen vraag aan een expert). Bij elke expertvraag staat of het antwoord bruikbaar was, en een latere vraag is aantoonbaar beter gesteld.</td>
+        </tr>
+        <tr>
+          <td class="crit"><strong>5. Presentatie</strong><span class="vraag">LD 10, 8, 1 · niveaus moeten blokschema en loopbaanreflectie meten</span><span class="chip chip-prod">Product</span><span class="weging">15%</span></td>
+          <td class="n-open" colspan="4">[niveaus volgen bij les 9–10]</td>
+        </tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:10px"><strong>Totaal: 100%.</strong></p>
+
+    <p><strong>Wat de nog lege niveaus straks meten:</strong></p>
+    <ul class="patroon">
+      <li><b>3 Werkende drone:</b> bij de bench test en de pre-flight check kan de leerling bij elke stap zeggen welk risico die stap voorkomt (LD 7). Alleen "de drone werkt" is niet genoeg voor Voldoende.</li>
+      <li><b>5 Presentatie:</b> de leerling legt de werking uit met een blokschema met de vijf onderdelen bij naam en de terugkoppeling via de gyro (LD 8), en onderbouwt met wat hij bij Summa en Frencken zag welk werk of welke opleiding wel of niet bij hem past (LD 1). Ontwerpkeuzes, ook de materiaalkeuze (deelvraag 5), worden onderbouwd met bewijs uit het logboek (LD 10).</li>
+      <li><b>2b Busjes:</b> de leerling toont zelf met de schuifmaat aan dat het busje binnen de tolerantie valt (LD 4); de meetwaarden staan in het logboek.</li>
+    </ul>
+
+    <div class="notitie"><b>Verdeling binnen Vakmanschap (25%):</b> busjes, montage en soldeerwerk tellen elk voor een derde.</div>
+    <div class="notitie"><b>Wat telt niet mee voor je cijfer:</b> de oefenprint uit les 1 telt niet mee voor je cijfer. Hier mag je fouten maken.</div>
+
+    <h3 class="kop">Proces- en productcriteria</h3>
+    <div class="cols2">
+      <div class="box wel"><h3><span class="chip chip-prod">Product</span> beoordeling van het eindresultaat</h3>
+        <ul>
+          <li>1 · Frameontwerp en tekening (Onshape)</li>
+          <li>2 · Vakmanschap: busjes, montage, soldeerwerk <em>(beoordeeld wordt wat er aan de drone zit. Of je vóór de accu hebt doorgemeten, blijkt uit je logboek. Dat hoort bij de veilige werkwijze en telt mee in het product.)</em></li>
+          <li>3 · Werkende drone</li>
+          <li>5 · Presentatie</li>
+        </ul>
+      </div>
+      <div class="box proces"><h3><span class="chip chip-proc">Proces</span> beoordeling van hoe de leerling gewerkt heeft</h3>
+        <ul>
+          <li>4 · Logboek met deelvragen en bewijs</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:12px">Verhouding: 80% product, 20% proces. De formatieve checklists hieronder (deel 2) zijn ook proces, maar tellen niet mee voor het cijfer. Ze leveren wel bewijs voor het logboek.</p>
+  </section>
+
+  <section id="formatief">
+    <div class="sec-head"><h2>Formatief per les</h2><div class="rule"></div><div class="code">Deel 2 · telt niet mee voor je cijfer</div></div>
+    <p class="lead"><em>Deze lijsten zijn voor jou en je duo-partner. Je gebruikt ze tijdens of na de les om te kijken of je op koers ligt. Ze tellen niet mee voor je cijfer. Wat je hier invult of verbetert, is wel bewijs voor je logboek.</em></p>
+
+    <!-- ─── FORMATIEF LES 01 START ─── -->
+    <div class="formatief" id="formatief-les-01">
+      <div class="les-head key"><span class="les-nr">LES 1</span><h3>Formatief — les 1 · Solderen en logboek starten</h3></div>
+
+      <h4>A. Soldeercheck na je eerste 3 soldeerverbindingen <em>(opdracht 4, je duo keurt)</em></h4>
+
+      <div class="scroll"><table class="vink">
+      <thead><tr><th>Check</th><th>Soldeerverbinding 1</th><th>Soldeerverbinding 2</th><th>Soldeerverbinding 3</th></tr></thead><tbody>
+      <tr><td>Kegelvormig en glanzend (loodvrij: iets matter)</td><td>☐</td><td>☐</td><td>☐</td></tr>
+      <tr><td>Geen brug: nergens tin tussen twee pads</td><td>☐</td><td>☐</td><td>☐</td></tr>
+      </tbody></table></div>
+
+      <p>Alle drie goed? Ga door. Eén niet goed? Zoek samen de oorzaak in A2, herstel hem en maak dan pas de volgende soldeerverbinding.</p>
+
+      <h4>B. Hoe goed is mijn soldeerverbinding? <em>(mini-rubric: kijk naar je beste en je slechtste soldeerverbinding, voor je foto's in het logboek)</em></h4>
+
+      <div class="scroll"><table class="mini">
+      <thead><tr><th>Nog niet goed</th><th>Goed</th><th>Heel goed</th></tr></thead><tbody>
+      <tr><td class="m1">Dof of korrelig bolletje dat niet in het pad overloopt, óf een brug, óf het pad is niet helemaal bedekt. <strong>Of:</strong> je kunt bij je slechtste soldeerverbinding niet zeggen welke fout uit A2 het is.</td><td class="m2">Je beste soldeerverbinding is glanzend, kegelvormig, pad helemaal bedekt, pootje nog zichtbaar, geen brug. Bij je slechtste soldeerverbinding noem je de fout uit A2 en de oorzaak.</td><td class="m3">Zoals Goed, bij <strong>al</strong> je soldeerverbindingen, en je hebt de fout ook hersteld.</td></tr>
+      </tbody></table></div>
+
+      <h4>C. Duo-check: eerst controleren, dan pas de batterij <em>(opdracht 5; dezelfde zes checks)</em></h4>
+
+      <div class="scroll"><table class="vink">
+      <thead><tr><th>Check</th><th>Print van mij</th><th>Print van mijn duo</th></tr></thead><tbody>
+      <tr><td>1. Alle soldeerverbindingen kegelvormig en glanzend (bij loodvrij tin iets matter)</td><td>☐</td><td>☐</td></tr>
+      <tr><td>2. Geen bruggen: nergens tin tussen twee pads</td><td>☐</td><td>☐</td></tr>
+      <tr><td>3. LED, elco en diode staan goed om</td><td>☐</td><td>☐</td></tr>
+      <tr><td>4. Transistor staat zoals op de printopdruk</td><td>☐</td><td>☐</td></tr>
+      <tr><td>5. Alle pootjes afgeknipt</td><td>☐</td><td>☐</td></tr>
+      <tr><td>6. Geen losse tinbolletjes of draadjes op de print</td><td>☐</td><td>☐</td></tr>
+      <tr><td><strong>Pas als 1 t/m 6 kloppen:</strong> batterij erin, testen</td><td>☐ werkt / ☐ fout gezocht met A2</td><td>☐ werkt / ☐ fout gezocht met A2</td></tr>
+      </tbody></table></div>
+
+      <p>Print niet af om 15:35? Doe de duo-check van wat je al hebt. Je maakt hem af aan het begin van les 3.</p>
+
+      <h4>D. Logboek gestart <em>(sluit aan op "Klaar wanneer" van les 1)</em></h4>
+
+      <div class="scroll"><table class="vink">
+      <thead><tr><th>In de les</th><th>☐</th></tr></thead><tbody>
+      <tr><td>Bij alle zes deelvragen staat mijn eerste gok, met datum</td><td>☐</td></tr>
+      <tr><td>Foto van mijn beste en mijn slechtste soldeerverbinding, met uitleg: wat maakt mijn beste soldeerverbinding goed, welke fout uit A2 zie ik bij mijn slechtste, en wat was de oorzaak?</td><td>☐</td></tr>
+      <tr><td>Mijn drie zinnen over het solderen (dit ging goed · dit was lastig · volgende keer)</td><td>☐</td></tr>
+      <tr><td>Werkplek opgeruimd, bout uit</td><td>☐</td></tr>
+      <tr><td>Exitkaart ingevuld en afgegeven (telt niet mee voor je cijfer)</td><td>☐</td></tr>
+      <tr class="tussenkop"><td>Thuis, vóór les 2</td><td></td></tr>
+      <tr><td>Rondleiding uitgewerkt bij deelvraag 1: drie beroepen of opleidingen (wat doen die mensen, en wat moeten ze daarvoor kunnen?), twee machines of technieken, twee werkplaatsregels en wat me aansprak. Elk punt als eigen regel: Bewijs · Bron · Wat zegt dit</td><td>☐</td></tr>
+      <tr><td>Denkvraag 1.2 beantwoord</td><td>☐</td></tr>
+      <tr><td>Minstens twee vragen voor Frencken, met de deelvraag erachter (opdracht 6)</td><td>☐</td></tr>
+      <tr class="tussenkop"><td>Deel A van les 2 gedaan (Vóór het bezoek, ongeveer 45 minuten):</td><td></td></tr>
+      <tr><td>· Werkblad Frencken ingevuld en ingeleverd</td><td>☐</td></tr>
+      <tr><td>· A5 en A6 gelezen</td><td>☐</td></tr>
+      <tr><td>· Denkvraag 2.3 en 2.1a beantwoord als voorspelling (voorbeeldantwoord nog dicht)</td><td>☐</td></tr>
+      <tr><td>· Minstens twee <strong>open</strong> vragen voor Frencken (wie, wat, waarom, hoe, wanneer): minstens één over de mensen (opleiding, werk) en één over de techniek (hoe maken of meten ze iets)</td><td>☐</td></tr>
+      <tr><td>· Achter elke vraag: bij welke deelvraag hij hoort en wat ik hoop te weten te komen</td><td>☐</td></tr>
+      <tr><td>· Met mijn duo afgesproken wie welke vraag stelt</td><td>☐</td></tr>
+      <tr><td>· Met mijn duo een focusonderdeel gekozen, en in mijn logboek waarom</td><td>☐</td></tr>
+      </tbody></table></div>
+
+      <h4>Levert bewijs voor</h4>
+
+      <ul class="patroon">
+        <li>A, B → <b>2a Vakmanschap — soldeerwerk</b> · LD 5 (alleen als oefening: zo leer je wat er in les 7 aan de drone wordt beoordeeld; de oefenprint zelf telt niet mee voor je cijfer).</li>
+        <li>C → <b>2a Soldeerwerk</b> en <b>3 Werkende drone</b> · LD 6 en LD 7: de werkregel "eerst controleren, dan pas spanning erop" komt terug bij de doormeting in les 7 en de bench test in les 8.</li>
+        <li>D → <b>4 Logboek</b> · LD 9: moment 1 (eerste gok bij alle zes) en het begin van moment 2 (deelvraag 1). De beroepen uit de rondleiding en de drie zinnen zijn ook het eerste bewijs voor <b>LD 1</b>, dat in <b>5 Presentatie</b> wordt beoordeeld. Deel A van les 2 bereidt moment 2 voor: je voorspellingen stel je na het bezoek bij (deel C van les 2).</li>
+      </ul>
+    </div>
+    <!-- ─── FORMATIEF LES 01 EINDE ─── -->
+
+    <!-- ─── FORMATIEF LES 02 START ─── -->
+    <div class="formatief" id="formatief-les-02">
+      <div class="les-head key"><span class="les-nr">LES 2</span><h3>Formatief — les 2 · Excursie Frencken</h3></div>
+
+      <h4>A. Kijkkaart en vragen <em>(deel A en B; sluit aan op "Klaar wanneer" van les 2. "Vóór het bezoek" is hetzelfde als het thuisdeel van lijst D bij les 1: daar al afgevinkt, dan hier ook.)</em></h4>
+
+      <div class="scroll"><table class="vink">
+      <thead><tr><th>Vóór het bezoek</th><th>☐</th></tr></thead><tbody>
+      <tr><td>Werkblad Frencken ingevuld en ingeleverd</td><td>☐</td></tr>
+      <tr><td>A5 en A6 gelezen</td><td>☐</td></tr>
+      <tr><td>Denkvraag 2.3 en 2.1a beantwoord als voorspelling (voorbeeldantwoord nog dicht)</td><td>☐</td></tr>
+      <tr><td>Minstens twee <strong>open</strong> vragen voor Frencken (wie, wat, waarom, hoe, wanneer): minstens één over de mensen (opleiding, werk) en één over de techniek (hoe maken of meten ze iets)</td><td>☐</td></tr>
+      <tr><td>Achter elke vraag: bij welke deelvraag hij hoort en wat ik hoop te weten te komen</td><td>☐</td></tr>
+      <tr><td>Met mijn duo afgesproken wie welke vraag stelt</td><td>☐</td></tr>
+      <tr><td>Met mijn duo een focusonderdeel gekozen, en in mijn logboek waarom</td><td>☐</td></tr>
+      <tr class="tussenkop"><td>Tijdens het bezoek</td><td></td></tr>
+      <tr><td>Mijn kijkkaart heeft bij alle vier de onderdelen van de rondleiding een regel (steekwoorden)</td><td>☐</td></tr>
+      <tr><td>Ik heb minstens één vraag <strong>zelf</strong> gesteld</td><td>☐</td></tr>
+      <tr><td>Bij die vraag staat het antwoord en de functie of opleiding van wie antwoordde (geen naam)</td><td>☐</td></tr>
+      </tbody></table></div>
+
+      <h4>B. Hoe goed is mijn vraag? <em>(mini-rubric, invullen na het bezoek bij elke vraag)</em></h4>
+
+      <div class="scroll"><table class="mini">
+      <thead><tr><th>Nog niet goed</th><th>Goed</th><th>Heel goed</th></tr></thead><tbody>
+      <tr><td class="m1">Je kunt er ja of nee op zeggen, of hij hoort bij geen enkele deelvraag.</td><td class="m2">Open vraag (wie, wat, waarom, hoe, wanneer), hoort bij een deelvraag, antwoord en functie zijn genoteerd.</td><td class="m3">Zoals Goed, en je schreef op of het antwoord bruikbaar was en hoe je de vraag de volgende keer beter zou stellen.</td></tr>
+      </tbody></table></div>
+
+      <h4>C. Uitwerken en gok bijstellen <em>(deel C, deadline begin les 3, dinsdag 15 december)</em></h4>
+
+      <div class="scroll"><table class="vink">
+      <thead><tr><th>Na het bezoek</th><th>☐</th></tr></thead><tbody>
+      <tr><td>Kijkkaart uitgewerkt in de bewijstabellen van deelvraag 1, 2 en 5, met schetsen of foto's (foto alleen als het mocht)</td><td>☐</td></tr>
+      <tr><td>Elke regel heeft alle drie de kolommen: Bewijs · Bron (excursie Frencken, les 2, + wie of welk onderdeel) · Wat zegt dit</td><td>☐</td></tr>
+      <tr><td>Bij elke vraag staat of het antwoord bruikbaar was</td><td>☐</td></tr>
+      <tr><td>Denkvraag 2.1b en 2.2 beantwoord, voorspellingen vergeleken met de voorbeeldantwoorden</td><td>☐</td></tr>
+      <tr><td>Mijn drie zinnen: dit sprak me aan · dit spreekt me minder aan · past dit bij mij?</td><td>☐</td></tr>
+      <tr><td>Gok bijgesteld bij deelvraag 1, 2 en 5: datum erbij, doorgestreept wat niet klopt, nieuw antwoord bij <em>Mijn antwoord nu</em></td><td>☐</td></tr>
+      <tr><td>Exitkaart ingevuld, klaar om af te geven aan het begin van les 3 (telt niet mee voor je cijfer)</td><td>☐</td></tr>
+      </tbody></table></div>
+
+      <h4>Levert bewijs voor</h4>
+
+      <ul class="patroon">
+        <li>A, B, C → <b>4 Logboek</b> · LD 9: moment 2 (bewijsregels bij deelvraag 1, 2 en 5) en de eerste bijstelling van de gok. De mini-rubric "Hoe goed is mijn vraag?" is een opstap naar het niveau Uitstekend (expertvragen evalueren en verbeteren).</li>
+        <li>C (tolerantie, denkvraag 2.1b) → later <b>1 Frameontwerp</b> (LD 3) en <b>2b Vakmanschap — busjes</b> (LD 4): wie hier opschrijft hoe je controleert of iets binnen de maat is, gebruikt dat in les 4–5.</li>
+        <li>C (drie zinnen "past dit bij mij?", deelvraag 1) → <b>5 Presentatie</b> · LD 1: de loopbaanreflectie in les 10 bouwt hierop voort.</li>
+        <li>C (deelvraag 5, aluminium) → <b>5 Presentatie</b> · LD 10: materiaalkeuze onderbouwen met bewijs.</li>
+      </ul>
+    </div>
+    <!-- ─── FORMATIEF LES 02 EINDE ─── -->
+
+    <!-- ═══ NIEUWE FORMATIEVE LIJST HIERBOVEN TOEVOEGEN ═══ -->
+  </section>
+
+  <footer>
+    <span>HAVO-P Profielproject · havo 4</span>
+    <span>10 bijeenkomsten · 1 dec 2026 – 23 feb 2027</span>
+    <span>Drone bouwen · met Summa Mechatronica</span>
+  </footer>
+
+</div></div>
+
+<div id="print-antwoorden" aria-hidden="true"></div>
+
+<script>
+/* Werkt voor elk blok dat later wordt toegevoegd: alles via event delegation.
+   - textarea[data-vraag]   eigen antwoord, per vraag bewaard in localStorage
+                            (sleutels NIET hernummeren: dan raken leerlingen hun antwoord kwijt)
+   - .toon-btn              staat uit tot er minstens MIN tekens eigen tekst staan
+   - data-ontgrendel-na="2.1b" op een textarea: knop gaat pas aan als ook die vraag is ingevuld
+     (tekst op de knop: data-ontgrendel-tekst, standaard "Kan pas na denkvraag …")
+   - .print-antwoorden      drukt alleen de vragen + eigen antwoorden van die les af
+   - input[data-check]      (Klaar wanneer) per vinkje bewaard                                  */
+(function(){
+  var KEY = 'drone-bouwen:', MIN = 60;
+  function get(k){ try{ return localStorage.getItem(KEY + k); }catch(e){ return null; } }
+  function set(k, v){ try{ localStorage.setItem(KEY + k, v); }catch(e){} }
+  function lengte(ta){ return ta ? ta.value.trim().length : 0; }
+  function vak(id){ return document.querySelector('textarea[data-vraag="' + id + '"]'); }
+
+  function bijwerken(zelf){
+    var ta = zelf.querySelector('textarea[data-vraag]'), btn = zelf.querySelector('.toon-btn');
+    if(!ta || !btn) return;
+    var ans = zelf.nextElementSibling, open = ans && ans.classList.contains('open');
+    var nog = MIN - lengte(ta), na = ta.dataset.ontgrendelNa;
+    if(nog > 0){
+      btn.disabled = true;
+      btn.textContent = 'Schrijf eerst je eigen antwoord (nog ' + nog + ' tekens)';
+    } else if(na && lengte(vak(na)) < MIN){
+      btn.disabled = true;
+      btn.textContent = ta.dataset.ontgrendelTekst || ('Kan pas na denkvraag ' + na);
+    } else {
+      btn.disabled = false;
+      btn.textContent = open ? 'Verberg voorbeeldantwoord' : 'Toon voorbeeldantwoord';
+    }
+    if(btn.disabled && open){ ans.classList.remove('open'); }
+  }
+  function alles(){ document.querySelectorAll('.zelf').forEach(bijwerken); }
+
+  // Opgeslagen antwoorden en vinkjes terugzetten
+  document.querySelectorAll('textarea[data-vraag]').forEach(function(ta){
+    var v = get('vraag-' + ta.dataset.vraag); if(v) ta.value = v;
+  });
+  document.querySelectorAll('input[data-check]').forEach(function(cb){
+    cb.checked = get('check-' + cb.dataset.check) === '1';
+  });
+  alles();
+
+  function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function afdrukken(sectie){
+    var titel = sectie.querySelector('.lesblok-kop h2'), nr = sectie.querySelector('.lesblok-kop .les-nr');
+    var h = '<div class="pa-kop"><div class="tb-eyebrow">Drone bouwen · HAVO-P Profielproject · havo 4</div>'
+          + '<h1>' + esc(nr ? nr.textContent : '') + ' · Mijn antwoorden</h1><p>' + esc(titel ? titel.textContent : '') + '</p>'
+          + '<p class="pa-naam">Naam: ______________________ &nbsp; Datum: ____________</p></div>';
+    sectie.querySelectorAll('.zelf').forEach(function(zelf){
+      var dv = zelf.previousElementSibling, ta = zelf.querySelector('textarea[data-vraag]');
+      if(!ta) return;
+      var vraag = dv && dv.querySelector('p') ? dv.querySelector('p').textContent : '';
+      var tekst = ta.value.trim();
+      h += '<div class="pa-vraag"><b>Denkvraag ' + esc(ta.dataset.vraag) + '</b><p class="pa-v">' + esc(vraag) + '</p>'
+         + (tekst ? '<p class="pa-a">' + esc(tekst) + '</p>' : '<p class="pa-leeg">(nog niet ingevuld)</p>') + '</div>';
+    });
+    var box = document.getElementById('print-antwoorden');
+    box.innerHTML = h;
+    document.body.classList.add('pa-modus');
+    window.print();
+  }
+  window.addEventListener('afterprint', function(){ document.body.classList.remove('pa-modus'); });
+
+  document.addEventListener('click', function(e){
+    var pa = e.target.closest('.print-antwoorden');
+    if(pa){ afdrukken(pa.closest('section')); return; }
+    var btn = e.target.closest('.toon-btn'); if(!btn || btn.disabled) return;
+    var ans = btn.closest('.zelf').nextElementSibling;
+    if(ans && ans.classList.contains('antwoord')){
+      var open = ans.classList.toggle('open');
+      btn.textContent = open ? 'Verberg voorbeeldantwoord' : 'Toon voorbeeldantwoord';
+    }
+  });
+  document.addEventListener('input', function(e){
+    var ta = e.target;
+    if(ta.matches && ta.matches('textarea[data-vraag]')){ set('vraag-' + ta.dataset.vraag, ta.value); alles(); }
+  });
+  document.addEventListener('change', function(e){
+    var cb = e.target;
+    if(cb.matches && cb.matches('input[data-check]')) set('check-' + cb.dataset.check, cb.checked ? '1' : '0');
+  });
+})();
+</script>
+
+</body>
+</html>
