@@ -580,8 +580,8 @@
 
 <div class="werkbalk no-print">
   <button class="pdf" type="button" onclick="window.print()">Download als PDF</button>
-  <button class="klein" type="button" id="export">Exporteer</button>
-  <button class="klein" type="button" id="import">Importeer</button>
+  <button class="klein" type="button" id="export">Reservekopie opslaan</button>
+  <button class="klein" type="button" id="import">Reservekopie terugzetten</button>
   <button class="klein rood" type="button" id="wis">Alles wissen</button>
   <input type="file" id="import-bestand" accept="application/json,.json" hidden>
   <span class="status" id="status" aria-live="polite">Je antwoorden worden in deze browser bewaard</span>
@@ -618,7 +618,7 @@
     </div>
     <div class="uitleg-blok">
       <p><b>Zo werkt dit logboek.</b> In <b>Deel 1</b> staat een pagina per deelvraag: je eerste gok, een bewijstabel waar je steeds een regel bijzet (knop <b>+ regel</b>), je bijgestelde gok en je antwoord nu. In <b>Deel 2</b> staan per les alle opdrachten en vragen die je invult, in de volgorde van de les. Bij elke opdracht staat een link naar de uitleg op de <a href="drones-bouwen.html">leerlingpagina</a>.</p>
-      <p><b>Bewaren.</b> Wat je typt, blijft bewaard in deze browser op deze computer. Gebruik dus steeds dezelfde computer en browser. Je antwoorden op de denkvragen staan hier én op de leerlingpagina: het is hetzelfde antwoord. Ga je naar een andere computer? Klik op <b>Exporteer</b> en open het bestand daar met <b>Importeer</b>.</p>
+      <p><b>Bewaren.</b> Wat je typt, blijft bewaard in deze browser op deze computer. Gebruik dus steeds dezelfde computer en browser. Je antwoorden op de denkvragen staan hier én op de leerlingpagina: het is hetzelfde antwoord. Sla aan het eind van elke les een <b>reservekopie</b> op (knop <b>Reservekopie opslaan</b>, bovenaan), bijvoorbeeld in je OneDrive. Wordt de browser leeggemaakt of ga je naar een andere computer? Dan zet je je werk terug met <b>Reservekopie terugzetten</b>.</p>
       <p><b>Inleveren.</b> Klik op <b>Download als PDF</b> en kies "Opslaan als PDF". Liever op papier? Print het lege logboek.</p>
     </div>
   </section>
@@ -971,7 +971,7 @@
   }
   document.getElementById('wis').addEventListener('click', function(){
     if(!confirm('Alles wissen? Al je antwoorden, tabellen en foto\'s in dit logboek worden verwijderd, ook je antwoorden op de denkvragen en je vinkjes op de leerlingpagina.')) return;
-    if(!confirm('Weet je het echt zeker? Dit kun je niet ongedaan maken. Tip: exporteer eerst een reservekopie.')) return;
+    if(!confirm('Weet je het echt zeker? Dit kun je niet ongedaan maken. Tip: sla eerst een reservekopie op.')) return;
     mijnSleutels().forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
     location.reload();
   });
@@ -997,7 +997,7 @@
         mijnSleutels().forEach(function(k){ localStorage.removeItem(k); });
         Object.keys(j.data).forEach(function(k){ if(k.indexOf(LB) === 0 || k.indexOf(GD) === 0) localStorage.setItem(k, j.data[k]); });
         location.reload();
-      }catch(e){ alert('Dit bestand kan niet worden ingelezen. Kies een bestand dat je met "Exporteer" hebt gemaakt.'); }
+      }catch(e){ alert('Dit bestand kan niet worden ingelezen. Kies een bestand dat je met "Reservekopie opslaan" hebt gemaakt.'); }
     };
     r.readAsText(f); imp.value = '';
   });
