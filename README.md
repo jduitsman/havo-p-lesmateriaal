@@ -3,7 +3,13 @@
 Publiek lesmateriaal bij het HAVO-P Profielproject: volledig leerlingmateriaal,
 invulbare opdrachtbladen en beoordelingsrubrics, als kant-en-klare HTML-pagina's.
 
-Open [index.html](index.html) voor het overzicht van alle projecten.
+**Open de website: <https://jduitsman.github.io/havo-p-lesmateriaal/>**
+
+Daar staat het overzicht van alle projecten. Direct naar een project:
+
+- Drone bouwen: [leerlingpagina](https://jduitsman.github.io/havo-p-lesmateriaal/projecten/drones-bouwen/drones-bouwen.html) · [logboek](https://jduitsman.github.io/havo-p-lesmateriaal/projecten/drones-bouwen/logboek.html)
+
+> Klik je in deze repo op een `.html`-bestand, dan laat GitHub de code zien. Gebruik daarom altijd de links hierboven.
 
 ## Werken met de opdrachtbladen
 
