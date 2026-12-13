@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meetstack bouwen — Drone bouwen · HAVO-P (docent)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @page{size:A4 portrait;margin:10mm;}
+  :root{--w:210mm;--h:297mm;--m:10mm;}
+  :root{--board:#b9b1a1;--ink:#22262b;--steel:#767e87;--blue:#1e5f8c;--red:#c43b2e;--line:#d7d3ca;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--board);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Archivo',system-ui,sans-serif;font-weight:700;margin:0;line-height:1.1;}
+  p{margin:0 0 1.4mm;}
+  .blad{width:var(--w);min-height:var(--h);margin:8mm auto;background:#fff;padding:var(--m);box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;}
+  .kop{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:2mm;}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);}
+  .kop h1{font-size:17pt;text-transform:uppercase;letter-spacing:-.01em;}
+  .tag{font-family:'Space Mono',monospace;font-weight:700;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--blue);padding:1.2mm 2.4mm;white-space:nowrap;}
+  h2.sec{display:flex;justify-content:space-between;align-items:baseline;font-size:9.5pt;text-transform:uppercase;letter-spacing:.04em;color:var(--blue);border-bottom:1.4px solid var(--blue);padding-bottom:.6mm;margin:2.2mm 0 1.2mm;}
+  h2.sec small{font-family:'Space Mono',monospace;font-weight:400;font-size:6.6pt;letter-spacing:.08em;color:var(--steel);}
+  table{border-collapse:collapse;width:100%;}
+  th{background:var(--ink);color:#fff;font-family:'Archivo',sans-serif;font-weight:600;font-size:6.8pt;letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:.9mm 1.6mm;}
+  td{border:1px solid var(--line);vertical-align:top;padding:.6mm 1.6mm;font-size:8pt;line-height:1.22;}
+  svg{display:block;width:100%;height:auto;}
+  svg.schema{max-height:55mm;}
+  .twee svg{max-height:41mm;}
+  svg text{font-family:'Archivo',system-ui,sans-serif;font-size:10px;fill:var(--ink);}
+  svg .k{font-size:8.6px;fill:#4a5158;}
+  svg .b{font-weight:700;}
+  svg .rood{fill:var(--red);}
+  svg .blauw{fill:var(--blue);}
+  .twee{display:grid;grid-template-columns:1fr 1fr;gap:5mm;}
+  .stappen{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 5mm;}
+  .stap{border-left:3px solid var(--blue);padding:.4mm 0 .4mm 2.2mm;break-inside:avoid;}
+  .stap h3{font-size:8.6pt;display:flex;gap:1.6mm;align-items:baseline;margin-bottom:.6mm;}
+  .stap h3 .nr{font-family:'Space Mono',monospace;color:#fff;background:var(--blue);font-size:7.4pt;padding:0 1.3mm;}
+  .stap ul{margin:0;padding:0;list-style:none;}
+  .stap li{font-size:7.6pt;line-height:1.22;padding-left:4.6mm;position:relative;margin-bottom:.35mm;}
+  .stap li::before{content:"";position:absolute;left:0;top:.5mm;width:2.6mm;height:2.6mm;border:1.1px solid var(--blue);background:#fff;}
+  .stap.let{border-left-color:var(--red);}
+  .stap.let h3 .nr{background:var(--red);}
+  b.r{color:var(--red);}
+  .stop{border:2px solid var(--red);background:#fcefed;padding:1.2mm 2.4mm;font-size:8pt;line-height:1.3;margin-top:2mm;}
+  .stop b{font-family:'Archivo',sans-serif;color:var(--red);}
+  .voet{margin-top:auto;padding-top:1.5mm;display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:6.3pt;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);}
+  .knoppen{position:fixed;right:14px;top:14px;z-index:9;}
+  .knoppen button{font-family:'Archivo',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;border:none;padding:11px 16px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);}
+  @media print{
+    body{background:#fff;}
+    .blad{margin:0;box-shadow:none;width:auto;min-height:calc(var(--h) - 2*var(--m) - 1.5mm);padding:0;}
+    .knoppen{display:none!important;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="knoppen"><button onclick="window.print()">↓ Afdrukken / PDF</button></div>
+
+<div class="blad">
+  <div class="kop">
+    <div><div class="eyebrow">Drone bouwen · HAVO-P Profielproject · les 3 · docentmateriaal</div><h1>De meetstack bouwen</h1></div>
+    <span class="tag">vóór di 15 december</span>
+  </div>
+
+  <table>
+    <thead><tr><th>Station</th><th>Stack (een van de drones)</th><th>Stationsmotor (de extra motor)</th><th>Firmware ESC</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 · klein</b></td><td>GEPRC Taker F405 BLS 50A</td><td>EMAX ECO III 2306 2400KV · 5-inch propeller</td><td>BLHeli_S</td></tr>
+      <tr><td><b>2 · groot</b></td><td>T-Hobby Velox F7 SE + V70A SE</td><td>EMAX ECO III 2807 1500KV · 7043 propeller</td><td>AM32</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ═══ AANSLUITSCHEMA ═══ -->
+  <h2 class="sec">Aansluitschema<small>de motor staat in de kooi, de rest ligt erbuiten</small></h2>
+  <svg class="schema" viewBox="0 0 700 250" role="img" aria-label="Aansluitschema: 4S-accu via XT60 naar de wattmeter, via XT60 naar de accupads van de ESC met de condensator erop. Drie verlengde motordraden van M1 naar de motor in de kooi. De ESC is met een kabeltje verbonden met de flight controller, die met USB aan de laptop zit.">
+    <defs>
+      <marker id="pk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#22262b"/></marker>
+    </defs>
+    <!-- kooiwand -->
+    <line x1="232" y1="4" x2="232" y2="78" stroke="#1e5f8c" stroke-width="5" opacity=".55"/>
+    <text x="226" y="14" text-anchor="end" class="blauw b">in de kooi</text>
+    <text x="238" y="14" class="blauw b">buiten de kooi</text>
+
+    <!-- motor -->
+    <ellipse cx="120" cy="20" rx="62" ry="5" fill="#5b636b" opacity=".85"/>
+    <rect x="102" y="26" width="36" height="28" rx="3" fill="#3a3f45"/>
+    <line x1="102" y1="35" x2="138" y2="35" stroke="#767e87"/><line x1="102" y1="44" x2="138" y2="44" stroke="#767e87"/>
+    <text x="4" y="36" class="b">stationsmotor</text>
+    <text x="4" y="48" class="k">propeller</text>
+    <text x="4" y="58" class="k">omgekeerd erop</text>
+
+    <!-- motordraden met verlenging -->
+    <g fill="none" stroke-width="2.4">
+      <path d="M112,54 L112,66 L380,66 L380,92" stroke="#c43b2e"/>
+      <path d="M120,54 L120,72 L388,72 L388,92" stroke="#22262b"/>
+      <path d="M128,54 L128,78 L396,78 L396,92" stroke="#1e5f8c"/>
+    </g>
+    <!-- lassen met krimpkous -->
+    <g fill="#f2d16b" stroke="#22262b" stroke-width=".8">
+      <rect x="160" y="62" width="18" height="8" rx="2"/><rect x="168" y="68" width="18" height="8" rx="2"/><rect x="176" y="74" width="18" height="8" rx="2"/>
+    </g>
+    <text x="250" y="60" class="k">3 draden verlengd met ± 60 cm, 18 AWG · las + krimpkous (geel)</text>
+
+    <!-- ESC -->
+    <rect x="350" y="92" width="130" height="110" rx="6" fill="#2d3237" stroke="#22262b"/>
+    <text x="415" y="140" text-anchor="middle" style="fill:#fff" class="b">ESC</text>
+    <text x="415" y="153" text-anchor="middle" style="fill:#c9cdd1;font-size:8.6px">4-in-1 motorregelaar</text>
+    <g fill="#e2a33b" stroke="#22262b" stroke-width=".6"><rect x="374" y="96" width="9" height="7"/><rect x="384" y="96" width="9" height="7"/><rect x="394" y="96" width="9" height="7"/></g>
+    <text x="356" y="114" style="fill:#f2d16b;font-size:9px" class="b">M1</text>
+    <!-- accupads -->
+    <rect x="388" y="190" width="18" height="10" fill="#c43b2e" stroke="#22262b" stroke-width=".6"/>
+    <rect x="424" y="190" width="18" height="10" fill="#111" stroke="#888" stroke-width=".6"/>
+    <text x="397" y="186" text-anchor="middle" style="fill:#fff;font-size:9px" class="b">+</text>
+    <text x="433" y="186" text-anchor="middle" style="fill:#fff;font-size:9px" class="b">−</text>
+    <!-- FC-kabeltje -->
+    <rect x="466" y="128" width="12" height="20" fill="#f4f4f4" stroke="#22262b" stroke-width=".6"/>
+
+    <!-- condensator -->
+    <rect x="455" y="214" width="44" height="22" rx="10" fill="#3a5f9e" stroke="#22262b"/>
+    <rect x="487" y="214" width="8" height="22" fill="#d9dde1"/>
+    <path d="M461,225 L397,225 L397,200" fill="none" stroke="#c43b2e" stroke-width="1.6"/>
+    <path d="M491,236 L491,242 L433,242 L433,200" fill="none" stroke="#22262b" stroke-width="1.6"/>
+    <text x="506" y="221" class="b">condensator</text>
+    <text x="506" y="232" class="k">streep = min (−)</text>
+    <text x="506" y="242" class="k">lange poot = plus (+)</text>
+
+    <!-- XT60-pigtail van ESC naar wattmeter -->
+    <path d="M397,200 L397,212 L330,212 L330,170 L292,170" fill="none" stroke="#c43b2e" stroke-width="3"/>
+    <path d="M433,200 L433,218 L322,218 L322,178 L292,178" fill="none" stroke="#22262b" stroke-width="3"/>
+    <rect x="278" y="166" width="14" height="16" fill="#f2d16b" stroke="#22262b"/>
+    <text x="300" y="160" class="k">XT60-kabel</text>
+    <text x="300" y="230" class="k">rood op +, zwart op −</text>
+
+    <!-- wattmeter -->
+    <rect x="170" y="148" width="100" height="52" rx="5" fill="#2d3237" stroke="#22262b"/>
+    <rect x="186" y="155" width="60" height="32" fill="#cfe3d0" stroke="#22262b" stroke-width=".6"/>
+    <text x="216" y="168" text-anchor="middle" style="font-family:'Space Mono',monospace;font-size:8px">16.4V 31.2A</text>
+    <text x="216" y="180" text-anchor="middle" style="font-family:'Space Mono',monospace;font-size:8px">512W</text>
+    <rect x="262" y="166" width="16" height="16" fill="#f2d16b" stroke="#22262b"/>
+    <rect x="162" y="166" width="16" height="16" fill="#f2d16b" stroke="#22262b"/>
+    <text x="220" y="214" text-anchor="middle" class="b">wattmeter WM150</text>
+    <text x="220" y="226" text-anchor="middle" class="k">INPUT links · OUTPUT rechts</text>
+
+    <!-- accu -->
+    <rect x="24" y="152" width="100" height="44" rx="4" fill="#f2d16b" stroke="#22262b"/>
+    <text x="74" y="172" text-anchor="middle" class="b">4S-accu</text>
+    <text x="74" y="185" text-anchor="middle" class="k">als laatste aan</text>
+    <path d="M124,170 L162,170" stroke="#c43b2e" stroke-width="3"/>
+    <path d="M124,178 L162,178" stroke="#22262b" stroke-width="3"/>
+    <text x="74" y="212" text-anchor="middle" class="rood b">alleen de begeleider</text>
+
+    <!-- flight controller -->
+    <rect x="540" y="96" width="104" height="80" rx="6" fill="#1f4f3a" stroke="#22262b"/>
+    <text x="592" y="132" text-anchor="middle" style="fill:#fff" class="b">flight controller</text>
+    <text x="592" y="145" text-anchor="middle" style="fill:#cfe3d0;font-size:8.6px">zit óp de ESC</text>
+    <rect x="538" y="128" width="10" height="20" fill="#f4f4f4" stroke="#22262b" stroke-width=".6"/>
+    <path d="M478,138 C505,124 515,152 538,138" fill="none" stroke="#22262b" stroke-width="2.4"/>
+    <text x="508" y="120" text-anchor="middle" class="k">8-pins</text>
+    <text x="508" y="161" text-anchor="middle" class="k">kabeltje</text>
+    <rect x="636" y="104" width="10" height="14" fill="#c9cdd1" stroke="#22262b" stroke-width=".6"/>
+    <path d="M646,111 C684,111 690,190 672,206" fill="none" stroke="#22262b" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="672" y="168" class="k">USB</text>
+    <!-- laptop -->
+    <rect x="600" y="206" width="92" height="34" fill="#d9dde1" stroke="#22262b"/>
+    <rect x="606" y="210" width="80" height="22" fill="#fff" stroke="#767e87"/>
+    <text x="646" y="224" text-anchor="middle" style="font-size:8.5px">Betaflight · Motoren</text>
+  </svg>
+
+  <div class="twee">
+    <!-- ═══ ESC VAN BOVEN ═══ -->
+    <div>
+      <h2 class="sec">Waar soldeer je wat?<small>ESC van boven · voorbeeld</small></h2>
+      <svg viewBox="0 0 340 196" role="img" aria-label="Een 4-in-1 ESC van boven: in elke hoek drie motorpads, M1 rechtsonder gemarkeerd; aan één rand de grote accupads plus en min; in het midden van de bovenrand de aansluiting voor het kabeltje naar de flight controller.">
+        <rect x="70" y="12" width="172" height="172" rx="10" fill="#2d3237" stroke="#22262b"/>
+        <g fill="none" stroke="#767e87" stroke-width="1.2"><circle cx="92" cy="34" r="6"/><circle cx="220" cy="34" r="6"/><circle cx="92" cy="162" r="6"/><circle cx="220" cy="162" r="6"/></g>
+        <!-- motorpads -->
+        <g stroke="#22262b" stroke-width=".6">
+          <g fill="#9aa1a8"><rect x="74" y="54" width="10" height="9"/><rect x="74" y="66" width="10" height="9"/><rect x="74" y="78" width="10" height="9"/>
+          <rect x="228" y="54" width="10" height="9"/><rect x="228" y="66" width="10" height="9"/><rect x="228" y="78" width="10" height="9"/>
+          <rect x="74" y="110" width="10" height="9"/><rect x="74" y="122" width="10" height="9"/><rect x="74" y="134" width="10" height="9"/></g>
+          <g fill="#e2a33b"><rect x="228" y="110" width="10" height="9"/><rect x="228" y="122" width="10" height="9"/><rect x="228" y="134" width="10" height="9"/></g>
+        </g>
+        <text x="90" y="74" style="fill:#c9cdd1;font-size:9px">M4</text>
+        <text x="206" y="74" style="fill:#c9cdd1;font-size:9px">M2</text>
+        <text x="90" y="130" style="fill:#c9cdd1;font-size:9px">M3</text>
+        <text x="204" y="130" style="fill:#f2d16b;font-size:9px" class="b">M1</text>
+        <!-- FC-aansluiting -->
+        <rect x="142" y="16" width="28" height="9" fill="#f4f4f4" stroke="#22262b" stroke-width=".6"/>
+        <!-- accupads -->
+        <rect x="120" y="160" width="26" height="16" fill="#c43b2e" stroke="#22262b" stroke-width=".6"/>
+        <rect x="166" y="160" width="26" height="16" fill="#111" stroke="#888" stroke-width=".6"/>
+        <text x="133" y="172" text-anchor="middle" style="fill:#fff" class="b">+</text>
+        <text x="179" y="172" text-anchor="middle" style="fill:#fff" class="b">−</text>
+        <!-- labels -->
+        <g stroke="#22262b" stroke-width=".8" fill="none">
+          <polyline points="246,126 262,126"/><polyline points="170,20 262,20"/><polyline points="133,178 133,190 60,190"/>
+        </g>
+        <text x="266" y="118" class="b">M1: de 3</text>
+        <text x="266" y="130" class="b">motordraden</text>
+        <text x="266" y="142" class="k">volgorde maakt</text>
+        <text x="266" y="152" class="k">niet uit</text>
+        <text x="266" y="16" class="k">kabeltje naar</text>
+        <text x="266" y="26" class="k">de FC</text>
+        <text x="4" y="150" class="b">accupads</text>
+        <text x="4" y="162" class="k">XT60-kabel +</text>
+        <text x="4" y="172" class="k">condensator</text>
+        <text x="4" y="182" class="k">(+ en −)</text>
+        <text x="266" y="168" class="k">plaats verschilt</text>
+        <text x="266" y="178" class="k">per stack:</text>
+        <text x="266" y="190" class="b rood" style="font-size:9px">kijk naar de opdruk</text>
+      </svg>
+    </div>
+
+    <!-- ═══ DRAAIRICHTING ═══ -->
+    <div>
+      <h2 class="sec">Draait hij goed?<small>test met de weegschaal</small></h2>
+      <svg viewBox="0 0 340 196" role="img" aria-label="Links goed: de lucht gaat omhoog en de weegschaal loopt op. Rechts fout: de lucht gaat omlaag en de weegschaal loopt af; dan twee motordraden omwisselen.">
+        <defs>
+          <marker id="pb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e5f8c"/></marker>
+          <marker id="pr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c43b2e"/></marker>
+        </defs>
+        <!-- goed -->
+        <g>
+          <g stroke="#1e5f8c" stroke-width="2" marker-end="url(#pb)"><line x1="58" y1="54" x2="58" y2="22"/><line x1="84" y1="50" x2="84" y2="16"/><line x1="110" y1="54" x2="110" y2="22"/></g>
+          <ellipse cx="84" cy="62" rx="40" ry="3.5" fill="#5b636b"/>
+          <rect x="76" y="66" width="16" height="14" rx="2" fill="#3a3f45"/>
+          <rect x="81" y="80" width="6" height="56" fill="#c9cdd1" stroke="#22262b" stroke-width=".6"/>
+          <rect x="52" y="136" width="64" height="7" fill="#d8b98a" stroke="#22262b" stroke-width=".6"/>
+          <rect x="44" y="143" width="80" height="8" rx="2" fill="#dfe2e5" stroke="#22262b" stroke-width=".8"/>
+          <rect x="44" y="160" width="80" height="16" fill="#cfe3d0" stroke="#22262b" stroke-width=".8"/>
+          <text x="84" y="172" text-anchor="middle" style="font-family:'Space Mono',monospace;font-size:9px">0 → 180 g ▲</text>
+          <text x="84" y="190" text-anchor="middle" class="b blauw">goed: lucht omhoog</text>
+        </g>
+        <!-- fout -->
+        <g>
+          <ellipse cx="256" cy="62" rx="40" ry="3.5" fill="#5b636b"/>
+          <rect x="248" y="66" width="16" height="14" rx="2" fill="#3a3f45"/>
+          <g stroke="#c43b2e" stroke-width="2" marker-end="url(#pr)"><line x1="224" y1="68" x2="224" y2="100"/><line x1="288" y1="68" x2="288" y2="100"/></g>
+          <rect x="253" y="80" width="6" height="56" fill="#c9cdd1" stroke="#22262b" stroke-width=".6"/>
+          <rect x="224" y="136" width="64" height="7" fill="#d8b98a" stroke="#22262b" stroke-width=".6"/>
+          <rect x="216" y="143" width="80" height="8" rx="2" fill="#dfe2e5" stroke="#22262b" stroke-width=".8"/>
+          <rect x="216" y="160" width="80" height="16" fill="#f6d6d2" stroke="#22262b" stroke-width=".8"/>
+          <text x="256" y="172" text-anchor="middle" style="font-family:'Space Mono',monospace;font-size:9px">0 → −150 g ▼</text>
+          <text x="256" y="190" text-anchor="middle" class="b rood">fout: lucht omlaag</text>
+          <text x="256" y="14" text-anchor="middle" class="k">Accu los, dan 2 van de 3</text>
+          <text x="256" y="25" text-anchor="middle" class="k">motordraden omwisselen.</text>
+          <text x="256" y="36" text-anchor="middle" class="k">Propeller laten zitten.</text>
+        </g>
+        <line x1="170" y1="8" x2="170" y2="190" stroke="#d7d3ca" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ═══ STAPPEN ═══ -->
+  <h2 class="sec">Stappen<small>per station · vink af</small></h2>
+  <div class="stappen">
+    <div class="stap"><h3><span class="nr">1</span>Klaarleggen</h3><ul>
+      <li>Stack, condensator (zit bij de stack), XT60-kabel als die er nog niet aan zit</li>
+      <li>Stationsmotor, 3 × ± 60 cm siliconendraad 18 AWG, krimpkous</li>
+      <li>Plankje multiplex ± 10 × 10 cm met nylon busjes · USB-kabel 1,5–2 m</li>
+    </ul></div>
+    <div class="stap"><h3><span class="nr">2</span>Stack opbouwen</h3><ul>
+      <li>FC op de ESC met de rubbertjes; kabeltje ESC ↔ FC aansluiten</li>
+      <li>Stack op het plankje schroeven. <b class="r">Nooit op metaal</b> leggen</li>
+    </ul></div>
+    <div class="stap"><h3><span class="nr">3</span>Accukant solderen</h3><ul>
+      <li>XT60-kabel op de accupads: <b class="r">rood op +</b>, zwart op −</li>
+      <li>Condensator (vangt pieken op) op <b>dezelfde pads</b>, met de draad samen: <b>streep met minnetjes op −</b>, lange poot op +. Verkeerd om: warm of knapt</li>
+      <li>Pootjes kort, krimpkous erom; plat naast de stack, vast met tape of tiewrap</li>
+      <li>Multimeter op doorgang tussen + en −: hooguit één kort piepje (condensator). Blijft hij piepen? Kortsluiting, niet aansluiten</li>
+    </ul></div>
+    <div class="stap"><h3><span class="nr">4</span>Motorkant solderen</h3><ul>
+      <li>De 3 motordraden verlengen (± 60 cm), las + krimpkous. Verleng de motorkant, nooit de accukant</li>
+      <li>De 3 draden op <b>M1</b>; volgorde maakt niet uit</li>
+      <li>Motor op de motorplaat: M3-boutjes max 3–4 mm in de motor, met borgmiddel</li>
+    </ul></div>
+    <div class="stap let"><h3><span class="nr">5</span>Eerste keer stroom, zonder propeller</h3><ul>
+      <li>Eerst alleen USB: Betaflight (app.betaflight.com, Chrome/Edge) → Connect. FC herkend?</li>
+      <li>Configuratie: motorprotocol DShot300 of DShot600</li>
+      <li>Accu aan <b>via de wattmeter</b>. Stroom zonder draaien: enkele tienden A. <b class="r">Meer dan 1 A: meteen los</b></li>
+      <li>Tab Motoren → vinkje → M1 naar 1050–1100: draait rustig. Stop = schuif helemaal omlaag (1000)</li>
+    </ul></div>
+    <div class="stap let"><h3><span class="nr">6</span>Propeller en draairichting</h3><ul>
+      <li>Accu los. Propeller <b>omgekeerd</b> erop, moer M5 vast (sleutel 8 mm), kooi dicht</li>
+      <li>Accu aan, M1 op 1100: weegschaal loopt op = goed (zie tekening). Loopt hij af? Accu los, 2 motordraden wisselen</li>
+      <li>Ronde, dikke kant van het blad gaat voorop. Scherpe kant voorop: propeller verkeerd om of verkeerd type</li>
+    </ul></div>
+    <div class="stap"><h3><span class="nr">7</span>Proefmeetreeks</h3><ul>
+      <li>1250 · 1500 · 1750 · 2000 (25–100 %), vol gas max 3 s; rustspanning eerst noteren</li>
+      <li>Waarden in de handleiding (verwachte meetwaarden) · voel of de motor niet te heet wordt</li>
+      <li>Veel te weinig stuwkracht? Kabel raakt weegschaal of kooi</li>
+    </ul></div>
+    <div class="stap"><h3><span class="nr">8</span>Na les 3</h3><ul>
+      <li>Stationsmotor eraf solderen en de stack terug in een drone, of de meetstack bewaren voor de bench test in les 8</li>
+      <li>Accu's op opslagspanning (3,8 V per cel) vóór de kerstvakantie</li>
+    </ul></div>
+  </div>
+
+  <div class="stop"><b>Altijd:</b> accu als laatste aan en als eerste los · niemand in het vlak van de propeller · bij twijfel schuif helemaal omlaag (1000) en accu los. De handleiding van de stack gaat vóór dit blad, vooral voor de plaats van de pads.</div>
+
+  <div class="voet"><span>Drone bouwen · les 3 · meetstack</span><span>docentmateriaal · bij werkbladen/meetstation-tekening</span></div>
+</div>
+</body>
+</html>

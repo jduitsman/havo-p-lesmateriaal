@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tekening meetstation — Drone bouwen · HAVO-P (docent)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @page{size:A4 landscape;margin:10mm;}
+  :root{--w:297mm;--h:210mm;--m:10mm;}
+  :root{--board:#b9b1a1;--ink:#22262b;--steel:#767e87;--blue:#1e5f8c;--red:#c43b2e;--line:#d7d3ca;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--board);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;-webkit-font-smoothing:antialiased;}
+  h1,h2{font-family:'Archivo',system-ui,sans-serif;font-weight:700;margin:0;line-height:1.1;}
+  p{margin:0 0 1.6mm;}
+  .blad{width:var(--w);min-height:var(--h);margin:8mm auto;background:#fff;padding:var(--m);box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;}
+  .kop{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:2.5mm;}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);}
+  .kop h1{font-size:18pt;text-transform:uppercase;letter-spacing:-.01em;}
+  .tag{font-family:'Space Mono',monospace;font-weight:700;font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--blue);padding:1.2mm 2.4mm;white-space:nowrap;}
+  h2.sec{display:flex;justify-content:space-between;align-items:baseline;font-size:10pt;text-transform:uppercase;letter-spacing:.04em;color:var(--blue);border-bottom:1.4px solid var(--blue);padding-bottom:.8mm;margin:0 0 1.5mm;}
+  h2.sec small{font-family:'Space Mono',monospace;font-weight:400;font-size:6.8pt;letter-spacing:.08em;color:var(--steel);}
+  .rij{display:grid;grid-template-columns:57fr 43fr;gap:6mm;}
+  .rij + .rij{margin-top:3mm;}
+  svg{display:block;width:100%;height:auto;}
+  .rij.boven svg{max-height:92mm;}
+  svg text{font-family:'Archivo',system-ui,sans-serif;font-size:10px;fill:var(--ink);}
+  svg .k{font-size:8.6px;fill:#4a5158;}
+  svg .maat{font-family:'Space Mono',monospace;font-size:8.6px;fill:var(--blue);}
+  svg .rood{fill:var(--red);}
+  table{border-collapse:collapse;width:100%;}
+  th{background:var(--ink);color:#fff;font-family:'Archivo',sans-serif;font-weight:600;font-size:7pt;letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:1mm 1.6mm;}
+  td{border:1px solid var(--line);vertical-align:top;padding:.7mm 1.6mm;font-size:8.2pt;line-height:1.25;}
+  td:first-child{width:24mm;font-family:'Archivo',sans-serif;font-weight:600;font-size:7.8pt;}
+  .tip{border:1px solid var(--blue);border-left:4px solid var(--blue);background:#eef4f8;padding:1.2mm 2.4mm;font-size:8.2pt;line-height:1.3;margin-top:1.8mm;}
+  .tip b{font-family:'Archivo',sans-serif;}
+  .voet{margin-top:auto;padding-top:1.5mm;display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:6.5pt;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);}
+  .knoppen{position:fixed;right:14px;top:14px;z-index:9;}
+  .knoppen button{font-family:'Archivo',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;border:none;padding:11px 16px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);}
+  @media print{
+    body{background:#fff;}
+    .blad{margin:0;box-shadow:none;width:auto;min-height:calc(var(--h) - 2*var(--m) - 1.5mm);padding:0;}
+    .knoppen{display:none!important;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="knoppen"><button onclick="window.print()">↓ Afdrukken / PDF</button></div>
+
+<div class="blad">
+  <div class="kop">
+    <div><div class="eyebrow">Drone bouwen · HAVO-P Profielproject · havo 4 · les 3 · docentmateriaal</div><h1>Het meetstation: schematische tekening</h1></div>
+    <span class="tag">2 stations · klein en groot</span>
+  </div>
+
+  <div class="rij boven">
+    <!-- ═══ ZIJAANZICHT ═══ -->
+    <div>
+      <h2 class="sec">Zijaanzicht<small>maten in cm · ongeveer op schaal</small></h2>
+      <svg viewBox="0 0 560 395" role="img" aria-label="Zijaanzicht van het meetstation: motor rechtop op een mast, op een voetplaat, op een keukenweegschaal, in een kooi van polycarbonaat. De lucht gaat omhoog, de kracht drukt omlaag op de weegschaal.">
+        <defs>
+          <marker id="pijl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e5f8c"/></marker>
+          <marker id="pijlr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c43b2e"/></marker>
+          <marker id="pijlk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22262b"/></marker>
+          <marker id="maatp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e5f8c"/></marker>
+          <pattern id="arcering" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#b5aea2" stroke-width="2"/></pattern>
+        </defs>
+
+        <!-- tafel -->
+        <rect x="30" y="360" width="500" height="10" fill="url(#arcering)" stroke="#22262b" stroke-width="1.2"/>
+        <text x="34" y="384" class="k">tafel</text>
+
+        <!-- antislipmat -->
+        <rect x="175" y="355" width="170" height="5" fill="#3a3f45"/>
+
+        <!-- weegschaal -->
+        <rect x="191" y="343" width="138" height="12" rx="2" fill="#dfe2e5" stroke="#22262b" stroke-width="1.2"/>
+
+        <!-- voetplaat + ballast -->
+        <rect x="200" y="332" width="120" height="11" fill="#d8b98a" stroke="#22262b" stroke-width="1.2"/>
+        <rect x="206" y="320" width="28" height="12" fill="#8d949b" stroke="#22262b" stroke-width="1"/>
+        <rect x="286" y="320" width="28" height="12" fill="#8d949b" stroke="#22262b" stroke-width="1"/>
+
+        <!-- mast -->
+        <rect x="251" y="165" width="18" height="167" fill="#c9cdd1" stroke="#22262b" stroke-width="1.2"/>
+
+        <!-- motordraden langs de mast, dan in een boog naar buiten -->
+        <path d="M271,152 L273,152 L273,296 C325,286 350,318 362,340 C368,350 380,351 400,351" fill="none" stroke="#c43b2e" stroke-width="2"/>
+        <path d="M400,351 L425,351" fill="none" stroke="#c43b2e" stroke-width="2" marker-end="url(#pijlr)"/>
+
+        <!-- motorplaat -->
+        <rect x="236" y="159" width="48" height="6" fill="#9aa1a8" stroke="#22262b" stroke-width="1"/>
+        <!-- motor -->
+        <rect x="248" y="139" width="24" height="20" rx="2" fill="#3a3f45" stroke="#22262b" stroke-width="1"/>
+        <line x1="248" y1="146" x2="272" y2="146" stroke="#767e87" stroke-width="1"/>
+        <line x1="248" y1="152" x2="272" y2="152" stroke="#767e87" stroke-width="1"/>
+        <!-- as + moer -->
+        <rect x="258" y="128" width="4" height="11" fill="#767e87"/>
+        <rect x="254.5" y="122.5" width="11" height="6" fill="#22262b"/>
+        <!-- propeller: 7 inch (doorgetrokken) en 5 inch (gestippeld) -->
+        <ellipse cx="260" cy="132" rx="54" ry="4.5" fill="#5b636b" opacity=".85"/>
+        <ellipse cx="260" cy="132" rx="39" ry="3.2" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="3 2"/>
+
+        <!-- lucht omhoog -->
+        <g stroke="#1e5f8c" stroke-width="2.2" fill="none" marker-end="url(#pijl)">
+          <line x1="222" y1="116" x2="222" y2="74"/>
+          <line x1="260" y1="114" x2="260" y2="66"/>
+          <line x1="298" y1="116" x2="298" y2="74"/>
+        </g>
+        <text x="260" y="56" text-anchor="middle" style="fill:#1e5f8c;font-weight:700">lucht omhoog</text>
+        <text x="260" y="44" text-anchor="middle" class="k">kooi boven open</text>
+
+        <!-- kracht omlaag -->
+        <line x1="230" y1="232" x2="230" y2="300" stroke="#c43b2e" stroke-width="3" marker-end="url(#pijlr)"/>
+        <text x="225" y="250" text-anchor="end" class="rood" style="font-weight:700">kracht</text>
+        <text x="225" y="262" text-anchor="end" class="rood" style="font-weight:700">omlaag</text>
+
+        <!-- kooi: twee wanden, onder spleten -->
+        <rect x="140" y="62" width="5" height="282" fill="#bcd6e8" stroke="#1e5f8c" stroke-width="1"/>
+        <rect x="375" y="62" width="5" height="282" fill="#bcd6e8" stroke="#1e5f8c" stroke-width="1"/>
+        <g stroke="#1e5f8c" stroke-width="5" stroke-dasharray="3 4"><line x1="142.5" y1="346" x2="142.5" y2="360"/><line x1="377.5" y1="346" x2="377.5" y2="360"/></g>
+
+        <!-- maatlijnen rechts -->
+        <g stroke="#1e5f8c" stroke-width="1">
+          <line x1="383" y1="62" x2="412" y2="62" stroke-dasharray="2 2"/>
+          <line x1="316" y1="132" x2="412" y2="132" stroke-dasharray="2 2"/>
+          <line x1="331" y1="343" x2="412" y2="343" stroke-dasharray="2 2"/>
+          <line x1="404" y1="64" x2="404" y2="130" marker-start="url(#maatp)" marker-end="url(#maatp)"/>
+          <line x1="404" y1="134" x2="404" y2="341" marker-start="url(#maatp)" marker-end="url(#maatp)"/>
+        </g>
+        <text x="412" y="94" class="maat">≥ 10 cm</text>
+        <text x="412" y="105" class="k">kooi boven het</text>
+        <text x="412" y="115" class="k">propellervlak</text>
+        <text x="412" y="226" class="maat">≥ 1× propeller-</text>
+        <text x="412" y="237" class="maat">diameter</text>
+        <text x="412" y="248" class="k">(7043: 18 cm)</text>
+        <!-- mast-maat -->
+        <g stroke="#1e5f8c" stroke-width="1"><line x1="292" y1="167" x2="292" y2="312" marker-start="url(#maatp)" marker-end="url(#maatp)"/></g>
+        <text x="297" y="236" class="maat">mast</text>
+        <text x="297" y="247" class="maat">25–30</text>
+        <!-- kooibreedte -->
+        <g stroke="#1e5f8c" stroke-width="1"><line x1="147" y1="382" x2="373" y2="382" marker-start="url(#maatp)" marker-end="url(#maatp)"/></g>
+        <text x="260" y="378" text-anchor="middle" class="maat">binnenmaat kooi ≥ 40 × 40</text>
+
+        <!-- inzet: weegschaal van boven -->
+        <rect x="6" y="6" width="81" height="60" rx="4" fill="#dfe2e5" stroke="#22262b" stroke-width="1.2"/>
+        <rect x="11" y="9" width="70" height="35" fill="#d8b98a" stroke="#22262b" stroke-width="1"/>
+        <rect x="42" y="23" width="8" height="8" fill="#c9cdd1" stroke="#22262b" stroke-width=".8"/>
+        <rect x="33" y="51" width="26" height="10" fill="#5b4f7a" stroke="#22262b" stroke-width=".8"/>
+        <rect x="14" y="53" width="12" height="6" rx="1" fill="#fff" stroke="#22262b" stroke-width=".6"/>
+        <rect x="66" y="53" width="12" height="6" rx="1" fill="#fff" stroke="#22262b" stroke-width=".6"/>
+        <text x="94" y="16" style="font-weight:700">van boven</text>
+        <text x="94" y="28" class="k">voetplaat achter</text>
+        <text x="94" y="38" class="k">op de weegschaal,</text>
+        <text x="94" y="48" class="k">scherm en knoppen</text>
+        <text x="94" y="58" class="k">voorin vrij</text>
+
+        <!-- labels links -->
+        <g stroke="#22262b" stroke-width=".8" fill="none">
+          <polyline points="128,100 180,100 207,130"/>
+          <polyline points="128,146 247,146"/>
+          <polyline points="128,176 196,176 237,163"/>
+          <polyline points="128,210 251,210"/>
+          <polyline points="128,300 205,326"/>
+          <polyline points="128,330 193,349"/>
+          <polyline points="128,358 176,358"/>
+        </g>
+        <text x="4" y="92">propeller, omgekeerd</text>
+        <text x="4" y="103" class="k">7043 (groot) · 5-inch (klein,</text>
+        <text x="4" y="113" class="k">gestippeld) · moer M5 vast</text>
+        <text x="4" y="143">motor, draait andersom</text>
+        <text x="4" y="154" class="k">M3-boutjes ≤ 3–4 mm in de motor</text>
+        <text x="4" y="173">motorplaat</text>
+        <text x="4" y="184" class="k">16×16 én 19×19 M3, gat Ø 8 mm</text>
+        <text x="4" y="207">mast, stijf en haaks</text>
+        <text x="4" y="218" class="k">alu 20×20 of hout 30×30 mm</text>
+        <text x="4" y="292">voetplaat 18 mm</text>
+        <text x="4" y="303" class="k">20×10 cm + 1–2 kg ballast</text>
+        <text x="4" y="327">keukenweegschaal</text>
+        <text x="4" y="338" class="k">HF 23×17 cm, 5 kg / 1 g</text>
+        <text x="4" y="356">antislipmat</text>
+
+        <!-- labels rechts onder -->
+        <g stroke="#22262b" stroke-width=".8" fill="none"><polyline points="381,200 395,200"/></g>
+        <text x="430" y="318">naar de meetstack</text>
+        <text x="430" y="329" class="k">kabel in een boog, raakt</text>
+        <text x="430" y="339" class="k">kooi en weegschaal niet</text>
+        <text x="412" y="160">kooi: polycarbonaat</text>
+        <text x="412" y="171" class="k">4 mm, géén plexiglas ·</text>
+        <text x="412" y="181" class="k">staat los van mast en</text>
+        <text x="412" y="191" class="k">weegschaal · onder spleten</text>
+      </svg>
+    </div>
+
+    <!-- ═══ BOVENAANZICHT ═══ -->
+    <div>
+      <h2 class="sec">Bovenaanzicht: opstelling in het lokaal<small>niet op schaal</small></h2>
+      <svg viewBox="0 0 400 395" role="img" aria-label="Bovenaanzicht: tafel met kooi, meetstack, wattmeter en accu; laptop aan de rand van de tapelijn; leerling A bedient, leerling B filmt door de zijwand, de begeleider staat bij de accu; wachtenden buiten de lijn.">
+        <defs>
+          <marker id="pr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c43b2e"/></marker>
+          <marker id="pk2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22262b"/></marker>
+        </defs>
+        <!-- tapelijn -->
+        <rect x="18" y="44" width="364" height="300" fill="none" stroke="#c43b2e" stroke-width="3" stroke-dasharray="12 7"/>
+        <text x="24" y="36" class="rood" style="font-weight:700">tapelijn op de vloer · ≥ 1,5 m rond de kooi</text>
+        <text x="24" y="364" class="k">buiten de lijn: wachtend duo en toeschouwers, níét op de hoogte van de propeller</text>
+        <text x="24" y="376" class="k">ander station en werkplekken ≥ 2 m verderop</text>
+
+        <!-- tafel -->
+        <rect x="70" y="92" width="250" height="118" fill="#efece6" stroke="#22262b" stroke-width="1.2"/>
+        <text x="76" y="105" class="k">tafel</text>
+
+        <!-- kooi + propeller -->
+        <rect x="92" y="112" width="90" height="90" fill="#e3eef6" stroke="#1e5f8c" stroke-width="4"/>
+        <circle cx="137" cy="157" r="34" fill="none" stroke="#5b636b" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="137" cy="157" r="6" fill="#3a3f45"/>
+        <text x="137" y="221" text-anchor="middle" class="k">kooi met propeller</text>
+        <!-- gevaar in het propellervlak -->
+        <g stroke="#c43b2e" stroke-width="2" marker-end="url(#pr2)">
+          <line x1="111" y1="131" x2="86" y2="106"/>
+          <line x1="111" y1="183" x2="86" y2="208"/>
+          <line x1="163" y1="131" x2="188" y2="106"/>
+        </g>
+        <text x="40" y="76" class="rood" style="font-weight:700">gevaar: brokstukken vliegen</text>
+        <text x="40" y="87" class="rood" style="font-weight:700">zijwaarts, in het propellervlak</text>
+
+        <!-- meetstack, wattmeter, accu -->
+        <rect x="200" y="114" width="40" height="26" fill="#3a3f45" stroke="#22262b"/>
+        <text x="220" y="131" text-anchor="middle" style="fill:#fff;font-size:8px">stack</text>
+        <rect x="192" y="168" width="38" height="28" fill="#fff" stroke="#22262b" stroke-width="1.2"/>
+        <text x="211" y="185" text-anchor="middle" style="font-size:7.5px">watt-</text>
+        <text x="211" y="193" text-anchor="middle" style="font-size:7.5px">meter</text>
+        <rect x="262" y="160" width="44" height="36" fill="#f2d16b" stroke="#22262b" stroke-width="1.2"/>
+        <text x="284" y="181" text-anchor="middle" style="font-size:8px">accu</text>
+        <g stroke="#c43b2e" stroke-width="1.6" fill="none">
+          <path d="M182,150 C190,150 192,140 200,132"/>
+          <path d="M230,182 L262,180"/>
+          <path d="M220,140 C224,155 214,160 212,168"/>
+        </g>
+        <text x="244" y="152" class="k">XT60</text>
+
+        <!-- laptop aan de rand van de lijn -->
+        <rect x="236" y="276" width="62" height="40" fill="#d9dde1" stroke="#22262b" stroke-width="1.2"/>
+        <rect x="242" y="281" width="50" height="22" fill="#fff" stroke="#767e87"/>
+        <text x="267" y="295" text-anchor="middle" style="font-size:7px">Betaflight</text>
+        <path d="M240,127 L356,127 L356,296 L298,296" fill="none" stroke="#22262b" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="361" y="215" class="k">USB</text>
+
+        <!-- personen -->
+        <circle cx="267" cy="330" r="10" fill="#1e5f8c"/><text x="267" y="334" text-anchor="middle" style="fill:#fff;font-weight:700">A</text>
+        <circle cx="208" cy="318" r="10" fill="#1e5f8c"/><text x="208" y="322" text-anchor="middle" style="fill:#fff;font-weight:700">B</text>
+        <circle cx="284" cy="232" r="10" fill="#22262b"/><text x="284" y="236" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:8px">doc</text>
+        <line x1="203" y1="308" x2="170" y2="214" stroke="#22262b" stroke-width="1" stroke-dasharray="2 2" marker-end="url(#pk2)"/>
+        <text x="40" y="262">A bedient de schuif</text>
+        <text x="40" y="273" class="k">zit achter de laptop, aan de lijn</text>
+        <text x="40" y="292">B leest af en filmt</text>
+        <text x="40" y="303" class="k">door de zijwand: weegschaal</text>
+        <text x="40" y="313" class="k">en wattmeter samen in beeld</text>
+        <text x="298" y="236">begeleider</text>
+        <text x="298" y="247" class="k">bij de accu</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="rij">
+    <!-- ═══ ELEKTRISCH SCHEMA ═══ -->
+    <div>
+      <h2 class="sec">Elektrisch schema<small>alles buiten de kooi, behalve de motor</small></h2>
+      <svg viewBox="0 0 560 118" role="img" aria-label="Elektrisch schema: 4S-accu via XT60 naar de wattmeter, via XT60 naar de meetstack, drie motordraden naar de motor op M1. De meetstack zit met USB aan de laptop met Betaflight.">
+        <defs><marker id="pk3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#22262b"/></marker></defs>
+        <g stroke="#22262b" stroke-width="1.3">
+          <rect x="4" y="18" width="100" height="44" fill="#f2d16b"/>
+          <rect x="146" y="18" width="110" height="44" fill="#fff"/>
+          <rect x="298" y="18" width="120" height="44" fill="#3a3f45"/>
+          <rect x="462" y="18" width="94" height="44" fill="#e3eef6"/>
+          <rect x="298" y="84" width="120" height="30" fill="#d9dde1"/>
+        </g>
+        <text x="54" y="37" text-anchor="middle" style="font-weight:700">4S-accu</text>
+        <text x="54" y="51" text-anchor="middle" class="k">1300 mAh · ≥ 15,2 V rust</text>
+        <text x="201" y="37" text-anchor="middle" style="font-weight:700">wattmeter</text>
+        <text x="201" y="51" text-anchor="middle" class="k">V · A · W · piekwaarde</text>
+        <text x="358" y="37" text-anchor="middle" style="font-weight:700;fill:#fff">meetstack</text>
+        <text x="358" y="51" text-anchor="middle" style="font-size:8.6px;fill:#dfe3e6">ESC + flight controller</text>
+        <text x="509" y="37" text-anchor="middle" style="font-weight:700">motor op M1</text>
+        <text x="509" y="51" text-anchor="middle" class="k">in de kooi</text>
+        <text x="358" y="103" text-anchor="middle" style="font-weight:700">laptop · Betaflight</text>
+        <g stroke="#22262b" stroke-width="2" marker-end="url(#pk3)">
+          <line x1="106" y1="40" x2="143" y2="40"/>
+          <line x1="258" y1="40" x2="295" y2="40"/>
+          <line x1="420" y1="40" x2="459" y2="40"/>
+        </g>
+        <line x1="358" y1="64" x2="358" y2="82" stroke="#22262b" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <text x="125" y="32" text-anchor="middle" class="k">XT60</text>
+        <text x="277" y="32" text-anchor="middle" class="k">XT60</text>
+        <text x="440" y="32" text-anchor="middle" class="k">3 draden</text>
+        <text x="364" y="77" class="k">USB · tab Motoren, schuif M1</text>
+        <text x="4" y="82" class="rood" style="font-weight:700">Accu als laatste aan,</text>
+        <text x="4" y="94" class="rood" style="font-weight:700">als eerste los.</text>
+        <text x="4" y="107" class="k">Alleen de begeleider.</text>
+        <text x="146" y="80" class="k">Draairichting omkeren:</text>
+        <text x="146" y="91" class="k">twee motordraden wisselen</text>
+        <text x="146" y="102" class="k">of in Betaflight, altijd samen</text>
+        <text x="146" y="113" class="k">met een omgekeerde propeller.</text>
+      </svg>
+      <div class="tip"><b>Lager zetten?</b> Op een tafel draait de propeller op ongeveer 1 m hoogte. Op een laag tafeltje of de vloer zit het propellervlak onder heuphoogte (beslispunt 18 in de docentenhandleiding). De opbouw blijft hetzelfde.</div>
+    </div>
+
+    <!-- ═══ EISEN ═══ -->
+    <div>
+      <h2 class="sec">Waar het op aankomt<small>bron: _engineering-les03.md, hfst 5 en 9</small></h2>
+      <table><tbody>
+        <tr><td>Lucht omhoog</td><td>Dan drukt de motor zichzelf omlaag en loopt de weegschaal op. Lucht omlaag blaast op de weegschaal en geeft een min-waarde.</td></tr>
+        <tr><td>Alles los</td><td>Kooi, kabels en laptop raken mast en weegschaal niet. Anders gaat een deel van de kracht naar de tafel en meet je te weinig.</td></tr>
+        <tr><td>Stevig en stil</td><td>Ballast en antislipmat: het motorkoppel wil de opstelling laten draaien. Motorboutjes met borgmiddel.</td></tr>
+        <tr><td>Kooi</td><td>Polycarbonaat 4 mm (plexiglas splintert), of 3 wanden multiplex + 1 kijkwand polycarbonaat. Boven open, onder spleten.</td></tr>
+        <tr><td>Aflezen</td><td>Na 2–3 s stabiel gas de middelste waarde. Leg de wattmeter tegen de kijkwand bij het display: één filmpje legt alles vast.</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="voet"><span>Drone bouwen · les 3 · meetstation</span><span>docentmateriaal · niet voor de leerlingpagina</span></div>
+</div>
+</body>
+</html>
