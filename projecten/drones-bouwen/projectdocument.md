@@ -200,7 +200,7 @@ Vakanties: kerstvakantie 19 dec – 3 jan; 9 feb geen les (voorjaarsvakantie).
 
 ## 8. Open punten (te bespreken)
 
-1. ~~Excursie 1 december~~ Opgelost: de excursie is op 8 december naar Frencken Europe B.V. (les 2). Nog open: in welke les krijgen de duo's hun motorset?
+1. ~~Excursie 1 december~~ Opgelost: de excursie is op 8 december naar Frencken Europe B.V. (les 2). Motorset: opgelost, elk duo krijgt in les 3 alle vier de motoren van zijn klasse (besloten 10 dec 2026).
 2. Wie lasert de frames en print de onderstellen tussen de lessen, en hoeveel doorlooptijd is nodig? Het frame moet op 12 januari definitief zijn.
 3. Welke vakdocent geeft welke theorie? Voor les 6, 7 en 9 is het thema nog een voorstel.
 4. ~~Welke onderdelenset?~~ Besteld, zie [onderdelen.md](onderdelen.md). Nog open: configuratiesoftware (waarschijnlijk Betaflight) en welk duo welke droneklasse krijgt.

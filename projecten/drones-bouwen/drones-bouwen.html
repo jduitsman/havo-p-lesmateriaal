@@ -216,7 +216,7 @@
   ol.redenen li::before{content:counter(r);position:absolute;left:0;top:9px;font-family:'Space Mono',monospace;font-weight:700;font-size:.82rem;color:var(--blue);}
   ul.patroon{list-style:none;margin:14px 0;padding:0;}
   ul.patroon li{position:relative;padding:7px 0 7px 20px;border-bottom:1px dotted var(--line);font-size:.98rem;}
-  ul.patroon li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:9px;border:1.5px solid var(--blue);}
+  ul.patroon li::before{content:"";position:absolute;left:2px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--blue);}
   ul.patroon b{font-family:'Archivo',sans-serif;font-weight:600;}
   .werkregel{
     margin:16px 0;padding:12px 18px;background:var(--ink);color:var(--sheet);
@@ -274,7 +274,7 @@
 
   /* ---------- Denkvraag: zelf antwoorden + reveal ---------- */
   .zelf{margin:16px 0;padding:14px 16px;border:1px dashed var(--steel);background:#fbfaf6;}
-  .zelf label{display:block;font-family:'Archivo',sans-serif;font-weight:600;font-size:.92rem;margin-bottom:8px;color:var(--ink);}
+  .zelf label,.zelf .zelf-tip{display:block;font-family:'Archivo',sans-serif;font-weight:600;font-size:.92rem;margin-bottom:8px;color:var(--ink);}
   .zelf-input{
     width:100%;box-sizing:border-box;resize:vertical;min-height:78px;
     font-family:'Source Serif 4',Georgia,serif;font-size:1rem;line-height:1.7;
@@ -433,6 +433,9 @@
   .check-kop{font-family:'Archivo',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:18px 0 2px;}
   ul.check{list-style:none;margin:4px 0 10px;padding:0;border-top:1px solid var(--line);}
   ul.check li{border-bottom:1px dotted var(--line);}
+  ul.check li>span{display:block;position:relative;padding:8px 0 8px 22px;font-size:.98rem;}
+  ul.check li>span::before{content:"▸";position:absolute;left:4px;color:var(--blue);}
+  .naar-lb{font-size:.92rem;color:var(--steel);margin:-4px 0 6px;}
   ul.check label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer;font-size:.98rem;}
   ul.check input{-webkit-appearance:none;appearance:none;flex:none;width:18px;height:18px;margin:4px 0 0;
     border:1.5px solid var(--blue);background:#fff;cursor:pointer;display:grid;place-content:center;}
@@ -480,11 +483,6 @@
   /* Think-first: knop uit tot er eigen tekst staat */
   .toon-btn:disabled{background:#d7d3ca;color:#4a4f55;cursor:not-allowed;text-transform:none;letter-spacing:.02em;font-weight:600;}
   .lesblok-kop .kop-tekst{flex:1;}
-  .print-antwoorden{flex:none;align-self:center;font-family:'Archivo',sans-serif;font-weight:700;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;
-    background:var(--sheet);color:var(--blue);border:1.5px solid var(--blue);padding:9px 12px;cursor:pointer;}
-  .print-antwoorden:hover{background:var(--blue);color:#fff;}
-  .print-antwoorden::before{content:"⎙ ";}
-  #print-antwoorden{display:none;}
   /* Exitkaart */
   .exitkaart{margin:10px 0 6px;padding:10px 14px;border:1px dashed var(--red);background:#fff;}
   .exitkaart .sj-lbl{color:var(--red);}
@@ -495,30 +493,8 @@
   .werkbladen b{letter-spacing:.12em;text-transform:uppercase;color:var(--steel);font-weight:700;margin-right:4px;}
   .werkbladen a{border:1px solid var(--blue);padding:4px 9px;text-decoration:none;background:#fff;}
   .werkbladen a:hover{background:var(--blue);color:#fff;}
-  @media (max-width:560px){ .print-antwoorden{align-self:flex-start;} }
   @media print{
-    .print-antwoorden,.werkbladen{display:none!important;}
-    body.pa-modus .sheet,body.pa-modus .pdf{display:none!important;}
-    body.pa-modus #print-antwoorden{display:block!important;}
-    #print-antwoorden .pa-kop{border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:14px;}
-    #print-antwoorden h1{font-family:'Archivo',sans-serif;font-size:18pt;text-transform:uppercase;margin:2px 0;}
-    #print-antwoorden .pa-vraag{break-inside:avoid;border-left:4px solid var(--blue);padding:4px 0 4px 12px;margin:0 0 14px;}
-    #print-antwoorden .pa-vraag b{font-family:'Space Mono',monospace;font-size:8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);}
-    #print-antwoorden .pa-v{font-family:'Archivo',sans-serif;font-weight:600;margin:2px 0 6px;}
-    #print-antwoorden .pa-a{white-space:pre-wrap;margin:0;}
-    #print-antwoorden .pa-leeg{color:#777;font-style:italic;margin:0;}
-  }
-  /* Knop naar het online logboek + stabiele ankers (links vanuit logboek.html) */
-  .logboek-knop{display:inline-block;font-family:'Archivo',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
-    background:var(--red);color:#fff;text-decoration:none;padding:11px 18px;box-shadow:0 4px 12px rgba(0,0,0,.18);}
-  .logboek-knop::before{content:"✎ ";}
-  .logboek-knop:hover{background:var(--ink);color:#fff;}
-  .logboek-rij{margin:-8px 0 20px;}
-  [id^="les-0"],[id^="vraag-"]{scroll-margin-top:24px;}
-  .les:target,.denkvraag:target,li:target,h3:target,.exitkaart:target{outline:2px solid var(--blue);outline-offset:6px;}
-
-  /* ---------- Print-aanvullingen ---------- */
-  @media print{
+    .werkbladen{display:none!important;}
     .stempel{transform:none;}
     table.wide{min-width:0;}
     /* elk deel en elke les op een nieuw blad */
@@ -532,9 +508,9 @@
     .denkvraag{break-after:avoid;}
     /* invulvak als lege schrijfruimte; voorbeeldantwoord blijft verborgen */
     .zelf-input{display:none!important;}
-    .zelf::after{content:"";display:block;height:36mm;
+    .zelf:has(.zelf-input)::after{content:"";display:block;height:36mm;
       background:repeating-linear-gradient(to bottom,transparent 0,transparent 8.7mm,#b5b0a5 8.7mm,#b5b0a5 9mm);}
-    .zelf label{font-size:9.5pt;}
+    .zelf label,.zelf .zelf-tip{font-size:9.5pt;}
     ul.check input{border-color:#000;}
     table{font-size:9.5pt;}
     th,td{padding:6px 8px;}
@@ -551,8 +527,8 @@
     table.overzicht .chip{font-size:6.5pt;padding:0 3px;}
     #lesschema td.mono{white-space:nowrap;}
   }
-  #les-01-vragen-frencken{scroll-margin-top:24px;}
-  #les-01-vragen-frencken:target{outline:2px solid var(--blue);outline-offset:6px;border-radius:2px;}
+  #les-02-vragen-frencken{scroll-margin-top:24px;}
+  #les-02-vragen-frencken:target{outline:2px solid var(--blue);outline-offset:6px;border-radius:2px;}
   #les-02-focusonderdeel{scroll-margin-top:24px;}
   #les-02-focusonderdeel:target{outline:2px solid var(--blue);outline-offset:6px;border-radius:2px;}
 
@@ -614,9 +590,11 @@
     <a href="#lesschema">Lesschema</a>
     <a href="#les-01" class="mark">Les 1</a>
     <a href="#les-02" class="mark">Les 2</a>
+    <a href="#les-03" class="mark">Les 3</a>
     <!-- ═══ NIEUWE LES-LINK HIERBOVEN TOEVOEGEN ═══  (kopieer de regel van de laatste les en verhoog het nummer) -->
     <a href="#achtergrond">Achtergrond</a>
     <a href="#beoordeling">Beoordeling</a>
+    <a href="logboek.html">Naar je logboek</a>
   </nav>
 
   <!-- ── 01 Kader ── -->
@@ -709,8 +687,9 @@
        Elke les staat tussen  LES NN START  en  LES NN EINDE.
        Nieuwe les: kopieer het hele blok van de vorige les, plak het
        boven de marker "NIEUWE LES HIERBOVEN TOEVOEGEN" en pas aan.
-       Denkvragen: geef elke textarea een uniek data-vraag (bv. "3.1");
-       daaronder wordt het antwoord in de browser bewaard.
+       Denkvragen: leerlingen schrijven alleen in het logboek. Geef elke
+       .zelf een data-vraag (bv. "3.1") gelijk aan het data-vraag van het
+       vak in logboek.html; de knop leest dat antwoord.
        ════════════════════════════════════════════════════════════════ -->
 
   <div class="part nieuw-blad" id="lessen"><h2>Deel B — Lessen</h2><p>Elke week komt er een les bij</p></div>
@@ -723,7 +702,6 @@
         <div class="tb-eyebrow">Drone bouwen · HAVO-P Profielproject · havo 4</div>
         <h2>Kick-off op Summa en je eerste soldeerwerk</h2>
       </div>
-      <button class="print-antwoorden no-print" type="button">Mijn antwoorden afdrukken</button>
     </div>
     <dl class="tb-grid">
       <div class="tb-cell"><dt>Datum</dt><dd>Dinsdag 1 december</dd></div>
@@ -766,18 +744,6 @@
       </table></div>
       <div class="tussen"><b>Niet af?</b> <span><strong>Is je print om 15:35 nog niet af?</strong> Doe dan eerst de duo-check van wat je al hebt. Je maakt hem af aan het begin van les 3.</span></div>
 
-      <p><strong>Wat doe je in de les, wat thuis?</strong></p>
-      <div class="scroll"><table>
-        <thead><tr><th style="width:50%">In de les</th><th>Thuis, vóór les 2 (8 december)</th></tr></thead>
-        <tbody>
-          <tr><td>Steekwoorden tijdens de rondleiding (opdracht 1)</td><td>Je observaties van de rondleiding netjes uitwerken bij deelvraag 1</td></tr>
-          <tr><td>Je zes eerste gokken (opdracht 2)</td><td>Denkvraag 1.2</td></tr>
-          <tr><td>Denkvraag 1.3, solderen, soldeercheck, duo-check, denkvraag 1.4</td><td>Je twee vragen voor Frencken (opdracht 6)</td></tr>
-          <tr><td>Foto's van je beste en slechtste soldeerverbinding, en je drie zinnen over het solderen</td><td>Denkvraag 1.4, als die in de les niet meer lukte</td></tr>
-          <tr><td>Exitkaart (opdracht 6)</td><td><strong>Deel A van les 2, thuis</strong> (ongeveer 25 minuten): het werkblad Frencken. De rest van deel A doe je in les 2, vóór vertrek</td></tr>
-        </tbody>
-      </table></div>
-
       <h3 class="kop" id="les-01-logboek">Je logboek</h3>
       <p>Je logboek vul je <strong>online</strong> in: <a href="logboek.html">open je logboek</a>. Daarin staan alle opdrachten en vragen van elke les bij elkaar, plus een pagina voor elk van de zes deelvragen. Je antwoorden worden bewaard in je browser (gebruik dus steeds dezelfde computer en browser). Met de knop <strong>Download als PDF</strong> lever je je logboek in. Bij elke opdracht staat een link terug naar de uitleg op deze pagina. Liever op papier? Print het lege logboek. Elke deelvraagpagina ziet er zo uit:</p>
       <p class="no-print"><a class="logboek-knop" href="logboek.html">Open je online logboek</a></p>
@@ -801,7 +767,6 @@
     <div class="les" id="les-01-opdracht-1">
       <div class="les-head"><span class="les-nr">OPDRACHT 1</span><h3>Rondleiding: wie werkt hier en wat doen ze?</h3></div>
       <div class="les-body">
-        <span class="wanneer">In de les: steekwoorden. Thuis: uitwerken.</span>
         <p>Je loopt mee door de werkplaatsen van Summa. Neem je logboek of telefoon mee. Schrijf in steekwoorden:</p>
         <ol>
           <li><strong>Minstens drie beroepen of opleidingen</strong> die je tegenkomt: wat doen die mensen, en wat moeten ze daarvoor kunnen?</li>
@@ -814,12 +779,18 @@
           <span class="badge"><span class="num">Denkvraag 1.1</span></span>
           <p>Wat denk jij dat een technicus in deze werkplaats moet kunnen dat je níet uit een boek kunt leren?</p>
         </div>
-        <div class="zelf">
-          <label for="dv-1-1">Schrijf eerst zelf je antwoord. Kijk daarna pas naar het voorbeeldantwoord.</label>
-          <textarea class="zelf-input" id="dv-1-1" data-vraag="1.1" placeholder="Jouw antwoord…"></textarea>
+        <div class="zelf" data-vraag="1.1">
+          <p class="zelf-tip">Schrijf eerst zelf je antwoord in je <a href="logboek.html#lb-dv-1-1">logboek</a>. Kijk daarna pas naar het voorbeeldantwoord.</p>
           <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
         </div>
         <div class="antwoord"><p>Vooral dingen die je in je handen en ogen moet krijgen. Bijvoorbeeld voelen of een machine goed loopt, horen dat een boor bot is, of zien dat een soldeerverbinding niet goed gevloeid is. Ook netjes en veilig werken in een gedeelde werkplaats leer je door het te doen. Een boek vertelt je de regels, maar ervaring leert je wanneer iets "niet klopt". Daarom soldeer je vandaag zelf, in plaats van er alleen over te lezen.</p></div>
+        <h4 id="les-01-rondleiding-uitwerken">Werk je rondleiding uit</h4>
+        <p>Zet je steekwoorden in je logboek op de pagina van <strong>deelvraag 1</strong> (<em>Wie werken er in mechatronicabedrijven …</em>). Elk beroep, elke machine en elke werkplaatsregel die je zag, krijgt een eigen regel in de bewijstabel. Bijvoorbeeld:</p>
+            <div class="scroll"><table class="wide">
+              <thead><tr><th>Bewijs</th><th>Bron</th><th>Wat zegt dit over de deelvraag?</th></tr></thead>
+              <tbody><tr><td>Een monteur bouwt een machine in elkaar volgens een tekening en test daarna of alles werkt.</td><td>Rondleiding Summa, les 1</td><td>In een mechatronicabedrijf werken mensen die een tekening kunnen lezen en heel nauwkeurig monteren en testen.</td></tr></tbody>
+            </table></div>
+        <p>Schrijf onder de tabel ook <strong>wat je aansprak</strong> en waarom. Bijvoorbeeld: <em>"De CNC-machine sprak me aan, omdat je met een computer iets heel precies kunt laten maken. Ik wil weten of dat een beroep voor mij is."</em></p>
       </div>
     </div>
 
@@ -827,7 +798,6 @@
     <div class="les" id="les-01-opdracht-2">
       <div class="les-head"><span class="les-nr">OPDRACHT 2</span><h3>De zes deelvragen: je kompas</h3></div>
       <div class="les-body">
-        <span class="wanneer">In de les: je gokken. Thuis: denkvraag 1.2.</span>
         <p>Je bouwt niet zomaar een drone. Je zoekt tien weken lang antwoord op zes deelvragen. Ze volgen de <strong>5W1H-methode</strong>: wie, wat, waar, wanneer, waarom en hoe.</p>
         <ol class="deelvragen">
           <li><b>Wie</b> werken er in mechatronicabedrijven aan technologie zoals drones, en wat doen zij precies?</li>
@@ -842,16 +812,14 @@
         <ol>
           <li>Pak je logboek. Er staat al een pagina per deelvraag in.</li>
           <li>Schrijf bij elke deelvraag in één zin <strong>je eerste gok</strong>. Gokken mag. Dit is je startpunt.</li>
-          <li><strong>Thuis:</strong> zet je steekwoorden van de rondleiding in de bewijstabel van deelvraag 1. Gebruik voor elk beroep een eigen regel. Bron: rondleiding Summa, les 1.</li>
         </ol>
 
         <div class="denkvraag" id="vraag-1-2">
-          <span class="badge"><span class="num">Denkvraag 1.2</span> <span class="dv-tag">thuis</span></span>
+          <span class="badge"><span class="num">Denkvraag 1.2</span></span>
           <p>Waarom zou het handig zijn om nu al op te schrijven wat je denkt, terwijl je het antwoord nog niet weet?</p>
         </div>
-        <div class="zelf">
-          <label for="dv-1-2">Schrijf eerst zelf je antwoord. Kijk daarna pas naar het voorbeeldantwoord.</label>
-          <textarea class="zelf-input" id="dv-1-2" data-vraag="1.2" placeholder="Jouw antwoord…"></textarea>
+        <div class="zelf" data-vraag="1.2">
+          <p class="zelf-tip">Schrijf eerst zelf je antwoord in je <a href="logboek.html#lb-dv-1-2">logboek</a>. Kijk daarna pas naar het voorbeeldantwoord.</p>
           <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
         </div>
         <div class="antwoord"><p>Omdat je aan het eind kunt laten zien wat je geleerd hebt. Als ik nu denk dat het frame "gewoon zo licht mogelijk" moet zijn, en in les 4 ontdek ik dat de motorafstand en het boorpatroon alles bepalen, dan zie ik dat verschil terug. Dat is sterk bewijs in mijn presentatie. Ook weet ik nu al waar ik op moet letten bij rondleidingen en theorie: ik zoek gericht naar wat mijn gok bevestigt of tegenspreekt.</p></div>
@@ -874,9 +842,8 @@
           <span class="badge"><span class="num">Denkvraag 1.3</span> <span class="dv-tag">vóór de demo</span></span>
           <p>Wat denk jij dat er gebeurt als je het tin eerst op de bout smelt en dat druppeltje daarna op het pootje legt, in plaats van eerst pad en pootje te verwarmen?</p>
         </div>
-        <div class="zelf">
-          <label for="dv-1-3">Schrijf eerst zelf je antwoord. Kijk daarna pas naar het voorbeeldantwoord.</label>
-          <textarea class="zelf-input" id="dv-1-3" data-vraag="1.3" placeholder="Jouw antwoord…"></textarea>
+        <div class="zelf" data-vraag="1.3">
+          <p class="zelf-tip">Schrijf eerst zelf je antwoord in je <a href="logboek.html#lb-dv-1-3">logboek</a>. Kijk daarna pas naar het voorbeeldantwoord.</p>
           <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
         </div>
         <div class="antwoord"><p>Dan krijg je waarschijnlijk een koude soldeerverbinding. Het tin is wel gesmolten, maar het pad en het pootje zijn nog koud. Het tin stolt dan meteen als bolletje bovenop, zonder echt aan het koper te hechten. Het ziet er dof en korrelig uit en het pootje kan los zitten. Soms werkt het eerst, maar valt het later uit als de print trilt. Bij een drone, die flink trilt, is dat een groot probleem. Daarom: eerst pad en pootje warm, dan het tin tegen het pootje, zodat het tin naar de warmte toe vloeit.</p></div>
@@ -955,9 +922,8 @@
           <span class="badge"><span class="num">Denkvraag 1.4</span> <span class="dv-tag">na het testen; lukt het niet meer in de les, dan thuis</span></span>
           <p>Hoe zou jij straks de dikke accukabel aan de drone solderen, vergeleken met een dun pootje op deze print? Wat zou je anders doen, en waarom?</p>
         </div>
-        <div class="zelf">
-          <label for="dv-1-4">Schrijf eerst zelf je antwoord. Kijk daarna pas naar het voorbeeldantwoord.</label>
-          <textarea class="zelf-input" id="dv-1-4" data-vraag="1.4" placeholder="Jouw antwoord…"></textarea>
+        <div class="zelf" data-vraag="1.4">
+          <p class="zelf-tip">Schrijf eerst zelf je antwoord in je <a href="logboek.html#lb-dv-1-4">logboek</a>. Kijk daarna pas naar het voorbeeldantwoord.</p>
           <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
         </div>
         <div class="antwoord"><p>De accukabel is veel dikker en het pad op de ESC is veel groter. Er zit dus veel meer koper, en koper voert warmte snel af. Met dezelfde dunne punt en temperatuur krijg je het niet warm genoeg en maak je een koude soldeerverbinding. Ik zou een dikkere punt gebruiken, iets heter solderen, en de draad en het pad eerst apart vertinnen. Ik zou ook extra goed controleren, want een foute soldeerverbinding aan de accukant kan kortsluiting op de LiPo geven, en dat is brandgevaar. Op deze print is een foute soldeerverbinding alleen een LED die niet brandt.</p></div>
@@ -982,21 +948,6 @@
               </ol>
             </div>
           </li>
-          <li id="les-01-rondleiding-uitwerken"><strong>Thuis, vóór les 2: werk je rondleiding uit.</strong> Pak je aantekeningen van de rondleiding erbij. Zet ze in je logboek op de pagina van <strong>deelvraag 1</strong> (<em>Wie werken er in mechatronicabedrijven …</em>). Elk beroep, elke machine en elke werkplaatsregel die je zag, krijgt een eigen regel in de bewijstabel. Bijvoorbeeld:
-            <div class="scroll"><table class="wide">
-              <thead><tr><th>Bewijs</th><th>Bron</th><th>Wat zegt dit over de deelvraag?</th></tr></thead>
-              <tbody><tr><td>Een monteur bouwt een machine in elkaar volgens een tekening en test daarna of alles werkt.</td><td>Rondleiding Summa, les 1</td><td>In een mechatronicabedrijf werken mensen die een tekening kunnen lezen en heel nauwkeurig monteren en testen.</td></tr></tbody>
-            </table></div>
-            Schrijf onder de tabel ook <strong>wat je aansprak</strong> en waarom. Bijvoorbeeld: <em>"De CNC-machine sprak me aan, omdat je met een computer iets heel precies kunt laten maken. Ik wil weten of dat een beroep voor mij is."</em></li>
-          <li id="les-01-vragen-frencken"><strong>Thuis, vóór les 2: bedenk je vragen voor Frencken.</strong> Schrijf in je logboek <strong>minstens twee vragen</strong> op die je volgende week aan de mensen van Frencken wilt stellen. Schrijf achter elke vraag bij welke deelvraag hij hoort en wat je hoopt te weten te komen. Bijvoorbeeld:
-            <div class="scroll"><table class="wide">
-              <thead><tr><th>Mijn vraag</th><th>Deelvraag</th><th>Wat ik hoop te weten te komen</th></tr></thead>
-              <tbody>
-                <tr><td>Wat heb jij moeten leren om hier te werken, en wat vind je het leukst aan je werk?</td><td>1 (Wie)</td><td>Welke opleiding je nodig hebt voor dit werk, en of het bij mij past.</td></tr>
-                <tr><td>Waarom maken jullie dit onderdeel van aluminium en niet van staal of kunststof?</td><td>5 (Waarom)</td><td>Waar je op let als je een materiaal kiest, zodat ik dat bij ons frame kan gebruiken.</td></tr>
-              </tbody>
-            </table></div>
-            Meer tips staan bij <a href="#les-02-opdracht-2">les 2, opdracht 2 (Bereid je vragen voor)</a>.</li>
         </ol>
       </div>
     </div>
@@ -1004,14 +955,11 @@
     <div class="prose">
       <h3 class="kop" id="les-01-logboekopdracht">Logboekopdracht</h3>
       <div class="scroll"><table>
-        <thead><tr><th>Wat</th><th style="width:26%">Waar in je logboek</th><th style="width:13%">Wanneer</th></tr></thead>
+        <thead><tr><th>Wat</th><th style="width:30%">Waar in je logboek</th></tr></thead>
         <tbody>
-          <tr><td>Je eerste gok bij alle zes deelvragen</td><td>De zes deelvraagpagina's</td><td>In de les</td></tr>
-          <tr><td>Een foto van je <strong>beste</strong> en je <strong>slechtste</strong> soldeerverbinding, met uitleg: wat maakt je beste soldeerverbinding goed, en welke fout uit A2 zie je bij je slechtste soldeerverbinding? Wat was de oorzaak?</td><td>Achter de deelvraagpagina's</td><td>In de les</td></tr>
-          <tr><td>Drie zinnen over jezelf en het solderen (zie hieronder)</td><td>Achter de deelvraagpagina's</td><td>In de les</td></tr>
-          <tr><td>Je rondleiding uitgewerkt: drie beroepen of opleidingen (wat doen ze, wat moeten ze kunnen), twee machines of technieken, twee werkplaatsregels, en wat je aansprak. Elk punt als regel in de bewijstabel (Bewijs · Bron · Wat zegt dit)</td><td><strong>Deelvraag 1 (Wie)</strong></td><td>Thuis</td></tr>
-          <tr><td>Denkvraag 1.2</td><td>Achter de deelvraagpagina's</td><td>Thuis</td></tr>
-          <tr><td>Minstens twee vragen voor Frencken, met de deelvraag erachter</td><td>Achter de deelvraagpagina's</td><td>Thuis</td></tr>
+          <tr><td>Je eerste gok bij alle zes deelvragen</td><td>De zes deelvraagpagina's</td></tr>
+          <tr><td>Een foto van je <strong>beste</strong> en je <strong>slechtste</strong> soldeerverbinding, met uitleg: wat maakt je beste soldeerverbinding goed, en welke fout uit A2 zie je bij je slechtste soldeerverbinding? Wat was de oorzaak?</td><td>Achter de deelvraagpagina's</td></tr>
+          <tr><td>Drie zinnen over jezelf en het solderen (zie hieronder)</td><td>Achter de deelvraagpagina's</td></tr>
         </tbody>
       </table></div>
       <p><strong>Drie zinnen over het solderen:</strong></p>
@@ -1040,20 +988,15 @@
       </div>
 
       <h3 class="kop" id="les-01-klaar-wanneer">Klaar wanneer</h3>
-      <div class="check-kop">Aan het eind van de les</div>
+      <p class="no-print naar-lb">Afvinken doe je in je <a href="logboek.html#logboek-les-01">logboek</a>.</p>
       <ul class="check">
-        <li><label><input type="checkbox" data-check="l01-1"><span>je oefenprint is gesoldeerd, door je duo is gecheckt en <strong>werkt</strong> (niet af? dan heb je de check gedaan van wat je al had, en maak je hem af aan het begin van les 3; neem hem dan mee);</span></label></li>
-        <li><label><input type="checkbox" data-check="l01-2"><span>je eerste gok staat bij alle zes deelvragen;</span></label></li>
-        <li><label><input type="checkbox" data-check="l01-3"><span>je foto's van je beste en slechtste soldeerverbinding staan in je logboek, met bij je slechtste de fout en de oorzaak, en je drie zinnen over het solderen;</span></label></li>
-        <li><label><input type="checkbox" data-check="l01-4"><span>je werkplek is opgeruimd en je bout is uit;</span></label></li>
-        <li><label><input type="checkbox" data-check="l01-9"><span>je exitkaart is ingevuld en afgegeven.</span></label></li>
-      </ul>
-      <div class="check-kop">Vóór les 2 (thuis)</div>
-      <ul class="check">
-        <li><label><input type="checkbox" data-check="l01-5"><span>je hebt je aantekeningen van de rondleiding in je logboek gezet, op de pagina van deelvraag 1: elk beroep, elke machine en elke werkplaatsregel op een eigen regel in de bewijstabel, plus wat je aansprak en waarom (opdracht 6, stap 5);</span></label></li>
-        <li><label><input type="checkbox" data-check="l01-6"><span>denkvraag 1.2 is beantwoord;</span></label></li>
-        <li><label><input type="checkbox" data-check="l01-7"><span>je hebt minstens twee vragen voor Frencken, met de deelvraag erachter en wat je hoopt te weten te komen (opdracht 6, stap 6);</span></label></li>
-        <li><label><input type="checkbox" data-check="l01-8"><span>je hebt <strong>het thuisdeel van les 2 (deel A)</strong> gedaan (ongeveer 25 minuten): het werkblad Frencken ingevuld en ingeleverd. Lezen, voorspellen, je vragen afmaken en je focusonderdeel kiezen doe je in les 2, vóór vertrek.</span></label></li>
+        <li><span>je oefenprint is gesoldeerd, door je duo is gecheckt en <strong>werkt</strong> (niet af? dan heb je de check gedaan van wat je al had, en maak je hem af aan het begin van les 3; neem hem dan mee);</span></li>
+        <li><span>je eerste gok staat bij alle zes deelvragen;</span></li>
+        <li><span>denkvraag 1.2 is beantwoord;</span></li>
+        <li><span>je hebt je aantekeningen van de rondleiding in je logboek gezet, op de pagina van deelvraag 1: elk beroep, elke machine en elke werkplaatsregel op een eigen regel in de bewijstabel, plus wat je aansprak en waarom (<a href="#les-01-rondleiding-uitwerken">opdracht 1</a>);</span></li>
+        <li><span>je foto's van je beste en slechtste soldeerverbinding staan in je logboek, met bij je slechtste de fout en de oorzaak, en je drie zinnen over het solderen;</span></li>
+        <li><span>je werkplek is opgeruimd en je bout is uit;</span></li>
+        <li><span>je exitkaart is ingevuld en afgegeven.</span></li>
       </ul>
     </div>
   </section>
@@ -1067,7 +1010,6 @@
         <div class="tb-eyebrow">Drone bouwen · HAVO-P Profielproject · havo 4</div>
         <h2>Excursie naar Frencken: hoe maak je iets heel precies?</h2>
       </div>
-      <button class="print-antwoorden no-print" type="button">Mijn antwoorden afdrukken</button>
     </div>
     <dl class="tb-grid">
       <div class="tb-cell"><dt>Datum</dt><dd>Dinsdag 8 december</dd></div>
@@ -1098,7 +1040,7 @@
       <div class="scroll"><table>
         <thead><tr><th style="width:18%">Tijd</th><th>Wat</th></tr></thead>
         <tbody>
-          <tr><td class="mono">Vóór 8 december</td><td>Thuis: werkblad Frencken (deel A thuis, ongeveer 25 minuten)</td></tr>
+          <tr><td class="mono">Vóór 8 december</td><td>Voorbereiding: je vragen voor Frencken en het werkblad Frencken</td></tr>
           <tr><td class="mono">Vóór vertrek</td><td>In de les: deel A in de les (ongeveer 30 minuten) <span class="open">[docent vult in: verzamelen en vertrek]</span></td></tr>
           <tr><td class="mono">13:30</td><td>Wie is Frencken en wat maken ze?</td></tr>
           <tr><td class="mono">13:45</td><td>Presentatie door twee hbo-studenten</td></tr>
@@ -1108,26 +1050,43 @@
           <tr><td class="mono">14:45</td><td>Groep 1: rondleiding Machinefabriek · Groep 2: Trial Day (zelf iets maken)</td></tr>
           <tr><td class="mono">15:15</td><td>Wissel</td></tr>
           <tr><td class="mono">15:45</td><td>Afsluiting</td></tr>
-          <tr><td class="mono">Vóór 15 december</td><td>Thuis uitwerken (deel C, ongeveer 45 minuten)</td></tr>
+          <tr><td class="mono">Direct daarna</td><td>Nagesprek met de klas, vóór vertrek (opdracht 4)</td></tr>
         </tbody>
       </table></div>
       <p>In welke groep je zit, hoor je van je docent <span class="open">[docent deelt in]</span>.</p>
 
-      <p>De les heeft drie delen. Deel A doe je in twee stukken:</p>
+      <p>Je begint met de voorbereiding. Daarna heeft de les drie delen:</p>
       <div class="scroll"><table>
         <thead><tr><th style="width:26%">Deel</th><th style="width:30%">Wanneer</th><th>Wat</th></tr></thead>
         <tbody>
-          <tr><td><strong>A · Vóór het bezoek, thuis</strong></td><td>Thuis, vóór 8 december, ongeveer 25 minuten</td><td>Werkblad Frencken</td></tr>
+          <tr><td><strong>Voorbereiding</strong></td><td>Af vóór 8 december</td><td>Je vragen voor Frencken, werkblad Frencken</td></tr>
           <tr><td><strong>A · Vóór het bezoek, in de les</strong></td><td>8 december, in de les vóór vertrek, ongeveer 30 minuten</td><td>Lezen, voorspellen, vragen afmaken, focusonderdeel kiezen</td></tr>
           <tr><td><strong>B · Tijdens het bezoek</strong></td><td>8 december</td><td>Kijken, luisteren, vragen stellen, steekwoorden op je kijkkaart</td></tr>
-          <tr><td><strong>C · Na het bezoek</strong></td><td>Thuis, vóór les 3 (15 december), ongeveer 45 minuten</td><td>Uitwerken in je logboek, voorspelling bijstellen, exitkaart op papier</td></tr>
+          <tr><td><strong>C · Na het bezoek</strong></td><td>Nagesprek met de klas (10 minuten), daarna ongeveer 45 minuten</td><td>Nagesprek, uitwerken in je logboek, voorspelling bijstellen, exitkaart op papier</td></tr>
         </tbody>
       </table></div>
 
     </div>
 
+    <div class="prose"><h3 class="kop" id="les-02-voorbereiding-kop">Voorbereiding · af vóór 8 december</h3></div>
+
+    <!-- Voorbereiding -->
+    <div class="les" id="les-02-voorbereiding">
+      <div class="les-head"><span class="les-nr">VOORBEREIDING</span><h3>Bedenk je vragen voor Frencken</h3></div>
+      <div class="les-body">
+        <div id="les-02-vragen-frencken">Schrijf in je logboek <strong>minstens twee vragen</strong> op die je bij het bezoek aan de mensen van Frencken wilt stellen. Schrijf achter elke vraag bij welke deelvraag hij hoort en wat je hoopt te weten te komen. Bijvoorbeeld:
+            <div class="scroll"><table class="wide">
+              <thead><tr><th>Mijn vraag</th><th>Deelvraag</th><th>Wat ik hoop te weten te komen</th></tr></thead>
+              <tbody>
+                <tr><td>Wat heb jij moeten leren om hier te werken, en wat vind je het leukst aan je werk?</td><td>1 (Wie)</td><td>Welke opleiding je nodig hebt voor dit werk, en of het bij mij past.</td></tr>
+                <tr><td>Waarom maken jullie dit onderdeel van aluminium en niet van staal of kunststof?</td><td>5 (Waarom)</td><td>Waar je op let als je een materiaal kiest, zodat ik dat bij ons frame kan gebruiken.</td></tr>
+              </tbody>
+            </table></div>
+            Meer tips staan bij <a href="#les-02-opdracht-2">opdracht 2 (Bereid je vragen voor)</a>.</div>
+      </div>
+    </div>
+
     <div class="houd-samen">
-    <div class="prose"><h3 class="kop" id="les-02-deel-a">Deel A · Vóór het bezoek, thuis (vóór 8 december, ongeveer 25 minuten)</h3></div>
 
     <!-- Opdracht 1 -->
     <div class="les" id="les-02-opdracht-1">
@@ -1161,16 +1120,15 @@
       <div class="les-body">
         <ol start="2">
           <li>Lees in <em>Achtergrond &amp; vakkennis</em> sectie <a href="#a5"><strong>A5 Wat doet een precisie-maakbedrijf?</strong></a> en <a href="#a6"><strong>A6 Tolerantie</strong></a>. Dan weet je waar je bij Frencken op moet letten.</li>
-          <li>Beantwoord <strong>denkvraag 2.3</strong> en <strong>denkvraag 2.1a</strong> als voorspelling. <strong>Open de voorbeeldantwoorden nog niet.</strong> Dat doe je pas na het bezoek (deel C). Een voorspelling mag fout zijn. Weet je het niet zeker, schrijf dan op wat je denkt: in deel C zie je wat je erbij geleerd hebt.</li>
+          <li>Beantwoord <strong>denkvraag 2.3</strong> en <strong>denkvraag 2.1a</strong> als voorspelling. <strong>Open de voorbeeldantwoorden nog niet.</strong> Dat doe je pas na het bezoek (deel C). Een voorspelling mag fout zijn. Weet je het niet zeker, schrijf dan op wat je denkt: na het bezoek zie je wat je erbij geleerd hebt.</li>
         </ol>
 
         <div class="denkvraag" id="vraag-2-3">
           <span class="badge"><span class="num">Denkvraag 2.3</span> <span class="dv-tag">voorspelling, vóór het bezoek</span></span>
           <p>Wat denk jij dat er gebeurt met jullie drone als de gaten voor één motor 0,5 mm te dicht bij elkaar zitten?</p>
         </div>
-        <div class="zelf">
-          <label for="dv-2-3">Schrijf eerst zelf je antwoord. Open het voorbeeldantwoord pas na het bezoek.</label>
-          <textarea class="zelf-input" id="dv-2-3" data-vraag="2.3" data-ontgrendel-na="2.1b" data-ontgrendel-tekst="Kan pas na het bezoek (deel C)" placeholder="Jouw antwoord…"></textarea>
+        <div class="zelf" data-vraag="2.3" data-ontgrendel-na="2.1b" data-ontgrendel-tekst="Kan pas na het bezoek (deel C)">
+          <p class="zelf-tip">Schrijf eerst zelf je antwoord in je <a href="logboek.html#lb-dv-2-3">logboek</a>. Open het voorbeeldantwoord pas na het bezoek.</p>
           <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
         </div>
         <div class="antwoord"><p>Dan passen de boutjes niet meer in de gaten van de motor. Je kunt de motor niet vastzetten, of je moet de gaten groter boren. Dan zit de motor scheef of los. Een drone trilt al flink door de draaiende motoren. Een motor die scheef of los zit, trilt nog meer. Dat verstoort de sensoren in de flight controller, waardoor de drone onrustig vliegt. Het frame wordt uit aluminium gelaserd, dus een fout in de tekening zit er daarna echt in. Daarom moet ik de maten in Onshape goed controleren voordat het bestand naar Summa gaat.</p></div>
@@ -1179,9 +1137,8 @@
           <span class="badge"><span class="num">Denkvraag 2.1a</span> <span class="dv-tag">voorspelling, vóór het bezoek</span></span>
           <p>Hoe denk jij dat Frencken zeker weet dat een onderdeel goed is voordat het naar de klant gaat?</p>
         </div>
-        <div class="zelf">
-          <label for="dv-2-1a">Schrijf eerst zelf je antwoord. In deel C stel je het bij (denkvraag 2.1b). Open het voorbeeldantwoord pas na het bezoek.</label>
-          <textarea class="zelf-input" id="dv-2-1a" data-vraag="2.1a" data-ontgrendel-na="2.1b" data-ontgrendel-tekst="Kan pas na het bezoek (deel C)" placeholder="Jouw antwoord…"></textarea>
+        <div class="zelf" data-vraag="2.1a" data-ontgrendel-na="2.1b" data-ontgrendel-tekst="Kan pas na het bezoek (deel C)">
+          <p class="zelf-tip">Schrijf eerst zelf je antwoord in je <a href="logboek.html#lb-dv-2-1a">logboek</a>. In deel C stel je het bij (denkvraag 2.1b). Open het voorbeeldantwoord pas na het bezoek.</p>
           <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
         </div>
         <div class="antwoord"><p>Ik denk dat ze niet op hun gevoel vertrouwen maar meten. Op de tekening staat bij elke maat hoeveel die mag afwijken. Na het maken meten ze met meetinstrumenten of het onderdeel daarbinnen valt. Misschien meten ze niet elk onderdeel, maar wel het eerste en daarna een paar steekproeven. Een onderdeel dat buiten de maat valt, wordt afgekeurd.</p></div>
@@ -1194,7 +1151,7 @@
       <div class="les-body">
         <p>Bij Frencken mag je vragen stellen aan de hbo-studenten en aan de begeleiders van de rondleidingen. Een goede vraag levert meer op dan een uur luisteren. En een "domme" vraag bestaat niet: wat jij niet snapt, snapt je buurman vaak ook niet.</p>
         <ol>
-          <li>Pak de <strong>minstens twee vragen</strong> die je bij les 1 hebt opgeschreven (<a href="#les-01-vragen-frencken">les 1, opdracht 6, stap 6</a>: daar staan ook twee voorbeelden).</li>
+          <li>Pak de <strong>minstens twee vragen</strong> die je bij de voorbereiding hebt opgeschreven (<a href="#les-02-vragen-frencken">voorbereiding</a>: daar staan ook twee voorbeelden).</li>
           <li>Zorg dat je vragen <strong>open</strong> zijn: ze beginnen met <em>wie, wat, waarom, hoe</em> of <em>wanneer</em>. Een vraag waar je "ja" of "nee" op kunt zeggen, levert weinig op.</li>
           <li>Maak minstens één vraag over <strong>de mensen</strong> (opleiding, werk) en minstens één over <strong>de techniek</strong> (hoe maken of meten ze iets).</li>
           <li>Schrijf achter elke vraag <strong>bij welke deelvraag hij hoort</strong> en <strong>wat je hoopt te weten te komen</strong>.</li>
@@ -1252,15 +1209,28 @@
         </div>
       </div>
     </div>
-
-    <div class="prose"><h3 class="kop" id="les-02-deel-c">Deel C · Na het bezoek (thuis, vóór les 3, ongeveer 45 minuten)</h3></div>
-
+    <div class="prose"><h3 class="kop" id="les-02-deel-c">Deel C · Na het bezoek (nagesprek 10 minuten, daarna ongeveer 45 minuten)</h3></div>
     <!-- Opdracht 4 -->
     <div class="les" id="les-02-opdracht-4">
-      <div class="les-head"><span class="les-nr">OPDRACHT 4</span><h3>Werk je kijkkaart uit</h3></div>
+      <div class="les-head"><span class="les-nr">OPDRACHT 4</span><h3>Nagesprek Frencken</h3></div>
+      <div class="les-body">
+        <span class="wanneer">Met de klas, 10 minuten, direct na de afsluiting bij Frencken, vóór vertrek.</span>
+        <p>Pak je kijkkaart erbij. Je docent stelt drie vragen. Bij elke vraag denk je eerst alleen na, daarna praat je met je duo. Daarna vraagt je docent aan een paar leerlingen: <em>"Wat zei jouw duo-partner?"</em> Luister dus goed naar je partner.</p>
+        <ol>
+          <li>Hoeveel mocht een onderdeel bij Frencken afwijken, en hoe controleerden ze dat? <em>(1 minuut alleen: zoek op je kijkkaart een getal met een eenheid. 1 minuut met je duo: vergelijk.)</em></li>
+          <li>Wat zag je in de machinefabriek dat je in les 5 zelf op de draaibank gaat doen? <em>(1 minuut met je duo.)</em></li>
+          <li>Wie kreeg een antwoord waar hij of zij echt iets aan had? Wat maakte die vraag goed?</li>
+        </ol>
+        <p>Hoorde je iets wat je nog niet in je logboek had? Zet het als regel in de bewijstabel van de deelvraag die past.</p>
+      </div>
+    </div>
+
+    <!-- Opdracht 5 -->
+    <div class="les" id="les-02-opdracht-5">
+      <div class="les-head"><span class="les-nr">OPDRACHT 5</span><h3>Werk je kijkkaart uit</h3></div>
       <div class="les-body">
         <ol>
-          <li>Je kijkkaart hoef je niet over te typen. Maak er thuis een foto van (of een schermafbeelding, als je hem op je telefoon had) en zet die in je logboek bij <a href="logboek.html#logboek-les-02-opdracht-3">les 2, opdracht 3</a>. Schrijf je steekwoorden daarna meteen als regels in de bewijstabel van de deelvraag die past (Bewijs · Bron · Wat zegt dit over de deelvraag?). Zie <strong>Logboekopdracht</strong> hieronder.</li>
+          <li>Je kijkkaart hoef je niet over te typen. Maak er een foto van (of een schermafbeelding, als je hem op je telefoon had) en zet die in je logboek bij <a href="logboek.html#logboek-les-02-opdracht-3">les 2, opdracht 3</a>. Schrijf je steekwoorden daarna meteen als regels in de bewijstabel van de deelvraag die past (Bewijs · Bron · Wat zegt dit over de deelvraag?). Zie <strong>Logboekopdracht</strong> hieronder.</li>
           <li>Voeg bij elk onderdeel een <strong>schets of foto</strong> toe (foto alleen als het mocht).</li>
           <li>Beantwoord <strong>denkvraag 2.2</strong> en <strong>denkvraag 2.1b</strong>.</li>
           <li>Open daarna pas de voorbeeldantwoorden van 2.1a, 2.1b, 2.2 en 2.3. Vergelijk ze met jouw antwoorden. Wat had je goed voorspeld, en wat niet?</li>
@@ -1271,9 +1241,8 @@
           <span class="badge"><span class="num">Denkvraag 2.1b</span> <span class="dv-tag">na het bezoek</span></span>
           <p>Klopte je voorspelling bij 2.1a? Wat doet Frencken echt om zeker te weten dat een onderdeel goed is? En hoe zou jij straks controleren of jullie busjes en frame goed zijn?</p>
         </div>
-        <div class="zelf">
-          <label for="dv-2-1b">Schrijf eerst zelf je antwoord. Kijk daarna pas naar het voorbeeldantwoord.</label>
-          <textarea class="zelf-input" id="dv-2-1b" data-vraag="2.1b" placeholder="Jouw antwoord…"></textarea>
+        <div class="zelf" data-vraag="2.1b">
+          <p class="zelf-tip">Schrijf eerst zelf je antwoord in je <a href="logboek.html#lb-dv-2-1b">logboek</a>. Kijk daarna pas naar het voorbeeldantwoord.</p>
           <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
         </div>
         <div class="antwoord"><p>Frencken vertrouwt niet op "het zal wel goed zijn". Ze meten. Op de tekening staat de maat en de tolerantie: hoeveel het mag afwijken. Na het maken meten ze met meetinstrumenten of het onderdeel binnen die grenzen valt. Vaak controleren ze het eerste stuk extra goed voordat de rest gemaakt wordt. Bij onze busjes kan ik hetzelfde doen: vooraf de maat en de tolerantie opschrijven, en na het draaien met een schuifmaat meten. Bij het frame kan ik voor het lasersnijden de gaten in Onshape nameten tegen de motor, en na het snijden een bout en de motor proberen. Zo weet ik het zeker en gok ik niet.</p></div>
@@ -1282,29 +1251,27 @@
           <span class="badge"><span class="num">Denkvraag 2.2</span> <span class="dv-tag">na het bezoek</span></span>
           <p>Waarom zou Frencken onderdelen laten maken door CNC-machines, terwijl jullie in les 5 de busjes met de hand op de draaibank draaien?</p>
         </div>
-        <div class="zelf">
-          <label for="dv-2-2">Schrijf eerst zelf je antwoord. Kijk daarna pas naar het voorbeeldantwoord.</label>
-          <textarea class="zelf-input" id="dv-2-2" data-vraag="2.2" placeholder="Jouw antwoord…"></textarea>
+        <div class="zelf" data-vraag="2.2">
+          <p class="zelf-tip">Schrijf eerst zelf je antwoord in je <a href="logboek.html#lb-dv-2-2">logboek</a>. Kijk daarna pas naar het voorbeeldantwoord.</p>
           <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
         </div>
         <div class="antwoord"><p>Frencken maakt vaak veel dezelfde onderdelen, en elk onderdeel moet precies hetzelfde zijn. Een CNC-machine volgt een programma, dus het honderdste onderdeel is net zo goed als het eerste. Ze kunnen dag en nacht doorwerken en heel ingewikkelde vormen maken. Wij maken maar een paar busjes, één keer. Een CNC-machine programmeren kost dan meer tijd dan het met de hand doen. Het proces is wel hetzelfde: draaien, met een beitel materiaal weghalen tot de maat klopt. Bij ons hangt de nauwkeurigheid af van onszelf, bij Frencken van de machine en het programma. Dat betekent dat ik extra goed moet meten.</p></div>
 
         <div class="exitkaart" id="les-02-exitkaart">
           <span class="sj-lbl">Exitkaart les 2 · 2 minuten · <a href="werkbladen/kijkkaart-les02.html">staat op de achterkant van je kijkkaart</a></span>
-          <p><strong>Exitkaart (2 minuten).</strong> Beantwoord deze drie vragen kort, zonder iets op te zoeken. Gebruik de exitkaart die je bij het bezoek van je docent krijgt. Dat is de enige plek waar je hem invult. Kwijt? Schrijf je antwoorden dan op een briefje met je naam, of in het exitkaart-vak van je logboek. Geef hem af aan het begin van les 3.</p>
+          <p><strong>Exitkaart (2 minuten).</strong> Beantwoord deze drie vragen kort, zonder iets op te zoeken. Gebruik de exitkaart die je bij het bezoek van je docent krijgt. Dat is de enige plek waar je hem invult. Kwijt? Schrijf je antwoorden dan op een briefje met je naam, of in het exitkaart-vak van je logboek. Geef hem af aan je docent.</p>
           <ol>
             <li>Wat is tolerantie? Leg het uit in je eigen woorden en met een getal.</li>
             <li>Welke vraag aan Frencken leverde het meeste op, en waarom?</li>
             <li>Hoe zeker ben je dat je in les 5 je busjes binnen de tolerantie kunt draaien en dat met een schuifmaat kunt laten zien? Kies 1 (helemaal niet zeker) tot 4 (heel zeker).</li>
           </ol>
         </div>
-        <p>Neem je uitwerking mee naar les 3: je bespreekt hem eerst met je duo, daarna met de klas. Bewaar ook je kijkkaart, die heb je daarbij nodig.</p>
       </div>
     </div>
 
     <div class="prose">
       <h3 class="kop" id="les-02-logboekopdracht">Logboekopdracht</h3>
-      <p><em>Thuis, vóór les 3.</em> Frencken levert bewijs voor meerdere deelvragen. Schrijf elk punt als regel in de bewijstabel (Bewijs · Bron · Wat zegt dit over de deelvraag?) op de juiste pagina. Bron is steeds: excursie Frencken, les 2, plus wie of welk onderdeel.</p>
+      <p>Frencken levert bewijs voor meerdere deelvragen. Schrijf elk punt als regel in de bewijstabel (Bewijs · Bron · Wat zegt dit over de deelvraag?) op de juiste pagina. Bron is steeds: excursie Frencken, les 2, plus wie of welk onderdeel.</p>
       <div class="scroll"><table>
         <thead><tr><th>Wat</th><th style="width:28%">Bij welke deelvraag</th></tr></thead>
         <tbody>
@@ -1344,35 +1311,543 @@
       </div>
 
       <h3 class="kop" id="les-02-klaar-wanneer">Klaar wanneer</h3>
-      <div class="check-kop">Vóór het bezoek, thuis (deel A)</div>
+      <p class="no-print naar-lb">Afvinken doe je in je <a href="logboek.html#logboek-les-02">logboek</a>.</p>
+      <div class="check-kop">Voorbereiding (af vóór 8 december)</div>
       <ul class="check">
-        <li><label><input type="checkbox" data-check="l02-13"><span>je hebt het werkblad Frencken ingevuld en ingeleverd.</span></label></li>
+        <li><span>je hebt minstens twee vragen voor Frencken, met de deelvraag erachter en wat je hoopt te weten te komen (<a href="#les-02-vragen-frencken">voorbereiding</a>);</span></li>
+        <li><span>je hebt het werkblad Frencken ingevuld en ingeleverd.</span></li>
       </ul>
       <div class="check-kop">Vóór het bezoek, in de les vóór vertrek (deel A)</div>
       <ul class="check">
-        <li><label><input type="checkbox" data-check="l02-1"><span>je hebt A5 en A6 gelezen;</span></label></li>
-        <li><label><input type="checkbox" data-check="l02-2"><span>je hebt denkvraag 2.3 en 2.1a als voorspelling beantwoord;</span></label></li>
-        <li><label><input type="checkbox" data-check="l02-3"><span>je hebt minstens twee open vragen, met bij elke vraag de deelvraag en wat je hoopt te weten te komen;</span></label></li>
-        <li><label><input type="checkbox" data-check="l02-4"><span>je hebt met je duo een focusonderdeel gekozen en in je logboek opgeschreven waarom (<a href="#les-02-focusonderdeel">opdracht 2, stap 6</a>).</span></label></li>
+        <li><span>je hebt A5 en A6 gelezen;</span></li>
+        <li><span>je hebt denkvraag 2.3 en 2.1a als voorspelling beantwoord;</span></li>
+        <li><span>je hebt minstens twee open vragen, met bij elke vraag de deelvraag en wat je hoopt te weten te komen;</span></li>
+        <li><span>je hebt met je duo een focusonderdeel gekozen en in je logboek opgeschreven waarom (<a href="#les-02-focusonderdeel">opdracht 2, stap 6</a>).</span></li>
       </ul>
       <div class="check-kop">Tijdens het bezoek (deel B)</div>
       <ul class="check">
-        <li><label><input type="checkbox" data-check="l02-5"><span>je kijkkaart heeft bij alle vier de onderdelen van de rondleiding een regel;</span></label></li>
-        <li><label><input type="checkbox" data-check="l02-6"><span>je hebt minstens één vraag zelf gesteld en het antwoord en de functie van wie antwoordde genoteerd.</span></label></li>
+        <li><span>je kijkkaart heeft bij alle vier de onderdelen van de rondleiding een regel;</span></li>
+        <li><span>je hebt minstens één vraag zelf gesteld en het antwoord en de functie van wie antwoordde genoteerd.</span></li>
       </ul>
-      <div class="check-kop">Na het bezoek (deel C), deadline begin les 3 (dinsdag 15 december)</div>
+      <div class="check-kop">Na het bezoek (deel C)</div>
       <ul class="check">
-        <li><label><input type="checkbox" data-check="l02-7"><span>er staat een foto van je kijkkaart in je logboek (les 2, opdracht 3), en je steekwoorden staan als regels in de bewijstabellen van deelvraag 1, 2 en 5, met schetsen of foto's;</span></label></li>
-        <li><label><input type="checkbox" data-check="l02-8"><span>bij elke vraag staat of het antwoord bruikbaar was;</span></label></li>
-        <li><label><input type="checkbox" data-check="l02-9"><span>je hebt denkvraag 2.1b en 2.2 beantwoord en je voorspellingen vergeleken met de voorbeeldantwoorden;</span></label></li>
-        <li><label><input type="checkbox" data-check="l02-10"><span>je drie zinnen over wat je wel en niet aanspreekt staan in je logboek;</span></label></li>
-        <li><label><input type="checkbox" data-check="l02-11"><span>je gok bij deelvraag 1, 2 en 5 is bijgesteld, met datum;</span></label></li>
-        <li><label><input type="checkbox" data-check="l02-12"><span>je exitkaart is op papier ingevuld en ligt klaar om af te geven;</span></label></li>
-        <li><label><input type="checkbox" data-check="l02-14"><span>je neemt je uitwerking en je kijkkaart mee naar les 3.</span></label></li>
+        <li><span>er staat een foto van je kijkkaart in je logboek (les 2, opdracht 3), en je steekwoorden staan als regels in de bewijstabellen van deelvraag 1, 2 en 5, met schetsen of foto's;</span></li>
+        <li><span>bij elke vraag staat of het antwoord bruikbaar was;</span></li>
+        <li><span>je hebt denkvraag 2.1b en 2.2 beantwoord en je voorspellingen vergeleken met de voorbeeldantwoorden;</span></li>
+        <li><span>je drie zinnen over wat je wel en niet aanspreekt staan in je logboek;</span></li>
+        <li><span>je gok bij deelvraag 1, 2 en 5 is bijgesteld, met datum;</span></li>
+        <li><span>je exitkaart is op papier ingevuld en ligt klaar om af te geven;</span></li>
+        <li><span>je bewaart je uitwerking en je kijkkaart.</span></li>
       </ul>
     </div>
   </section>
   <!-- ═══ LES 02 EINDE ═══ -->
+
+  <!-- ═══ LES 03 START ═══ -->
+  <section id="les-03" class="lesblok">
+    <div class="lesblok-kop">
+      <span class="les-nr">LES 3</span>
+      <div class="kop-tekst">
+        <div class="tb-eyebrow">Drone bouwen · HAVO-P Profielproject · havo 4</div>
+        <h2>Doormeten en je eigen motoren onderzoeken</h2>
+      </div>
+    </div>
+    <dl class="tb-grid">
+      <div class="tb-cell"><dt>Datum</dt><dd>Dinsdag 15 december</dd></div>
+      <div class="tb-cell"><dt>Tijd</dt><dd>13:00–16:00</dd></div>
+      <div class="tb-cell"><dt>Plek</dt><dd>Summa Mechatronica</dd></div>
+      <div class="tb-cell breed"><dt>Je werkt</dt><dd>met je duo</dd></div>
+    </dl>
+    <div class="werkbladen"><b>Werkbladen</b><a href="werkbladen/motorspecificatieblad-les03.html">Motorspecificatieblad (A4)</a><a href="werkbladen/meetformulier-les03.html">Meetformulier stuwkracht (A4)</a><a href="werkbladen/veiligheidskaart-meetstation.html">Veiligheidskaart meetstation (A4)</a><a href="werkbladen/afvinklijst-les03.html">Afvinklijst les 3 (A4)</a><a href="werkbladen/betaflight-instructie.html">Betaflight-instructie (A4)</a></div>
+    <p class="no-print logboek-rij"><a class="logboek-knop" href="logboek.html#logboek-les-03">Open je online logboek · les 3</a></p>
+
+    <div class="prose">
+      <h3 class="kop">Waarom deze les?</h3>
+      <p>Vandaag krijgt je duo te horen welke drone jullie bouwen: de <strong>kleine</strong> (5-inch propellers) of de <strong>grote</strong> (7-inch propellers). Daarmee krijg je ook je eigen motoren. Die motoren bepalen bijna alles aan jullie frame: waar de gaten komen, hoe zwaar het mag zijn en hoe groot het moet worden. Dat is <strong>deelvraag 2</strong>: <em>Wat bepalen de motoren van een drone voor het ontwerp van het frame?</em> Vandaag verzamel je daar het meeste bewijs voor.</p>
+      <p>Je meet drie dingen. Eerst je oefenprint en je motor, met een multimeter. Dan de maten van je motor, met een schuifmaat en een weegschaal. En dan hoeveel kracht de motor echt levert, bij een meetstation met een draaiende propeller. Met die meting reken je uit hoe zwaar en hoe groot jullie frame mag worden. Alles komt op het <strong>motorspecificatieblad</strong>. Dat is het startpunt voor het ontwerp van jullie frame.</p>
+
+      <div class="notitie">
+        <b>Nieuwe woorden vandaag</b>
+        <div class="scroll"><table>
+          <thead><tr><th style="width:24%">Woord</th><th>Betekenis</th></tr></thead>
+          <tbody>
+            <tr><td><strong>doorgang</strong></td><td>zijn twee punten verbonden? (de meter piept)</td></tr>
+            <tr><td><strong>OL</strong></td><td>geen verbinding</td></tr>
+            <tr><td><strong>stator</strong></td><td>het vaste deel van de motor, met de koperen wikkelingen</td></tr>
+            <tr><td><strong>KV</strong></td><td>toeren per minuut per volt, zonder propeller</td></tr>
+            <tr><td><strong>hart-op-hartafstand</strong></td><td>van het midden van het ene gat naar het midden van het andere</td></tr>
+            <tr><td><strong>stuwkracht</strong></td><td>hoeveel gram één motor kan optillen</td></tr>
+            <tr><td><strong>rustspanning</strong></td><td>de spanning van de accu als er geen stroom loopt</td></tr>
+            <tr><td><strong>AUW</strong></td><td>wat de hele drone weegt, met accu en al</td></tr>
+            <tr><td><strong>zweefgas</strong></td><td>het gas waarbij de drone stil in de lucht hangt</td></tr>
+            <tr><td><strong>diagonaal</strong></td><td>de afstand van een motoras naar de motoras schuin tegenover</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="lesdoelen">
+        <h3>Na deze les kun je</h3>
+        <ul>
+          <li>met een multimeter doorgang, weerstand en spanning meten, en zo een fout vinden voordat er spanning op de schakeling komt;</li>
+          <li>uitleggen waarom je de stroom van een dronemotor niet met een gewone multimeter meet;</li>
+          <li>de maten, het boorpatroon, het gewicht, de KV en de aansluitingen van jullie motor meten of opzoeken, en vastleggen op een motorspecificatieblad;</li>
+          <li>een stuwkrachtmeting veilig uitvoeren en bij elke gasstand het vermogen (P = U × I) en de gram per watt uitrekenen;</li>
+          <li>uit jullie meting en de propellermaat uitrekenen hoe zwaar en hoe groot jullie frame mag worden, en jullie keuze voor doelgewicht en diagonaal onderbouwen.</li>
+        </ul>
+      </div>
+
+      <h3 class="kop">Programma</h3>
+      <div class="scroll"><table>
+        <thead><tr><th style="width:16%">Tijd</th><th>Wat</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">13:00</td><td>Binnenkomst: exitkaart les 2 afgeven. Theorie: zo werkt een multimeter (opdracht 1)</td></tr>
+          <tr><td class="mono">13:30</td><td>Jullie droneklasse, je tijdslot en je route, veiligheid bij het meetstation, voorspellen (denkvraag 3.4)</td></tr>
+          <tr><td class="mono">13:45</td><td>Werkblok: doormeten, motor onderzoeken, meetstation, rekenen (opdracht 2 t/m 5). Na elke opdracht een regel in je logboek</td></tr>
+          <tr><td class="mono">15:30</td><td>Nabespreking: wat hebben we gemeten? (opdracht 6)</td></tr>
+          <tr><td class="mono">15:40</td><td>Opruimen (10 minuten), daarna je gok bijstellen en de exitkaart (10 minuten) (opdracht 7)</td></tr>
+          <tr><td class="mono">16:00</td><td>Einde</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tussen"><b>Logboek les 2</b> <span><strong>Je logboek van les 2.</strong> Zet je logboek bij binnenkomst open bij les 2 (deel C). Je docent kijkt tijdens het werkblok mee.</span></div>
+    </div>
+
+    <div class="houd-samen">
+    <div class="prose"><h3 class="kop">Opdrachten</h3></div>
+    <!-- Opdracht 1 -->
+    <div class="les" id="les-03-opdracht-1">
+      <div class="les-head"><span class="les-nr">OPDRACHT 1</span><h3>Voorspel en luister: zo werkt een multimeter</h3></div>
+      <div class="les-body">
+        <span class="wanneer">In de les. Theorie door een vakdocent van Summa.</span>
+        <ol>
+          <li><strong>Beantwoord eerst denkvraag 3.1.</strong> Je weet het nog niet, dus gok.</li>
+          <li><strong>Luister naar de uitleg.</strong> Let op drie dingen: <strong>welke stand</strong> van de draaiknop hoort bij welke meting, <strong>in welke gaten</strong> de meetpennen gaan, en <strong>waarom</strong> je vandaag géén stroom meet met de multimeter.</li>
+          <li><strong>Kijk naar de demo van de wattmeter.</strong> Een wattmeter is een meter die tussen de accu en de motorregelaar zit. Hij meet tegelijk spanning, stroom en vermogen, ook bij grote stromen. Die gebruik je straks bij het meetstation. Hoe je hem afleest, staat in <a href="#a7"><strong>A7</strong></a>.</li>
+          <li><strong>Aan het eind van de uitleg</strong> stelt je docent één vraag met vier antwoorden. Iedereen steekt tegelijk 1 tot 4 vingers op. Fout? Dat is precies waarvoor de vraag is: je krijgt het nog een keer voorgedaan voordat je gaat meten.</li>
+          <li><strong>Lees</strong> in <em>Achtergrond &amp; vakkennis</em> sectie <a href="#a7"><strong>A7 De multimeter</strong></a>. Open daarna pas het voorbeeldantwoord.</li>
+        </ol>
+
+        <div class="denkvraag" id="vraag-3-1">
+          <span class="badge"><span class="num">Denkvraag 3.1</span> <span class="dv-tag">vóór de uitleg</span></span>
+          <p>Wat denk jij dat er gebeurt als je de spanning van een drone-accu meet, terwijl de rode meetpen nog in het gat voor stroom (A) zit?</p>
+        </div>
+        <div class="zelf" data-vraag="3.1">
+          <p class="zelf-tip">Schrijf eerst zelf je antwoord in je <a href="logboek.html#lb-dv-3-1">logboek</a>. Kijk daarna pas naar het voorbeeldantwoord.</p>
+          <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
+        </div>
+        <div class="antwoord"><p>Dan maak je kortsluiting op de accu. Om stroom te meten heeft de multimeter in dat gat bijna geen weerstand. Als je de pennen dan op de plus en de min van de accu zet, loopt er via de meter een enorme stroom. In het beste geval springt de zekering in de meter. In het slechtste geval geeft het een vonk, smelten de meetsnoeren of raakt de LiPo-accu beschadigd, met kans op brand. Daarom blijft de rode pen vandaag in het gat voor spanning en weerstand (VΩ). Stroom meet je met de wattmeter.</p></div>
+      </div>
+    </div>
+
+    </div>
+
+    <div class="prose">
+      <h3 class="kop" id="les-03-werkblok">Het werkblok: zo werkt het</h3>
+      <span class="wanneer">13:30–13:45: uitleg. 13:45–15:30: werkblok.</span>
+      <p><strong>1. Jullie droneklasse.</strong> Je docent vertelt welke klasse jullie duo krijgt. Schrijf het meteen bovenaan je motorspecificatieblad.</p>
+      <div class="scroll"><table>
+        <thead><tr><th style="width:16%">Klasse</th><th>Motor</th><th>Propeller</th><th>Stack (motorregelaar + flight controller)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Klein</strong> (5-inch)</td><td>EMAX ECO III 2306, 2400KV</td><td>5-inch, 3 bladen</td><td>GEPRC Taker F405 BLS 50A</td></tr>
+          <tr><td><strong>Groot</strong> (7-inch)</td><td>EMAX ECO III 2807, 1500KV</td><td>Gemfan 7043, 7-inch, 3 bladen</td><td>T-Hobby Velox F7 SE + V70A SE</td></tr>
+        </tbody>
+      </table></div>
+      <p>Binnen een klasse zijn alle motoren hetzelfde. Je krijgt de motorset van jullie drone en die onderzoek je.</p>
+      <p><strong>2. Je tijdslot bij het meetstation.</strong> Er zijn twee meetstations: één voor de kleine klasse en één voor de grote. Elk duo meet daar één keer, ongeveer 12 minuten. Je docent geeft jullie een tijdslot. Schrijf het op je meetformulier.</p>
+      <p><strong>Voorspel nu.</strong> Beantwoord tijdens deze uitleg denkvraag 3.4 (hieronder, 2 minuten). Zo heeft iedereen zijn voorspelling klaar, ook wie als eerste naar het station gaat.</p>
+
+      <div class="denkvraag" id="vraag-3-4">
+        <span class="badge"><span class="num">Denkvraag 3.4</span> <span class="dv-tag">voorspelling, vóór je meting</span></span>
+        <p>Wat denk jij: levert de motor bij 50 % gas de helft van de stuwkracht die hij bij 100 % levert? Meer, minder of precies de helft? Waarom?</p>
+      </div>
+      <div class="zelf" data-vraag="3.4" data-ontgrendel-na="3.4b" data-ontgrendel-tekst="Kan pas na je meting">
+          <p class="zelf-tip">Schrijf eerst zelf je antwoord in je <a href="logboek.html#lb-dv-3-4">logboek</a>. Open het voorbeeldantwoord pas na je meting (denkvraag 3.4b, bij opdracht 4).</p>
+          <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
+        </div>
+      <div class="antwoord"><p>Minder dan de helft. Bij 50 % gas haalt een dronemotor meestal maar 30 tot 40 % van zijn maximale stuwkracht. Dat komt doordat de stuwkracht niet gewoon meegroeit met het gas, maar sneller: ongeveer met het kwadraat van het toerental. Twee keer zo snel draaien geeft ongeveer vier keer zoveel stuwkracht. In mijn meting zie ik ook dat de gram per watt bij laag gas het hoogst is. De motor is bij laag gas dus het zuinigst. Dat is goed nieuws voor een drone die vooral rustig zweeft: die vliegt langer op een accu.</p></div>
+
+      <p><strong>3. De volgorde.</strong> Er zijn niet genoeg multimeters voor iedereen tegelijk. Op het tijdslotbord staat bij jullie duo <strong>route A</strong> (eerst opdracht 2, dan 3) of <strong>route B</strong> (eerst opdracht 3, dan 2). Opdracht 5a kan altijd. Opdracht 5b t/m 5d kan pas als jullie gemeten hebben. Is jullie tijdslot er? Dan laat je alles liggen en ga je naar het station.</p>
+      <div class="scroll"><table>
+        <thead><tr><th style="width:12%">Opdracht</th><th>Wat</th><th style="width:24%">Ongeveer</th></tr></thead>
+        <tbody>
+          <tr><td class="pnr"><a href="#les-03-opdracht-2">2</a></td><td>Doormeten met de multimeter: oefenprint, verdachte print en motor</td><td class="mono">25 min</td></tr>
+          <tr><td class="pnr"><a href="#les-03-opdracht-3">3</a></td><td>Je motor onderzoeken: het motorspecificatieblad</td><td class="mono">30 min</td></tr>
+          <tr><td class="pnr"><a href="#les-03-opdracht-4">4</a></td><td>Stuwkracht meten bij het meetstation (op je tijdslot)</td><td class="mono">12 min + 2 min logboek</td></tr>
+          <tr><td class="pnr"><a href="#les-03-opdracht-5">5</a></td><td>Rekenen: hoe groot en hoe zwaar mag jullie frame zijn?</td><td class="mono">30 min</td></tr>
+        </tbody>
+      </table></div>
+      <p>Na elke opdracht schrijf je meteen één of twee regels in je logboek (2 minuten). Dan hoeft dat niet allemaal aan het eind.</p>
+
+      <p><strong>Vast?</strong> Doe dit op volgorde:</p>
+      <ol class="redenen">
+        <li>Lees de stap nog eens hardop en wijs het getal aan waar het om gaat.</li>
+        <li>Kijk in het voorbeeld: <a href="#a7">A7</a>, <a href="#a8">A8</a> of het <a href="#les-03-rekenvoorbeeld">rekenvoorbeeld bij opdracht 5</a>.</li>
+        <li>Vraag een duo van dezelfde klasse.</li>
+        <li>Zet je naam op het bord bij <strong>hulp</strong> en werk intussen verder aan een andere opdracht.</li>
+      </ol>
+      <div class="tussen"><b>Niet af?</b> <span><strong>Was je oefenprint in les 1 nog niet af?</strong> Dan maak je hem eerst af aan de soldeerplek, met de werkwijze en de duo-check van les 1. Reken op 20–30 minuten. Je duo begint intussen alleen aan opdracht 3. Daarna meet je je eigen print door (opdracht 2) en sluit je aan bij je duo.</span></div>
+    </div>
+
+    <!-- Opdracht 2 -->
+    <div class="les" id="les-03-opdracht-2">
+      <div class="les-head"><span class="les-nr">OPDRACHT 2</span><h3>Doormeten met de multimeter: oefenprint en motor</h3></div>
+      <div class="les-body">
+        <span class="wanneer">In de les, ongeveer 25 minuten. Met je duo, één multimeter.</span>
+        <p>Doormeten is controleren met een meter in plaats van met je ogen. Zo vind je een fout <strong>voordat</strong> er spanning op komt. Dat hoort vanaf nu bij de werkregel: <strong>eerst controleren, dan pas spanning erop.</strong></p>
+
+        <h4>Voor je begint</h4>
+        <ol>
+          <li>Zwarte meetpen in <strong>COM</strong>, rode meetpen in <strong>VΩ</strong>. De rode pen blijft daar de hele les.</li>
+          <li>Zet de draaiknop op <strong>doorgang</strong> (het symbool dat lijkt op geluidsgolfjes). Houd de punten van de pennen tegen elkaar. Piept het? Dan werkt de meter.</li>
+        </ol>
+
+        <h4>Oefenprint (batterij eruit)</h4>
+        <p>Je meet niet je eigen print, maar <strong>de print van je duo-partner</strong>, net als bij de duo-check in les 1. Wie meet, schrijft niet: de eigenaar van de print schrijft de waarden op. Na de print wisselen jullie.</p>
+        <ol start="3">
+          <li><strong>Doorgang.</strong> Zoek op de print twee pads die met een koperspoor verbonden zijn. Zet op elk pad een pen. Het moet piepen. Meet zo drie verbindingen.</li>
+          <li><strong>Bruggen zoeken.</strong> Zoek twee pads die naast elkaar liggen maar <strong>niet</strong> met een spoor verbonden zijn. Piept het? Dan zit er misschien een brug van tin. Twijfel je? Vraag het.</li>
+          <li><strong>Spanning.</strong> Zet de knop op <strong>V⎓</strong> (gelijkspanning). Doe de batterij in de print. Rode pen op de plus, zwarte pen op de min. Schrijf de spanning op. Draai de pennen om: wat verandert er?</li>
+          <li>Batterij er weer uit.</li>
+          <li><strong>Zoek de fout.</strong> Pak een <em>verdachte print</em> uit de bak. In elke verdachte print zit één fout: een brug van tin, een onderbreking of een verkeerde weerstand. Vind hem met de multimeter, zonder batterij. Een weerstand meet je met de knop op <strong>Ω</strong>; vergelijk met de kleurcode (<a href="#a3">A3</a>). Schrijf op: wat mat je, wat had je verwacht, en waar zit de fout? Wissel van rol: wie net de print van de partner mat, schrijft nu.</li>
+        </ol>
+
+        <h4>Jullie motor (een motor heeft drie draden)</h4>
+        <ol start="8">
+          <li>Zet de knop op <strong>Ω</strong>. Houd eerst de pennen tegen elkaar en schrijf op wat de meter dan zegt: dat is de weerstand van de meetsnoeren zelf.</li>
+          <li>Meet de weerstand tussen draad 1 en 2, 2 en 3, en 1 en 3. Goed is: alle drie bijna 0 Ω, en alle drie ongeveer gelijk.</li>
+          <li>Meet tussen elke draad en het metalen huis van de motor. Goed is: <strong>OL</strong> (geen verbinding).</li>
+          <li>Zet de waarden van stap 8 t/m 10 op je <strong>motorspecificatieblad</strong>.</li>
+          <li>Zet de multimeter uit (draaiknop op OFF).</li>
+        </ol>
+
+        <div class="denkvraag" id="vraag-3-2">
+          <span class="badge"><span class="num">Denkvraag 3.2</span> <span class="dv-tag">na stap 10</span></span>
+          <p>Wat zou het betekenen als de multimeter tussen een motordraad en het motorhuis wél piept? Wat zou er gebeuren als je die motor toch op jullie aluminium frame zet en aansluit?</p>
+        </div>
+        <div class="zelf" data-vraag="3.2">
+          <p class="zelf-tip">Schrijf eerst zelf je antwoord in je <a href="logboek.html#lb-dv-3-2">logboek</a>. Kijk daarna pas naar het voorbeeldantwoord.</p>
+          <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
+        </div>
+        <div class="antwoord"><p>Dan is de wikkeling in de motor ergens verbonden met het metalen huis. Bijvoorbeeld omdat de lak op het koperdraad beschadigd is, of omdat een te lange bout in de motor de wikkeling raakt. Aluminium geleidt stroom. Op het frame staat het huis dus in contact met het frame en met de andere motoren. Als je de accu aansluit, kan er stroom lopen waar dat niet hoort: de motor hapert, de motorregelaar (ESC) kan doorbranden, of je krijgt kortsluiting op de accu. Met de multimeter vind je dit in tien seconden, zonder dat er iets kapotgaat. Daarom meten we vóór de accu erop gaat, en daarom moeten de motorboutjes straks precies de goede lengte hebben.</p></div>
+
+        <p><strong>In je logboek (2 minuten):</strong> zet de meetwaarden van je oefenprint achter de deelvraagpagina's. Schrijf bij <strong>deelvraag 4</strong> (<em>Wanneer is een drone veilig om aan te sluiten …</em>) een regel over de fout in de verdachte print: welke fout, hoe vond je hem, en waarom vond je hem vóór er spanning op kwam?</p>
+
+        <h4>Snel klaar? Kies een uitdaging</h4>
+        <ul class="patroon">
+          <li>Pak een tweede verdachte print en zoek de fout zonder hulp van je duo.</li>
+          <li>Meet op je oefenprint de spanning over de weerstand die vóór de LED zit. Reken uit hoeveel stroom er door de LED loopt met <strong>I = U / R</strong>. Een dronemotor trekt bij vol gas ongeveer 40 A. Hoeveel keer zoveel is dat?</li>
+          <li>Help een ander duo dat nog moet doormeten.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Opdracht 3 -->
+    <div class="les" id="les-03-opdracht-3">
+      <div class="les-head"><span class="les-nr">OPDRACHT 3</span><h3>Onderzoek je motor: het motorspecificatieblad</h3></div>
+      <div class="les-body">
+        <span class="wanneer">In de les, ongeveer 30 minuten. Met je duo.</span>
+        <p>Je verzamelt alle gegevens van jullie motor op het <strong>motorspecificatieblad</strong>. Een deel meet je zelf, een deel zoek je op. Zet bij elk gegeven of je het <strong>gemeten</strong> of <strong>opgezocht</strong> hebt, en waar.</p>
+
+        <h4>Opzoeken</h4>
+        <p><strong>KV</strong> betekent: hoeveel toeren per minuut de motor per volt draait, zonder propeller. Een 2400KV-motor draait op 10 volt dus 24.000 toeren per minuut.</p>
+        <ol>
+          <li>Zoek op internet de productpagina van jullie motor. Zoek op de naam op de doos, bijvoorbeeld <em>EMAX ECO III 2306 2400KV</em>. Kijk op minstens twee sites: webwinkels geven soms verschillende waarden. Noteer de sites.</li>
+          <li>Zoek op: de <strong>KV</strong>, de aanbevolen <strong>accu</strong> (hoeveel cellen, bijvoorbeeld 4S) en de aanbevolen <strong>propellermaat</strong>.</li>
+          <li>Ontcijfer de <strong>maatcode</strong> van jullie motor (2306 of 2807): de eerste twee cijfers zijn de diameter van de stator in mm, de laatste twee de hoogte. De stator is het vaste deel binnenin met de koperen wikkelingen. Lees <a href="#a8"><strong>A8</strong></a> als je het niet weet.</li>
+        </ol>
+
+        <h4>Meten (schuifmaat, weegschaal)</h4>
+        <ol start="4">
+          <li><strong>Gewicht.</strong> Weeg alle vier jullie motoren, met draden, op de precisieweegschaal. Schrijf alle vier de waarden op en reken het gemiddelde uit. Zijn ze precies gelijk?</li>
+          <li><strong>Boorpatroon.</strong> Onderop de motor zitten vier schroefgaten. De afstand tussen het <strong>midden</strong> van twee gaten heet de <em>hart-op-hartafstand</em>. Die kun je niet direct meten, want je schuifmaat meet van rand tot rand. Meet daarom de buitenmaat over twee gaten en trek er één gatdiameter van af. Doe dit voor twee paar gaten. Welke draad hebben de gaten (M2, M3)? Kijk op de productpagina of probeer een boutje.</li>
+          <li><strong>Diameter van de motorbel</strong> (het ronde deel dat draait) en de <strong>hoogte</strong> van de motor.</li>
+          <li><strong>As.</strong> De diameter van de as waar de propeller op komt.</li>
+          <li><strong>Schroefdiepte.</strong> Hoe diep kan een boutje in de motor? Meet met het diepte-uiteinde van je schuifmaat. Dit bepaalt straks hoe lang de boutjes in het frame mogen zijn.</li>
+          <li><strong>Middengat.</strong> Zit er onderop een uitstekend deel (de onderkant van de as of een borgclip)? Meet de diameter. Het frame heeft daar een gat nodig.</li>
+          <li><strong>Aansluitingen.</strong> Hoeveel draden, welke kleur, hoe lang (in mm) en hoe dik? Zitten er al stekkers aan of losse draadeinden?</li>
+        </ol>
+
+        <div class="denkvraag" id="vraag-3-3">
+          <span class="badge"><span class="num">Denkvraag 3.3</span> <span class="dv-tag">na het opzoeken</span></span>
+          <p>Waarom zou de kleine motor (2400KV) een kleinere propeller krijgen dan de grote motor (1500KV)? Wat denk jij dat er gebeurt als je de grote 7-inch propeller op de kleine motor zet?</p>
+          <p><em>Denk aan: hoe snel draait elke motor op dezelfde accu (KV × volt)?</em></p>
+        </div>
+        <div class="zelf" data-vraag="3.3">
+          <p class="zelf-tip">Schrijf eerst zelf je antwoord in je <a href="logboek.html#lb-dv-3-3">logboek</a>. Kijk daarna pas naar het voorbeeldantwoord.</p>
+          <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
+        </div>
+        <div class="antwoord"><p>Een motor met een hoge KV wil heel snel draaien, maar heeft per ampère weinig kracht om iets zwaars rond te draaien. Een kleine propeller past daarbij: die moet snel draaien om genoeg lucht weg te duwen. Een grote propeller duwt bij hetzelfde toerental veel meer lucht weg en vraagt daarvoor veel meer vermogen: een propeller die 1,4 keer zo groot is, vraagt ongeveer 4 keer zoveel. De kleine motor kan dat niet leveren. Hij trekt dan veel te veel stroom, wordt binnen seconden heet, en de motorregelaar kan doorbranden. Een motor met een lage KV draait langzamer maar met meer kracht, en past dus bij een grote propeller. Daarom meet de kleine klasse vandaag met 5-inch propellers en de grote klasse met 7-inch.</p></div>
+
+        <p><strong>In je logboek (2 minuten):</strong> het boorpatroon dat je net gemeten hebt, is bewijs voor <strong>deelvraag 2: <em>Wat bepalen de motoren van een drone voor het ontwerp van het frame?</em></strong> De motor wordt met vier boutjes op de arm van het frame geschroefd. De gaten in de arm moeten dus precies op het boorpatroon van jullie motor passen. Ga in je logboek naar deelvraag 2 en zet in de bewijstabel een nieuwe regel (online met de knop <strong>+ regel</strong>):</p>
+        <ul>
+          <li><strong>Bewijs:</strong> het boorpatroon, hart-op-hart en gatmaat.</li>
+          <li><strong>Bron:</strong> eigen meting les 3, en de productpagina.</li>
+          <li><strong>Wat zegt dit over de deelvraag?</strong> Welke gaten de arm daardoor nodig heeft: hoe groot en hoe ver uit elkaar.</li>
+        </ul>
+        <p><em>Voorbeeld met een andere motor:</em> "12 × 12 mm hart-op-hart, M2 · eigen meting les 3 · de arm krijgt vier gaten van 2,2 mm, 12 mm uit elkaar."</p>
+      </div>
+    </div>
+
+    <!-- Opdracht 4 -->
+    <div class="les" id="les-03-opdracht-4">
+      <div class="les-head"><span class="les-nr">OPDRACHT 4</span><h3>Meet de stuwkracht bij het meetstation</h3></div>
+      <div class="les-body">
+        <span class="wanneer">In de les, op jullie tijdslot, ongeveer 12 minuten. Met je duo en de docent bij het station.</span>
+        <p><strong>Stuwkracht</strong> is de kracht waarmee de propeller lucht wegduwt en zo de drone omhoog duwt. We drukken die uit in gram: hoeveel gewicht één motor kan optillen.</p>
+        <p><strong>Zo werkt het meetstation.</strong> De motor staat rechtop op een paal, op een keukenweegschaal. Hij draait zo dat hij de lucht <strong>omhoog</strong> blaast. Daardoor drukt de motor zichzelf naar beneden. De weegschaal laat dan precies zien hoeveel stuwkracht de motor levert. Gas geef je met <strong>Betaflight</strong> op een laptop. Betaflight is het programma waarmee je later ook jullie drone instelt. De wattmeter zit tussen de accu en de motorregelaar en meet de spanning, de stroom en het vermogen. Om alles heen staat een kooi van doorzichtig, onbreekbaar kunststof (polycarbonaat).</p>
+        <div class="callout"><b>Het meetstation is de enige plek in dit project waar een motor draait met een propeller erop.</b> Lees het blok <a href="#les-03-veiligheid"><strong>Veiligheid</strong></a> onderaan deze les vóór je gaat.</div>
+
+        <h4>Vóór je naar het station gaat</h4>
+        <ol>
+          <li>Heb je <a href="#vraag-3-4">denkvraag 3.4</a> nog niet beantwoord? Doe het dan nu, vóór je naar het station gaat. <strong>Open het voorbeeldantwoord pas na je meting.</strong></li>
+          <li>Neem je meetformulier, een pen en een telefoon mee. Lang haar in een staart, geen loshangende koordjes of mouwen.</li>
+          <li>Spreek af wie wat doet. <strong>Leerling A</strong> bedient de schuif in Betaflight. <strong>Leerling B</strong> leest de weegschaal en de wattmeter af en filmt ze samen. Lees vooraf de <a href="werkbladen/betaflight-instructie.html">Betaflight-instructie</a>.</li>
+        </ol>
+
+        <h4>Bij het station (de docent bij het station leidt de meting)</h4>
+        <ol start="4">
+          <li>Bril en gehoorbescherming op. Rond het station staat een lijn met tape op de vloer. <strong>Binnen de lijn staan alleen jullie duo en de docent.</strong> Leerling A zit achter de laptop, aan de rand van de lijn. Leerling B staat naast leerling A en filmt <strong>door de zijwand</strong> van de kooi. Niemand buigt over de kooi: de bovenkant is open.</li>
+          <li>De docent controleert de opstelling en monteert de propeller. Jij raakt de propeller en de motor niet aan.</li>
+          <li>De docent meet de <strong>rustspanning</strong> van de accu: de spanning als er nog geen stroom loopt. Schrijf die op je meetformulier. Zo kun je straks zien hoeveel de spanning zakt als de motor draait.</li>
+          <li>De weegschaal gaat op nul. De docent sluit de accu als laatste aan, via de wattmeter, en zet in Betaflight het vinkje voor de motortest.</li>
+          <li>Op het <strong>startsein</strong> van de docent schuift leerling A het gas in stappen omhoog: <strong>25 % → 50 % → 75 % → 100 %</strong>. Houd elke stand ongeveer 5 seconden vast. <strong>Vol gas (100 %) maximaal 3 seconden.</strong>
+            <p style="margin:.4em 0 0">Iedereen mag <strong>"stop"</strong> roepen: als het geluid verandert, als iets trilt of loszit, of als je twijfelt. Bij "stop" gaat de schuif meteen helemaal omlaag (1000).</p></li>
+          <li>Leerling B leest bij elke stand na 2–3 seconden de stuwkracht (g), de spanning (V) en de stroom (A) af. Het display springt door het trillen: neem de middelste waarde. Twijfel je? Kijk achteraf op je filmpje.</li>
+          <li>Op <strong>stop</strong> gaat de schuif helemaal omlaag. De docent haalt de accu als eerste los. Pas daarna mag iemand de opstelling aanraken.</li>
+          <li>Terug op je plek: reken bij elke stand het vermogen uit (<strong>P = U × I</strong>) en de <strong>gram per watt</strong> (stuwkracht ÷ vermogen). Vul je meetformulier helemaal in.</li>
+        </ol>
+
+        <div class="denkvraag" id="vraag-3-4b">
+          <span class="badge"><span class="num">Denkvraag 3.4b</span> <span class="dv-tag">na je meting</span></span>
+          <p>Klopte je voorspelling bij 3.4? Hoeveel procent van de stuwkracht bij 100 % haalde jullie motor bij 50 % gas? Reken het uit met jullie eigen getallen. Wat betekent dat voor een drone die rustig moet zweven?</p>
+        </div>
+        <div class="zelf" data-vraag="3.4b">
+          <p class="zelf-tip">Schrijf eerst zelf je antwoord in je <a href="logboek.html#lb-dv-3-4b">logboek</a>. Kijk daarna pas naar het voorbeeldantwoord. Daarna kun je ook het voorbeeldantwoord van <a href="#vraag-3-4">denkvraag 3.4</a> openen.</p>
+          <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
+        </div>
+        <div class="antwoord"><p>Ik had gedacht: precies de helft. Maar bij ons was het 470 g bij 50 % en 1320 g bij 100 %. Dat is 470 ÷ 1320 ≈ 36 %, dus veel minder dan de helft. De stuwkracht groeit sneller dan het gas. Voor zweven betekent dat: als de drone zwaar is, moet het gas ver open om hem in de lucht te houden, en dan blijft er weinig over om te sturen. Ook zag ik dat de gram per watt bij laag gas het hoogst was. Een lichte drone zweeft dus bij weinig gas, en dan is de motor het zuinigst.</p></div>
+
+        <p><strong>In je logboek (2 minuten):</strong> zet een foto van jullie filmpje (weegschaal en wattmeter samen in beeld) bij <strong>deelvraag 2</strong>. Maak bij <strong>deelvraag 6</strong> (<em>Hoe werken motor, ESC, flight controller en accu samen …</em>) een kleine schets van het meetstation met pijlen: accu → wattmeter → motorregelaar → motor, en de laptop die het gas geeft. Schrijf bij <strong>deelvraag 4</strong> waarom de docent de accu als laatste aansloot en als eerste losmaakte.</p>
+      </div>
+    </div>
+
+    <!-- Opdracht 5 -->
+    <div class="les" id="les-03-opdracht-5">
+      <div class="les-head"><span class="les-nr">OPDRACHT 5</span><h3>Reken: hoe groot en hoe zwaar mag jullie frame zijn?</h3></div>
+      <div class="les-body">
+        <span class="wanneer">In de les, ongeveer 30 minuten. Met je duo.</span>
+        <p>Gebruik <a href="#a9"><strong>A9</strong></a> in <em>Achtergrond &amp; vakkennis</em>. Alle uitkomsten zet je op het motorspecificatieblad.</p>
+
+        <h4>5a · Hoe groot moet jullie frame minstens zijn? <em>(kan al vóór het meetstation)</em></h4>
+        <p>Op een drone met vier motoren in een X staan de motoren op de hoeken van een vierkant. De propellers van twee motoren naast elkaar mogen elkaar nooit raken. De maat van een frame geef je aan met de <strong>diagonaal</strong>: de afstand van een motoras naar de motoras schuin tegenover.</p>
+        <ol>
+          <li>Reken de propellerdiameter om naar mm: <strong>1 inch = 25,4 mm</strong>. De kleine klasse rekent met 5,1 inch, de grote met 7,0 inch.</li>
+          <li>Reken de minimale diagonaal uit in twee stappen. Eerst: propellerdiameter (uit stap 1) <strong>+ 15 mm</strong> speling. Dat is de kleinste afstand tussen twee motoren naast elkaar. Daarna: die uitkomst <strong>× 1,41</strong> (dat is √2). Dat is de minimale diagonaal. In één formule: <strong>diagonaal ≥ √2 × (propellerdiameter + 15 mm)</strong>. Waar die formule vandaan komt, staat in <a href="#a9">A9</a>.</li>
+          <li><strong>Kies jullie diagonaal</strong> (keuze). Kies een maat die gelijk aan of groter dan het minimum is. Schrijf in één zin waarom jullie die maat kiezen. Denk aan: een kleiner frame is lichter, een groter frame geeft meer ruimte voor de accu en de elektronica in het midden.</li>
+        </ol>
+        <p><strong>Let op:</strong> deze formule geldt alleen voor een X-frame waarbij de vier motoren op de hoeken van een <strong>vierkant</strong> staan. Kiezen jullie een andere vorm, bijvoorbeeld een uitgerekt X-frame of een H-frame? Dan zorg je dat elke twee motoren naast elkaar minstens <strong>propellerdiameter + 15 mm</strong> uit elkaar staan (van motoras tot motoras). Zie <a href="#a9">A9</a>.</p>
+
+        <div class="denkvraag" id="vraag-3-5">
+          <span class="badge"><span class="num">Denkvraag 3.5</span> <span class="dv-tag">na 5a</span></span>
+          <p>Waarom zou je nog 15 mm speling optellen, terwijl de propellers elkaar zonder die speling ook al net niet raken?</p>
+        </div>
+        <div class="zelf" data-vraag="3.5">
+          <p class="zelf-tip">Schrijf eerst zelf je antwoord in je <a href="logboek.html#lb-dv-3-5">logboek</a>. Kijk daarna pas naar het voorbeeldantwoord.</p>
+          <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
+        </div>
+        <div class="antwoord"><p>Omdat niets precies de maat op de tekening is: dat is tolerantie, net als bij Frencken. De gaten in het gelaserde frame wijken een beetje af, de motor zit niet precies in het midden van zijn gaten, en een aluminium arm buigt een beetje als de drone landt of trilt. Ook de propeller buigt bij vol gas. Als twee propellers elkaar raken terwijl de punten met bijna 200 meter per seconde draaien, breken ze en vliegen er stukken weg. Met speling ben je zeker dat het ook goed gaat als alle kleine afwijkingen dezelfde kant op vallen.</p></div>
+
+        <h4>5b · Hoeveel mag de hele drone maximaal wegen? <em>(na het meetstation)</em></h4>
+        <div class="notitie" id="les-03-rekenvoorbeeld">
+          <p><b>Rekenvoorbeeld (verzonnen meting, kleine klasse).</b> Doe 5b t/m 5d eerst met deze getallen na, daarna met die van jullie.</p>
+          <div class="scroll"><table>
+            <thead><tr><th>Gas</th><th>25 %</th><th>50 %</th><th>75 %</th><th>100 %</th></tr></thead>
+            <tbody><tr><td>Stuwkracht 1 motor</td><td>150 g</td><td>455 g</td><td>850 g</td><td>1300 g</td></tr></tbody>
+          </table></div>
+          <ol>
+            <li>Totale stuwkracht: 4 × 1300 = 5200 g. Maximale AUW (2:1): 5200 ÷ 2 = <strong>2600 g</strong>.</li>
+            <li>Vaste onderdelen: ongeveer 370 g. Maximaal frame volgens 2:1: 2600 − 370 = <strong>2230 g</strong>. Dat is heel veel (zie denkvraag 3.6).</li>
+            <li>Doelgewicht 1000 g. Per motor bij zweven: 1000 ÷ 4 = <strong>250 g</strong>. 250 g ligt tussen 150 g (25 %) en 455 g (50 %), ongeveer een derde van de weg. Dus ongeveer een derde van de weg van 25 % naar 50 %: <strong>ongeveer 33 % gas</strong>.</li>
+            <li>33 % is minder dan 45 %: dit doelgewicht is goed. Gewichtsbudget frame: 1000 − 370 = <strong>630 g</strong>.</li>
+          </ol>
+        </div>
+        <div class="tussen"><b>Instructietafel</b> <span>Om 14:50 en om 15:05 doet een begeleider dit rekenvoorbeeld hardop voor (4 minuten). Begin je rond die tijd aan 5b? Schuif aan.</span></div>
+        <p>Het gewicht van de complete drone die vliegt, met accu en al, heet de <strong>AUW</strong> (<em>All-Up Weight</em>: "alles erop en eraan").</p>
+        <ol start="4">
+          <li>Pak de stuwkracht van één motor bij 100 % gas uit je meetformulier. Een drone heeft vier motoren: <strong>totale stuwkracht = 4 × stuwkracht van één motor</strong>.</li>
+          <li>Een drone moet minstens <strong>twee keer zoveel</strong> stuwkracht hebben als hij weegt. Anders komt hij nauwelijks los en kun je hem niet sturen. Dat is de <strong>2:1-regel</strong>. Reken uit: <strong>maximale AUW = totale stuwkracht ÷ 2</strong>.</li>
+        </ol>
+
+        <h4>5c · Wat wegen de vaste onderdelen?</h4>
+        <ol start="6">
+          <li>Reken uit wat alle onderdelen samen wegen die al vastliggen. Weeg wat er op de weegtafel ligt. Wat je niet kunt wegen, neem je uit deze tabel:</li>
+        </ol>
+        <div class="scroll"><table>
+          <thead><tr><th>Onderdeel</th><th style="width:26%">Klein</th><th style="width:26%">Groot</th></tr></thead>
+          <tbody>
+            <tr><td>4 motoren</td><td>jullie meting (opdracht 3)</td><td>jullie meting (opdracht 3)</td></tr>
+            <tr><td>Stack (flight controller + motorregelaar)</td><td>ongeveer 25 g</td><td>ongeveer 26 g</td></tr>
+            <tr><td>Accu (4S, 1300 mAh)</td><td>ongeveer 157 g</td><td>ongeveer 157 g</td></tr>
+            <tr><td>4 propellers</td><td>ongeveer 15 g</td><td>ongeveer 40 g</td></tr>
+            <tr><td>Ontvanger met antenne</td><td>ongeveer 2 g</td><td>ongeveer 2 g</td></tr>
+            <tr><td>Draden, accustekker, boutjes, accubandje</td><td>ongeveer 35 g</td><td>ongeveer 40 g</td></tr>
+          </tbody>
+        </table></div>
+        <ol start="7">
+          <li><strong>Maximaal framegewicht volgens de 2:1-regel = maximale AUW − vaste onderdelen.</strong> Schrijf de uitkomst op. Valt hij je op?</li>
+        </ol>
+
+        <div class="denkvraag" id="vraag-3-6">
+          <span class="badge"><span class="num">Denkvraag 3.6</span> <span class="dv-tag">na stap 7</span></span>
+          <p>Kijk naar jullie uitkomst bij stap 7. Een gewone 5-inch racedrone weegt in totaal 600 tot 800 g. Zou jij het frame zo zwaar maken als de 2:1-regel toestaat? Pak jullie meetformulier erbij: bij welk gas zou jullie drone dan zweven, en wat betekent dat?</p>
+        </div>
+        <div class="zelf" data-vraag="3.6">
+          <p class="zelf-tip">Schrijf eerst zelf je antwoord in je <a href="logboek.html#lb-dv-3-6">logboek</a>. Kijk daarna pas naar het voorbeeldantwoord.</p>
+          <button class="toon-btn" type="button">Toon voorbeeldantwoord</button>
+        </div>
+        <div class="antwoord"><p>Nee. De 2:1-regel is een ondergrens: zwaarder dan dat en de drone vliegt bijna niet. Maar bij precies 2:1 moet elke motor de helft van zijn maximum leveren om te blijven hangen. Uit onze meting blijkt dat dat pas bij ongeveer 65 tot 75 % gas is. Dan heb je weinig over om te sturen of op te trekken. Bovendien trekken de motoren dan heel veel stroom, dus de accu is na ongeveer een minuut leeg en wordt heet. Hobbydrones zitten op 3:1 tot 8:1. Een lichter frame betekent: rustiger zweven, meer reserve om te sturen, en langer vliegen. Het gewicht dat je echt wilt, bepaal je dus met de accu en het zweefgas, niet met de 2:1-regel.</p></div>
+
+        <h4>5d · Kies jullie doelgewicht (keuze)</h4>
+        <ol start="8">
+          <li><strong>Kies een doelgewicht (AUW)</strong> voor jullie drone. Een goede drone zweeft bij ongeveer <strong>35 tot 45 % gas</strong>. Controleer jullie keuze zo:
+            <ul>
+              <li>stuwkracht per motor bij zweven = <strong>doelgewicht ÷ 4</strong>;</li>
+              <li>zoek in jullie meetformulier bij welk gas één motor ongeveer zoveel stuwkracht levert. Ligt het tussen twee meetpunten? Schat het ertussen;</li>
+              <li>ligt dat gas onder de 45 %? Dan is jullie doelgewicht goed. Ligt het hoger? Kies een lichter doelgewicht en reken opnieuw. (Onder de 35 % mag ook: dan heb je extra reserve. Zwaarder maken hoeft niet, want lichter is langer vliegen.)</li>
+            </ul>
+            <p style="margin:.4em 0 0">Richtwaarde: de kleine drone ongeveer <strong>1000 g of minder</strong>, de grote ongeveer <strong>1200 g of minder</strong>.</p></li>
+          <li><strong>Gewichtsbudget voor het frame = doelgewicht − vaste onderdelen.</strong> Dit budget is voor alles wat jullie zelf maken: het frame, de busjes, het onderstel en de boutjes.</li>
+          <li>Schrijf op het motorspecificatieblad in twee of drie zinnen waarom jullie dit doelgewicht kozen. Gebruik getallen uit jullie meting.</li>
+        </ol>
+
+        <p><strong>In je logboek (2 minuten):</strong> zet jullie maximale stuwkracht, maximale AUW, doelgewicht en gewichtsbudget als regel bij <strong>deelvraag 2</strong>. Zet de minimale diagonaal als regel bij <strong>deelvraag 2</strong> en bij <strong>deelvraag 3</strong> (<em>Waar moeten de motoren … zitten?</em>): hoe ver moeten de motoren uit elkaar, en waarom?</p>
+
+        <h4>Snel klaar? Kies een uitdaging</h4>
+        <ul class="patroon">
+          <li><b>Vliegtijd.</b> Lees in jullie meetformulier af hoeveel stroom één motor trekt bij het zweefgas uit stap 8. Keer 4 is de stroom van de hele drone. Reken de vliegtijd uit met de formule in <a href="#a9">A9</a>. Hoeveel minuten win je als jullie frame 100 g lichter wordt?</li>
+          <li><b>Grafiek.</b> Zet jullie meting in een grafiek: gas (%) horizontaal, stuwkracht (g) verticaal. Is het een rechte lijn?</li>
+          <li><b>Vergelijk.</b> Zoek een duo van de andere klasse. Welke motor levert de meeste gram per watt? Waar denk je dat dat door komt?</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Opdracht 6 -->
+    <div class="les" id="les-03-opdracht-6">
+      <div class="les-head"><span class="les-nr">OPDRACHT 6</span><h3>Nabespreking: wat hebben we gemeten?</h3></div>
+      <div class="les-body">
+        <span class="wanneer">In de les, 10 minuten, met de hele groep.</span>
+        <p>Je docent zet de maximale stuwkracht van elk duo op het bord, per klasse.</p>
+        <ol>
+          <li>Binnen een klasse zijn alle motoren hetzelfde. Toch verschillen de metingen. Bespreek met je duo: waar kan dat door komen?</li>
+          <li>Bij welke gasstand haalden de meeste duo's de meeste gram per watt?</li>
+          <li>Vergelijk je antwoord op <a href="#vraag-3-4b">denkvraag 3.4b</a> met de metingen op het bord. Haalde iedereen bij 50 % gas minder dan de helft?</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Opdracht 7 -->
+    <div class="les" id="les-03-opdracht-7">
+      <div class="les-head"><span class="les-nr">OPDRACHT 7</span><h3>Opruimen, gok bijstellen en exitkaart</h3></div>
+      <div class="les-body">
+        <span class="wanneer">Eerst 10 minuten opruimen, dan 10 minuten logboek en exitkaart.</span>
+        <ol>
+          <li>Multimeter uit, meetpennen eruit. Motoren terug in de doos, met jullie naam erop. Schuifmaat terug.</li>
+          <li><strong>Lever het motorspecificatieblad in</strong>, één per duo, met het meetformulier erbij.</li>
+          <li>Controleer je logboek en stel je gok bij. Zie <strong>Logboekopdracht</strong> hieronder.</li>
+          <li><strong>Exitkaart (2 minuten).</strong> Beantwoord deze drie vragen kort op de exitkaart die je van je docent krijgt. Geef hem af voordat je weggaat.
+            <div class="exitkaart" id="les-03-exitkaart">
+              <span class="sj-lbl">Exitkaart les 3 · 2 minuten</span>
+              <ol>
+                <li>Een drone weegt 1200 g. Hoeveel stuwkracht moet elke motor leveren om te zweven? En hoeveel stuwkracht moet elke motor bij vol gas minstens kunnen leveren volgens de 2:1-regel?</li>
+                <li>Welke maat van jullie motor is het belangrijkst voor het frame, en waarom?</li>
+                <li>Hoe zeker ben je dat je met jullie motorspecificatieblad eisen voor het frame kunt opstellen? Kies 1 (helemaal niet zeker) tot 4 (heel zeker).</li>
+              </ol>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h3 class="kop" id="les-03-logboekopdracht">Logboekopdracht</h3>
+      <p>Je logboekregels schrijf je tijdens het werk, aan het eind van elke opdracht (<strong>In je logboek</strong>). Schrijf elk punt als regel in de bewijstabel (Bewijs · Bron · Wat zegt dit over de deelvraag?). Bron is steeds: les 3, plus wat je deed (meting, productpagina, meetstation).</p>
+      <div class="houd-samen">
+      <p><strong>Controleer of deze regels er staan:</strong></p>
+      <div class="scroll"><table>
+        <thead><tr><th style="width:14%">Na</th><th>Wat</th><th style="width:26%">Bij welke deelvraag</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#les-03-opdracht-2">Opdracht 2</a></td><td>De fout in de verdachte print en hoe je hem vond vóór er spanning op kwam (meetwaarden oefenprint achter de deelvraagpagina's)</td><td><strong>4 (Wanneer)</strong></td></tr>
+          <tr><td><a href="#les-03-opdracht-3">Opdracht 3</a></td><td>Het boorpatroon (hart-op-hart, met gatmaat) en wat het betekent voor de gaten in het frame</td><td><strong>2 (Wat)</strong></td></tr>
+          <tr><td><a href="#les-03-opdracht-4">Opdracht 4</a></td><td>Foto van weegschaal en wattmeter samen · schets van het meetstation met pijlen · waarom de accu als laatste aan en als eerste los gaat</td><td><strong>2 (Wat)</strong>, <strong>6 (Hoe)</strong>, <strong>4 (Wanneer)</strong></td></tr>
+          <tr><td><a href="#les-03-opdracht-5">Opdracht 5</a></td><td>Maximale stuwkracht, maximale AUW, doelgewicht, gewichtsbudget, minimale diagonaal</td><td><strong>2 (Wat)</strong> en <strong>3 (Waar)</strong></td></tr>
+        </tbody>
+      </table></div>
+      </div>
+      <div class="tussen"><b>Gok bijstellen</b> <span><strong>Stel je gok bij.</strong> Kijk naar je gok bij deelvraag 2 en 4. Klopt hij nog? Zet er de datum bij, streep door wat niet klopt en schrijf je nieuwe antwoord eronder (bij <em>Mijn antwoord nu</em>).</span></div>
+
+      <div class="box veiligheid" id="les-03-veiligheid">
+        <h3>Veiligheid</h3>
+        <div class="werkregel">Werkregel voor het hele project: <span>eerst controleren, dan pas spanning erop.</span> Vanaf vandaag hoort bij controleren ook doormeten met de multimeter.</div>
+        <p><strong>Motortest: nooit met propellers erop. Enige uitzondering: het meetstation in deze les.</strong> Daar zit de motor vast in de opstelling, is de kooi dicht, monteert alleen de docent de propeller en geeft alleen de docent het startsein. Overal anders, ook bij de motortest van jullie eigen drone later, gaan de propellers eraf. In Betaflight moet je aanvinken dat de propellers eraf zijn. <strong>Bij het station doet alleen de docent dat</strong>, omdat het station voor een draaiende propeller gebouwd is. Bij jullie eigen drone vink je het alleen aan als de propellers er echt af zijn.</p>
+        <div class="scroll"><table>
+          <thead><tr><th style="width:38%">Gevaar</th><th>Wat je doet</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Propeller breekt of vliegt los.</strong> De punten draaien met bijna 200 meter per seconde. Stukken vliegen weg in het vlak waarin de propeller draait</td><td>Kooi dicht. <strong>Alleen het duo dat meet en de docent staan binnen de tapelijn.</strong> Ben je niet aan de beurt, dan kom je niet bij het station: kijken doe je later op het filmpje van een ander duo. Niemand buigt over de open bovenkant van de kooi. Bril op binnen de lijn.</td></tr>
+            <tr><td><strong>Haar of kleding in de propeller</strong></td><td>Lang haar vast. Geen loshangende mouwen, sjaals of koordjes. Handen nooit in de kooi zolang de accu is aangesloten.</td></tr>
+            <tr><td><strong>Per ongeluk vol gas</strong></td><td>Schuif in kleine stappen omhoog, alleen op aanwijzing van de docent. Iedereen mag "stop" roepen. Bij "stop" meteen helemaal omlaag (1000).</td></tr>
+            <tr><td><strong>Hete motor</strong></td><td>Vol gas maximaal 3 seconden. Raak de motor na de meting niet aan.</td></tr>
+            <tr><td><strong>Lawaai</strong></td><td>Gehoorbescherming op binnen de tapelijn.</td></tr>
+            <tr><td><strong>Kortsluiting op de accu.</strong> Een LiPo-accu kan bij kortsluiting gaan branden</td><td>De docent sluit de accu aan en haalt hem los. Losse accu's liggen in de LiPo-zak, nooit op metaal of tussen gereedschap. Accu bol, warm of beschadigd? Niet gebruiken en melden.</td></tr>
+            <tr><td><strong>Multimeter in de verkeerde stand</strong></td><td>De rode pen blijft vandaag in <strong>VΩ</strong>. Je meet geen stroom met de multimeter. Meet weerstand en doorgang alleen als er geen spanning op staat (batterij eruit).</td></tr>
+            <tr><td><strong>Solderen</strong> (alleen wie de oefenprint afmaakt)</td><td>Dezelfde regels als in les 1: afzuiging aan, bril op, bout in de houder, handen wassen.</td></tr>
+            <tr><td><strong>Werkplaats Summa</strong></td><td>De werkplaatsregels van Summa gelden altijd <span class="open">[door Summa aan te leveren]</span>.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <h3 class="kop" id="les-03-klaar-wanneer">Klaar wanneer</h3>
+      <p class="no-print naar-lb">Afvinken doe je in je <a href="logboek.html#logboek-les-03">logboek</a>.</p>
+      <div class="houd-samen">
+      <div class="check-kop">Binnenkomst</div>
+      <ul class="check">
+        <li><span>je exitkaart van les 2 is afgegeven en je logboek stond open bij les 2;</span></li>
+        <li><span>je oefenprint is af, gecheckt en werkt (alleen als hij in les 1 niet af was).</span></li>
+      </ul>
+      </div>
+      <div class="houd-samen">
+      <div class="check-kop">Opdracht 2 · Doormeten</div>
+      <ul class="check">
+        <li><span>je hebt de print van je partner doorgemeten en de fout in een verdachte print gevonden; de regel staat in je logboek;</span></li>
+        <li><span>jullie motor is doorgemeten en de waarden staan op het motorspecificatieblad; denkvraag 3.1 en 3.2 zijn beantwoord.</span></li>
+      </ul>
+      </div>
+      <div class="houd-samen">
+      <div class="check-kop">Opdracht 3 · Motor onderzoeken</div>
+      <ul class="check">
+        <li><span>het motorspecificatieblad deel A is helemaal ingevuld, met bij elk gegeven gemeten of opgezocht; denkvraag 3.3 is beantwoord.</span></li>
+      </ul>
+      </div>
+      <div class="houd-samen">
+      <div class="check-kop">Opdracht 4 · Meetstation</div>
+      <ul class="check">
+        <li><span>jullie meetformulier is compleet, met vermogen en gram per watt; denkvraag 3.4 en 3.4b zijn beantwoord.</span></li>
+      </ul>
+      </div>
+      <div class="houd-samen">
+      <div class="check-kop">Opdracht 5 · Rekenen</div>
+      <ul class="check">
+        <li><span>deel C van het motorspecificatieblad is ingevuld: diagonaal, maximale AUW, doelgewicht met onderbouwing en gewichtsbudget; denkvraag 3.5 en 3.6 zijn beantwoord.</span></li>
+      </ul>
+      </div>
+      <div class="houd-samen">
+      <div class="check-kop">Afsluiten</div>
+      <ul class="check">
+        <li><span>de vier logboekregels staan erin en je gok bij deelvraag 2 en 4 is bijgesteld, met datum;</span></li>
+        <li><span>het motorspecificatieblad en het meetformulier zijn ingeleverd, je werkplek is opgeruimd en je exitkaart is afgegeven.</span></li>
+      </ul>
+      </div>
+    </div>
+  </section>
+  <!-- ═══ LES 03 EINDE ═══ -->
 
   <!-- ═══ NIEUWE LES HIERBOVEN TOEVOEGEN ═══ -->
 
@@ -1395,6 +1870,9 @@
         <tr><td class="pnr"><a href="#a4">A4</a></td><td>Van oefenprint naar drone</td><td>Les 1, vooruitblik op les 7</td></tr>
         <tr><td class="pnr"><a href="#a5">A5</a></td><td>Wat doet een precisie-maakbedrijf?</td><td>Les 2 (lezen vóór het bezoek)</td></tr>
         <tr><td class="pnr"><a href="#a6">A6</a></td><td>Tolerantie: hoe precies is precies genoeg?</td><td>Les 2 (lezen vóór het bezoek; ook les 4, 5)</td></tr>
+        <tr><td class="pnr"><a href="#a7">A7</a></td><td>De multimeter en de wattmeter: doorgang, weerstand, spanning en stroom meten</td><td>Les 3 (ook les 7)</td></tr>
+        <tr><td class="pnr"><a href="#a8">A8</a></td><td>Je motor lezen: maatcode, KV en boorpatroon</td><td>Les 3 (ook les 4)</td></tr>
+        <tr><td class="pnr"><a href="#a9">A9</a></td><td>Stuwkracht, vlieggewicht en framegrootte</td><td>Les 3 (ook les 4)</td></tr>
         <!-- ═══ NIEUWE INDEXREGEL HIERBOVEN TOEVOEGEN ═══ -->
       </tbody>
     </table></div>
@@ -1564,6 +2042,200 @@
   </section>
   <!-- ─── A6 EINDE ─── -->
 
+  <!-- ─── A7 START ─── -->
+  <section id="a7">
+    <div class="prose">
+      <div class="houd-samen" style="margin-bottom:.8em">
+      <div class="sec-head wrap"><h2>A7 · De multimeter en de wattmeter</h2><div class="rule"></div><div class="code">Hoort bij: les 3, 7</div></div>
+      <p><em>Hoort bij: les 3. Je gebruikt dit weer in les 7, als je de elektronica van de drone doormeet.</em></p>
+      <p>Een multimeter is drie meters in één: hij meet <strong>spanning</strong> (volt, V), <strong>weerstand</strong> (ohm, Ω) en <strong>stroom</strong> (ampère, A). Met de draaiknop kies je wat je meet. De zwarte pen zit altijd in <strong>COM</strong>. De rode pen zit in <strong>VΩ</strong> voor spanning en weerstand.</p>
+      </div>
+      <figure class="figuur" style="break-inside:avoid;page-break-inside:avoid">
+        <svg viewBox="0 0 640 500" role="img" aria-label="Tekening van een digitale multimeter met scherm, draaiknop, drie gaten en twee meetpennen" style="max-width:520px;margin:0 auto">
+          <!-- behuizing -->
+          <rect x="70" y="30" width="220" height="370" rx="22" fill="#e3b23c" stroke="#22262b" stroke-width="2"/>
+          <rect x="84" y="44" width="192" height="342" rx="12" fill="#2d3238"/>
+          <!-- scherm -->
+          <rect x="100" y="62" width="160" height="72" rx="4" fill="#c8d0bd" stroke="#1b1f23" stroke-width="2"/>
+          <text x="226" y="112" text-anchor="end" font-family="'Space Mono',monospace" font-size="38" font-weight="700" fill="#1b1f23">0.27</text>
+          <text x="232" y="112" font-family="'Space Mono',monospace" font-size="20" fill="#1b1f23">Ω</text>
+          <!-- draaiknop met standen -->
+          <g fill="#f3f1ea"><circle cx="127.4" cy="279.2" r="3"/><circle cx="134.1" cy="227.9" r="3"/><circle cx="180" cy="204" r="3"/><circle cx="225.9" cy="227.9" r="3"/><circle cx="232.6" cy="279.2" r="3" fill="#ff7a6b"/></g>
+          <g font-family="'Space Mono',monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#f3f1ea">
+            <text x="103" y="292">OFF</text><text x="112" y="211">V⎓</text><text x="180" y="186">Ω</text><text x="258" y="292" fill="#ff7a6b">A</text>
+          </g>
+          <circle cx="238" cy="208" r="3" fill="#f3f1ea"/>
+          <path d="M243 202 a8 8 0 0 1 0 12 M248 198 a13 13 0 0 1 0 20" fill="none" stroke="#f3f1ea" stroke-width="2"/>
+          <circle cx="180" cy="260" r="46" fill="#1b1f23" stroke="#5a6068" stroke-width="2"/>
+          <circle cx="180" cy="260" r="36" fill="#3a4047"/>
+          <line x1="180" y1="260" x2="180" y2="224" stroke="#f3f1ea" stroke-width="6" stroke-linecap="round"/>
+          <!-- gaten -->
+          <circle cx="115" cy="350" r="11" fill="#111" stroke="#ff7a6b" stroke-width="3"/>
+          <circle cx="180" cy="350" r="11" fill="#111" stroke="#9aa1a8" stroke-width="3"/>
+          <circle cx="245" cy="350" r="11" fill="#111" stroke="#ff7a6b" stroke-width="3"/>
+          <g font-family="'Space Mono',monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#f3f1ea">
+            <text x="115" y="378">10A</text><text x="180" y="378">COM</text><text x="245" y="378">VΩ</text>
+          </g>
+          <!-- snoeren en meetpennen -->
+          <path d="M245 350 C250 430 300 437 360 437" fill="none" stroke="#c43b2e" stroke-width="5"/>
+          <path d="M180 350 C185 470 300 473 360 473" fill="none" stroke="#1b1f23" stroke-width="5"/>
+          <circle cx="245" cy="350" r="6" fill="#c43b2e"/><circle cx="180" cy="350" r="6" fill="#1b1f23" stroke="#9aa1a8"/>
+          <rect x="360" y="430" width="90" height="14" rx="5" fill="#c43b2e"/><line x1="450" y1="437" x2="492" y2="437" stroke="#9aa1a8" stroke-width="3" stroke-linecap="round"/>
+          <rect x="360" y="466" width="90" height="14" rx="5" fill="#1b1f23"/><line x1="450" y1="473" x2="492" y2="473" stroke="#9aa1a8" stroke-width="3" stroke-linecap="round"/>
+          <!-- aanwijzers -->
+          <g stroke="#767e87" stroke-width="1.5" stroke-dasharray="4 3" fill="none">
+            <line x1="262" y1="98" x2="330" y2="98"/><line x1="228" y1="250" x2="330" y2="250"/>
+            <line x1="266" y1="290" x2="330" y2="318"/><line x1="258" y1="350" x2="330" y2="365"/>
+          </g>
+          <g font-family="'Space Mono',monospace" font-size="15" fill="#22262b">
+            <text x="338" y="94" font-weight="700">SCHERM</text>
+            <text x="338" y="114">getal + eenheid (V of Ω)</text>
+            <text x="338" y="132">OL = geen verbinding</text>
+            <text x="338" y="234" font-weight="700">DRAAIKNOP</text>
+            <text x="338" y="254">kies wat je meet:</text>
+            <text x="338" y="272">V⎓ spanning, Ω weerstand</text>
+            <text x="338" y="290">•))) doorgang (piep)</text>
+            <text x="338" y="322" font-weight="700" fill="#c43b2e">A = STROOM</text>
+            <text x="338" y="340" fill="#c43b2e">vandaag niet gebruiken</text>
+            <text x="338" y="370" font-weight="700">GATEN</text>
+            <text x="338" y="388">zwarte pen → COM</text>
+            <text x="338" y="406">rode pen → VΩ (nooit 10A)</text>
+            <text x="502" y="458" font-weight="700" fill="#767e87">MEETPENNEN</text>
+          </g>
+        </svg>
+        <figcaption><span><b>Figuur A7</b> · Een digitale multimeter</span><span>Zwarte pen in COM · rode pen in VΩ</span></figcaption>
+      </figure>
+      <div class="scroll"><table>
+        <thead><tr><th style="width:24%">Wat je meet</th><th style="width:16%">Stand</th><th>Hoe</th><th style="width:28%">Wat je ziet</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Doorgang</strong>: zijn twee punten verbonden?</td><td>symbool met geluidsgolfjes</td><td>Spanning eraf. Een pen op elk punt</td><td>Piep = verbonden. Geen piep = niet verbonden</td></tr>
+          <tr><td><strong>Weerstand</strong></td><td>Ω</td><td>Spanning eraf. Een pen aan elke kant</td><td>Een getal in Ω. <strong>OL</strong> betekent: zo groot dat de meter het niet kan meten, dus geen verbinding</td></tr>
+          <tr><td><strong>Spanning</strong> (gelijkspanning, zoals een batterij of accu)</td><td>V⎓</td><td>Spanning erop. Rode pen op de plus, zwarte op de min. De meter staat <em>naast</em> (parallel aan) wat je meet</td><td>Een getal in V. Een minteken betekent: pennen andersom</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Waarom meet je weerstand en doorgang alleen zonder spanning?</strong> De meter stuurt zelf een klein stroompje door de schakeling om te meten. Staat er ook spanning op, dan klopt de meting niet en kan de meter kapotgaan.</p>
+      <p><strong>Waarom meet je de stroom van een dronemotor niet met de multimeter?</strong> Om stroom te meten moet de stroom <em>door</em> de meter lopen: je moet de stroomkring openmaken en de meter ertussen zetten (in serie). Een gewone multimeter kan dat tot ongeveer <strong>10 A</strong>, en vaak maar een paar seconden. Een dronemotor trekt bij vol gas <strong>20 tot 40 A</strong>. De zekering in de meter springt dan, of de snoeren worden heet. Daarom gebruik je een <strong>wattmeter</strong>: die zit met dikke stekkers tussen de accu en de motorregelaar en is gemaakt voor grote stromen.</p>
+      <p><strong>De bekendste multimeterfout.</strong> In het gat voor stroom (A) heeft de meter bijna geen weerstand. Meet je daarmee spanning, dan maak je kortsluiting. Bij een LiPo-accu kan dat een vonk of brand geven. Daarom: na elke stroommeting de rode pen meteen terug in VΩ. In dit project meet je met de multimeter alleen spanning, weerstand en doorgang.</p>
+      <p><strong>De wattmeter aflezen.</strong> Bij het meetstation zit een wattmeter tussen de accu en de motorregelaar. Alle stroom naar de motor loopt erdoorheen: de wattmeter staat <em>in serie</em>. Hij gaat aan zodra de docent de accu aansluit. Jij hoeft niets in te stellen: geen draaiknop en geen meetpennen. Je kijkt alleen.</p>
+      <figure class="figuur" style="break-inside:avoid;page-break-inside:avoid">
+        <svg viewBox="0 0 640 400" role="img" aria-label="Tekening van het scherm van een wattmeter met spanning, stroom, vermogen en verbruik, en waar de wattmeter zit: tussen accu en motorregelaar" style="max-width:520px;margin:0 auto">
+          <!-- wattmeter -->
+          <rect x="60" y="20" width="240" height="232" rx="14" fill="#2d3238" stroke="#22262b" stroke-width="2"/>
+          <rect x="80" y="40" width="200" height="192" rx="4" fill="#10151a" stroke="#5a6068" stroke-width="2"/>
+          <g font-family="'Space Mono',monospace" font-weight="700" text-anchor="end">
+            <text x="226" y="90" font-size="34" fill="#f3d27a">16.2</text><text x="266" y="90" font-size="20" fill="#f3d27a">V</text>
+            <text x="226" y="135" font-size="34" fill="#8fd18f">2.20</text><text x="266" y="135" font-size="20" fill="#8fd18f">A</text>
+            <text x="226" y="180" font-size="34" fill="#8fc4e6">35.6</text><text x="266" y="180" font-size="20" fill="#8fc4e6">W</text>
+            <text x="226" y="218" font-size="22" fill="#b9b1a1">12</text><text x="266" y="218" font-size="15" fill="#b9b1a1">mAh</text>
+          </g>
+          <!-- aanwijzers -->
+          <g stroke="#767e87" stroke-width="1.5" stroke-dasharray="4 3" fill="none">
+            <line x1="282" y1="80" x2="330" y2="80"/><line x1="282" y1="125" x2="330" y2="125"/>
+            <line x1="282" y1="170" x2="330" y2="170"/><line x1="282" y1="212" x2="330" y2="212"/>
+          </g>
+          <g font-family="'Space Mono',monospace" font-size="15" fill="#22262b">
+            <text x="338" y="76" font-weight="700">V = SPANNING U</text><text x="338" y="94">kolom Spanning</text>
+            <text x="338" y="121" font-weight="700">A = STROOM I</text><text x="338" y="139">kolom Stroom</text>
+            <text x="338" y="166" font-weight="700">W = VERMOGEN P</text><text x="338" y="184">= U × I, ter controle</text>
+            <text x="338" y="208" font-weight="700" fill="#767e87">mAh = VERBRUIKT</text><text x="338" y="226" fill="#767e87">niet nodig</text>
+          </g>
+          <!-- waar hij zit: in serie -->
+          <g font-family="'Space Mono',monospace" font-size="13" font-weight="700" text-anchor="middle">
+            <rect x="20" y="300" width="100" height="46" rx="4" fill="#fff" stroke="#22262b" stroke-width="2"/><text x="70" y="328">ACCU 4S</text>
+            <rect x="180" y="300" width="120" height="46" rx="4" fill="#2d3238" stroke="#22262b" stroke-width="2"/><text x="240" y="328" fill="#f3f1ea">WATTMETER</text>
+            <rect x="360" y="300" width="140" height="46" rx="4" fill="#fff" stroke="#22262b" stroke-width="2"/><text x="430" y="320">MOTOR-</text><text x="430" y="336">REGELAAR</text>
+            <circle cx="575" cy="323" r="26" fill="#fff" stroke="#22262b" stroke-width="2"/><text x="575" y="328">MOTOR</text>
+          </g>
+          <g stroke="#c43b2e" stroke-width="4" fill="none"><line x1="120" y1="316" x2="180" y2="316"/><line x1="300" y1="316" x2="360" y2="316"/></g>
+          <g stroke="#22262b" stroke-width="4" fill="none"><line x1="120" y1="330" x2="180" y2="330"/><line x1="300" y1="330" x2="360" y2="330"/></g>
+          <g stroke="#22262b" stroke-width="2" fill="none"><line x1="500" y1="314" x2="549" y2="314"/><line x1="500" y1="323" x2="549" y2="323"/><line x1="500" y1="332" x2="549" y2="332"/></g>
+          <text x="320" y="380" text-anchor="middle" font-family="'Space Mono',monospace" font-size="14" fill="#767e87">alle stroom naar de motor loopt door de wattmeter (in serie)</text>
+        </svg>
+        <figcaption><span><b>Figuur A7b</b> · Het scherm van de wattmeter</span><span>Schematisch · jullie wattmeter kan er anders uitzien</span></figcaption>
+      </figure>
+      <div class="scroll"><table>
+        <thead><tr><th style="width:18%">Op het scherm</th><th>Wat het betekent</th><th style="width:34%">Op je meetformulier</th></tr></thead>
+        <tbody>
+          <tr><td><strong>V</strong></td><td>De spanning U van de accu, op dit moment</td><td>Kolom <strong>Spanning U</strong></td></tr>
+          <tr><td><strong>A</strong></td><td>De stroom I die naar de motor loopt</td><td>Kolom <strong>Stroom I</strong></td></tr>
+          <tr><td><strong>W</strong></td><td>Het vermogen P = U × I</td><td>Reken je zelf uit. Dit getal is je controle</td></tr>
+          <tr><td><strong>mAh</strong></td><td>Hoeveel lading er al uit de accu is gegaan</td><td>Niet nodig</td></tr>
+        </tbody>
+      </table></div>
+      <p>Lees af als het gas 2–3 seconden op dezelfde stand staat. Het scherm springt door het trillen: neem de middelste waarde, of kijk later op je filmpje. Let op: de spanning zakt als de motor harder draait (zie hieronder). Schrijf daarom bij elke gasstand de spanning van díe stand op.</p>
+      <p><strong>Spanning onder belasting.</strong> Een volle 4S-accu is in rust 16,8 V. Bij vol gas zakt hij naar ongeveer 14,5 V. Dat komt doordat de accu zelf ook een kleine weerstand heeft: hoe meer stroom, hoe meer spanning er in de accu "verloren" gaat (U = I × R). Daarom schrijf je bij het meetstation de spanning bij elke gasstand op, en niet één keer.</p>
+      <p><strong>Een motor doormeten.</strong> Een dronemotor heeft drie draden, met daartussen koperen wikkelingen. Tussen elk paar draden meet je bijna 0 Ω (de meter toont 0,2–0,4 Ω; dat is vooral de weerstand van de meetsnoeren zelf). Zijn de drie waarden ongeveer gelijk, dan zijn de wikkelingen heel. Tussen een draad en het metalen huis hoort <strong>OL</strong> te staan. Staat daar een getal of piept het, dan raakt de wikkeling het huis: niet gebruiken.</p>
+    </div>
+  </section>
+  <!-- ─── A7 EINDE ─── -->
+
+  <!-- ─── A8 START ─── -->
+  <section id="a8">
+    <div class="prose">
+      <div class="houd-samen" style="margin-bottom:.8em">
+      <div class="sec-head wrap"><h2>A8 · Je motor lezen: maatcode, KV en boorpatroon</h2><div class="rule"></div><div class="code">Hoort bij: les 3, 4</div></div>
+      <p><em>Hoort bij: les 3. Je gebruikt dit weer in les 4, als je de eisen voor het frame opstelt.</em></p>
+      <p><strong>De maatcode.</strong> Dronemotoren hebben een code van vier cijfers, zoals <strong>2306</strong> of <strong>2807</strong>. De eerste twee cijfers zijn de diameter van de <strong>stator</strong> in mm, de laatste twee de hoogte. De stator is het vaste deel binnenin, met de koperen wikkelingen. Daaromheen draait de <strong>motorbel</strong> met magneten. Een grotere stator kan meer kracht leveren, maar is zwaarder.</p>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th style="width:18%">Code</th><th>Stator</th><th style="width:34%">Klasse</th></tr></thead>
+        <tbody>
+          <tr><td><strong>2306</strong></td><td>23 mm breed, 6 mm hoog</td><td>Klein (5-inch)</td></tr>
+          <tr><td><strong>2807</strong></td><td>28 mm breed, 7 mm hoog</td><td>Groot (7-inch)</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>KV.</strong> KV zegt hoeveel toeren per minuut de motor per volt draait, zonder propeller. Een 2400KV-motor op een volle 4S-accu (16,8 V) draait onbelast ongeveer 2400 × 16,8 ≈ 40.000 toeren per minuut. Met een propeller erop is het minder.</p>
+      <ul class="patroon">
+        <li><b>Hoge KV</b> (zoals 2400): draait snel, met minder kracht per ampère → past bij een <strong>kleine</strong> propeller.</li>
+        <li><b>Lage KV</b> (zoals 1500): draait langzamer, met meer kracht per ampère → past bij een <strong>grote</strong> propeller.</li>
+      </ul>
+      <p>Een te grote propeller op een motor met een hoge KV is gevaarlijk: een propeller die 1,4 keer zo groot is, vraagt bij hetzelfde toerental ongeveer 4 keer zoveel vermogen. De motor trekt dan veel te veel stroom en de motor of de motorregelaar brandt door.</p>
+      <p><strong>De propellercode.</strong> Een propeller als <strong>7043</strong> is 7,0 inch in diameter en heeft een spoed van 4,3 inch: zo ver zou hij in één omwenteling vooruit "schroeven". Een 5-inch propeller als 51433 is 5,1 inch met een spoed van 4,33 inch, en 3 bladen.</p>
+      <p><strong>Het boorpatroon.</strong> Onderop de motor zitten vier schroefgaten in een vierkant. Het boorpatroon is de <strong>hart-op-hartafstand</strong>: van het midden van het ene gat naar het midden van het andere. Een schuifmaat meet van rand tot rand, dus:</p>
+      <div class="werkregel">hart-op-hart = <span>buitenmaat over twee gaten − één gatdiameter</span></div>
+      <p><em>Voorbeeld:</em> je meet over twee gaten 22,0 mm buitenmaat, en elk gat is 3,0 mm. Dan is de hart-op-hartafstand 22,0 − 3,0 = 19,0 mm.</p>
+      <p>In het frame komen de gaten iets groter dan de bout, zodat de bout erdoor past: voor een M3-bout een gat van ongeveer 3,2–3,4 mm. Dat is tolerantie (<a href="#a6">A6</a>).</p>
+      <p><strong>Boutlengte.</strong> Een boutje in de motor mag maar een paar millimeter diep. Is de bout te lang, dan raakt hij de wikkeling: kortsluiting. Daarom meet je de schroefdiepte. Voor het frame geldt straks:</p>
+      <div class="werkregel">boutlengte = <span>dikte van het frame + schroefdiepte (niet meer)</span></div>
+    </div>
+  </section>
+  <!-- ─── A8 EINDE ─── -->
+
+  <!-- ─── A9 START ─── -->
+  <section id="a9">
+    <div class="prose">
+      <div class="houd-samen" style="margin-bottom:.8em">
+      <div class="sec-head wrap"><h2>A9 · Stuwkracht, vlieggewicht en framegrootte</h2><div class="rule"></div><div class="code">Hoort bij: les 3, 4</div></div>
+      <p><em>Hoort bij: les 3. Je gebruikt dit weer in les 4, voor de eisenlijst van het frame.</em></p>
+      <p><strong>Stuwkracht</strong> is de kracht waarmee een propeller lucht wegduwt, en de drone dus omhoog duwt. Bij drones druk je die uit in <strong>gram</strong>: hoeveel gewicht één motor kan optillen.</p>
+      </div>
+      <p><strong>Waarom blaast de motor op het meetstation de lucht omhoog?</strong> Als de motor lucht omhoog blaast, duwt de lucht de motor naar beneden. De weegschaal wordt dan zwaarder belast, en het extra gewicht is precies de stuwkracht. Zou de motor de lucht naar beneden blazen, zoals op de drone, dan trekt hij de opstelling omhoog en blaast hij op de weegschaal. Dan meet je fout.</p>
+      <h3>Vermogen en zuinigheid</h3>
+      <ul class="patroon">
+        <li>Vermogen: <b>P = U × I</b> (watt = volt × ampère).</li>
+        <li>Zuinigheid: <b>gram per watt = stuwkracht ÷ vermogen</b>. Hoe meer gram per watt, hoe zuiniger de motor.</li>
+      </ul>
+      <p><strong>Stuwkracht groeit sneller dan het gas.</strong> Twee keer zo snel draaien geeft ongeveer vier keer zoveel stuwkracht. Bij 50 % gas haalt een motor daarom maar 30 tot 40 % van zijn maximale stuwkracht. En bij laag gas is de motor het zuinigst.</p>
+      <p><strong>AUW</strong> (<em>All-Up Weight</em>) is het gewicht van de complete drone die vliegt: frame, motoren, elektronica, propellers en accu.</p>
+      <p><strong>De 2:1-regel is een ondergrens.</strong> Een drone moet minstens twee keer zoveel stuwkracht hebben als hij weegt:</p>
+      <div class="werkregel">maximale AUW = <span>(4 × stuwkracht van één motor bij vol gas) ÷ 2</span></div>
+      <p><em>Voorbeeld:</em> één motor levert bij vol gas 1000 g. Totaal: 4 × 1000 = 4000 g. Maximale AUW: 4000 ÷ 2 = 2000 g. Wegen de vaste onderdelen samen 400 g, dan mag het frame volgens de 2:1-regel 2000 − 400 = 1600 g wegen.</p>
+      <p>Bij precies 2:1 zweeft de drone pas bij ongeveer 65 tot 75 % gas. Er blijft weinig over om te sturen, en de accu is heel snel leeg. Hobbydrones zitten op 3:1 tot 8:1. Een goede drone zweeft bij ongeveer <strong>35 tot 45 % gas</strong>. Het gewicht dat je echt wilt, kies je dus lager.</p>
+      <p><strong>Zweefgas vinden in je meting.</strong> Om te zweven moet elke motor een kwart van het gewicht dragen:</p>
+      <div class="werkregel">stuwkracht per motor bij zweven = <span>AUW ÷ 4</span></div>
+      <p>Zoek in je meetformulier bij welk gas één motor zoveel stuwkracht levert. Ligt het tussen twee meetpunten, schat het dan ertussen.</p>
+      <p><strong>Vliegtijd.</strong> Je trekt een LiPo-accu nooit helemaal leeg, daarom reken je met 80 %:</p>
+      <div class="werkregel">vliegtijd (minuten) = <span>0,8 × capaciteit (Ah) ÷ stroom bij zweven (A) × 60</span></div>
+      <p>De accu is 1300 mAh = 1,3 Ah. De stroom bij zweven is de stroom van één motor bij het zweefgas, keer 4. <em>Voorbeeld:</em> bij 20 A zweefstroom is de vliegtijd 0,8 × 1,3 ÷ 20 × 60 ≈ 3 minuten. Lichter frame → minder zweefstroom → langer vliegen.</p>
+      <p><strong>Framegrootte uit de propellermaat.</strong> Bij een X-frame staan de vier motoren op de hoeken van een vierkant. De maat van het frame is de <strong>diagonaal</strong>: van motoras tot motoras schuin tegenover. Twee motoren naast elkaar staan op de zijde van het vierkant. Met de stelling van Pythagoras is die zijde = diagonaal ÷ √2. De propellers raken elkaar niet als die zijde groter is dan de propellerdiameter, plus wat speling. Dus:</p>
+      <div class="werkregel">diagonaal ≥ <span>√2 × (propellerdiameter + speling)</span> · propellerdiameter in mm (1 inch = 25,4 mm) · speling 15 mm</div>
+      <p><em>Voorbeeld met een 6-inch propeller:</em> 6 × 25,4 = 152 mm. Diagonaal ≥ 1,41 × (152 + 15) = 1,41 × 167 ≈ 236 mm.</p>
+      <p><strong>Alleen bij een vierkant.</strong> Deze formule geldt alleen als de vier motoren op de hoeken van een vierkant staan. Bij een uitgerekt X-frame of een H-frame zijn de afstanden tussen motoren naast elkaar niet gelijk, en zegt de diagonaal niet genoeg. Dan geldt: de <strong>kortste</strong> afstand tussen twee motoren naast elkaar ≥ propellerdiameter + 15 mm. Die afstand meet je in je tekening, van motoras tot motoras.</p>
+      <p>Een tweede eis voor de grootte: de propellers moeten ook vrij blijven van de accu en de elektronica in het midden van het frame (minstens 10 mm ruimte). Daar kijk je naar als je het frame tekent.</p>
+    </div>
+  </section>
+  <!-- ─── A9 EINDE ─── -->
+
   <!-- ═══ NIEUWE ACHTERGRONDSECTIE HIERBOVEN TOEVOEGEN ═══ -->
 
   <!-- ════════════════════════════════════════════════════════════════
@@ -1722,25 +2394,22 @@
       <h4>D. Logboek gestart <em>(sluit aan op "Klaar wanneer" van les 1)</em></h4>
 
       <div class="scroll"><table class="vink">
-      <thead><tr><th>In de les</th><th>☐</th></tr></thead><tbody>
+      <thead><tr><th>Les 1</th><th>☐</th></tr></thead><tbody>
       <tr><td>Bij alle zes deelvragen staat mijn eerste gok, met datum</td><td>☐</td></tr>
       <tr><td>Foto van mijn beste en mijn slechtste soldeerverbinding, met uitleg: wat maakt mijn beste soldeerverbinding goed, welke fout uit A2 zie ik bij mijn slechtste, en wat was de oorzaak?</td><td>☐</td></tr>
       <tr><td>Mijn drie zinnen over het solderen (dit ging goed · dit was lastig · volgende keer)</td><td>☐</td></tr>
       <tr><td>Werkplek opgeruimd, bout uit</td><td>☐</td></tr>
       <tr><td>Exitkaart ingevuld en afgegeven (telt niet mee voor je cijfer)</td><td>☐</td></tr>
-      <tr class="tussenkop"><td>Thuis, vóór les 2</td><td></td></tr>
       <tr><td>Rondleiding uitgewerkt bij deelvraag 1: drie beroepen of opleidingen (wat doen die mensen, en wat moeten ze daarvoor kunnen?), twee machines of technieken, twee werkplaatsregels en wat me aansprak. Elk punt als eigen regel: Bewijs · Bron · Wat zegt dit</td><td>☐</td></tr>
       <tr><td>Denkvraag 1.2 beantwoord</td><td>☐</td></tr>
-      <tr><td>Minstens twee vragen voor Frencken, met de deelvraag erachter (opdracht 6)</td><td>☐</td></tr>
-      <tr><td><strong>Thuisdeel van les 2 gedaan (deel A, ongeveer 25 minuten):</strong> werkblad Frencken ingevuld en ingeleverd. <em>De rest van deel A doe je in les 2, vóór vertrek: zie lijst A bij les 2.</em></td><td>☐</td></tr>
-      </tbody></table></div>
+</tbody></table></div>
 
       <h4>Levert bewijs voor</h4>
 
       <ul class="patroon">
         <li>A, B → <b>2a Vakmanschap — soldeerwerk</b> · LD 5 (alleen als oefening: zo leer je wat er in les 7 aan de drone wordt beoordeeld; de oefenprint zelf telt niet mee voor je cijfer).</li>
         <li>C → <b>2a Soldeerwerk</b> en <b>3 Werkende drone</b> · LD 6 en LD 7: de werkregel "eerst controleren, dan pas spanning erop" komt terug bij de doormeting in les 7 en de bench test in les 8.</li>
-        <li>D → <b>4 Logboek</b> · LD 9: moment 1 (eerste gok bij alle zes) en het begin van moment 2 (deelvraag 1). De beroepen uit de rondleiding en de drie zinnen zijn ook het eerste bewijs voor <b>LD 1</b>, dat in <b>5 Presentatie</b> wordt beoordeeld. Deel A van les 2 (werkblad thuis, de rest in de les vóór vertrek) bereidt moment 2 voor: je voorspellingen stel je na het bezoek bij (deel C van les 2).</li>
+        <li>D → <b>4 Logboek</b> · LD 9: moment 1 (eerste gok bij alle zes) en het begin van moment 2 (deelvraag 1). De beroepen uit de rondleiding en de drie zinnen zijn ook het eerste bewijs voor <b>LD 1</b>, dat in <b>5 Presentatie</b> wordt beoordeeld.</li>
       </ul>
     </div>
     <!-- ─── FORMATIEF LES 01 EINDE ─── -->
@@ -1749,12 +2418,13 @@
     <div class="formatief" id="formatief-les-02">
       <div class="les-head key"><span class="les-nr">LES 2</span><h3>Formatief — les 2 · Excursie Frencken</h3></div>
 
-      <h4>A. Kijkkaart en vragen <em>(deel A en B; sluit aan op "Klaar wanneer" van les 2. Het werkblad (thuis) heb je bij lijst D van les 1 al afgevinkt; de rest van deel A doe je in de les, vóór vertrek.)</em></h4>
+      <h4>A. Kijkkaart en vragen <em>(voorbereiding, deel A en deel B; sluit aan op "Klaar wanneer" van les 2)</em></h4>
 
       <div class="scroll"><table class="vink">
-      <thead><tr><th>Vóór het bezoek</th><th>☐</th></tr></thead><tbody>
-      <tr><td><em>Thuis:</em> werkblad Frencken ingevuld en ingeleverd</td><td>☐</td></tr>
-      <tr><td><em>In de les, vóór vertrek:</em> A5 en A6 gelezen</td><td>☐</td></tr>
+      <thead><tr><th>Voorbereiding</th><th>☐</th></tr></thead><tbody>
+      <tr><td>Werkblad Frencken ingevuld en ingeleverd</td><td>☐</td></tr>
+      <tr class="tussenkop"><td>Vóór het bezoek, in de les</td><td></td></tr>
+      <tr><td>A5 en A6 gelezen</td><td>☐</td></tr>
       <tr><td>Denkvraag 2.3 en 2.1a beantwoord als voorspelling (voorbeeldantwoord nog dicht)</td><td>☐</td></tr>
       <tr><td>Minstens twee <strong>open</strong> vragen voor Frencken (wie, wat, waarom, hoe, wanneer): minstens één over de mensen (opleiding, werk) en één over de techniek (hoe maken of meten ze iets)</td><td>☐</td></tr>
       <tr><td>Achter elke vraag: bij welke deelvraag hij hoort en wat ik hoop te weten te komen</td><td>☐</td></tr>
@@ -1773,7 +2443,7 @@
       <tr><td class="m1">Je kunt er ja of nee op zeggen, of hij hoort bij geen enkele deelvraag.</td><td class="m2">Open vraag (wie, wat, waarom, hoe, wanneer), hoort bij een deelvraag, antwoord en functie zijn genoteerd.</td><td class="m3">Zoals Goed, en je schreef op of het antwoord bruikbaar was en hoe je de vraag de volgende keer beter zou stellen.</td></tr>
       </tbody></table></div>
 
-      <h4>C. Uitwerken en gok bijstellen <em>(deel C, deadline begin les 3, dinsdag 15 december)</em></h4>
+      <h4>C. Uitwerken en gok bijstellen <em>(deel C, na het bezoek)</em></h4>
 
       <div class="scroll"><table class="vink">
       <thead><tr><th>Na het bezoek</th><th>☐</th></tr></thead><tbody>
@@ -1783,7 +2453,7 @@
       <tr><td>Denkvraag 2.1b en 2.2 beantwoord, voorspellingen vergeleken met de voorbeeldantwoorden</td><td>☐</td></tr>
       <tr><td>Mijn drie zinnen: dit sprak me aan · dit spreekt me minder aan · past dit bij mij?</td><td>☐</td></tr>
       <tr><td>Gok bijgesteld bij deelvraag 1, 2 en 5: datum erbij, doorgestreept wat niet klopt, nieuw antwoord bij <em>Mijn antwoord nu</em></td><td>☐</td></tr>
-      <tr><td>Exitkaart ingevuld, klaar om af te geven aan het begin van les 3 (telt niet mee voor je cijfer)</td><td>☐</td></tr>
+      <tr><td>Exitkaart ingevuld en afgegeven (telt niet mee voor je cijfer)</td><td>☐</td></tr>
       </tbody></table></div>
 
       <h4>Levert bewijs voor</h4>
@@ -1808,76 +2478,38 @@
 
 </div></div>
 
-<div id="print-antwoorden" aria-hidden="true"></div>
 
 <script>
-/* Werkt voor elk blok dat later wordt toegevoegd: alles via event delegation.
-   - textarea[data-vraag]   eigen antwoord, per vraag bewaard in localStorage
-                            (sleutels NIET hernummeren: dan raken leerlingen hun antwoord kwijt)
-   - .toon-btn              staat uit tot er minstens MIN tekens eigen tekst staan
-   - data-ontgrendel-na="2.1b" op een textarea: knop gaat pas aan als ook die vraag is ingevuld
-     (tekst op de knop: data-ontgrendel-tekst, standaard "Kan pas na denkvraag …")
-   - .print-antwoorden      drukt alleen de vragen + eigen antwoorden van die les af
-   - input[data-check]      (Klaar wanneer) per vinkje bewaard                                  */
+/* Denkvragen: het antwoord schrijft de leerling in het logboek (logboek.html, zelfde localStorage-sleutels).
+   - .zelf[data-vraag]   "Toon voorbeeldantwoord" gaat pas aan als dat antwoord in het logboek minstens MIN tekens heeft
+                         (sleutels NIET hernummeren: dan raken leerlingen hun antwoord kwijt)
+   - data-ontgrendel-na="2.1b" op .zelf: ook die vraag moet in het logboek beantwoord zijn
+     (tekst op de knop: data-ontgrendel-tekst, standaard "Kan pas na denkvraag …")                          */
 (function(){
   var KEY = 'drone-bouwen:', MIN = 60;
-  function get(k){ try{ return localStorage.getItem(KEY + k); }catch(e){ return null; } }
-  function set(k, v){ try{ localStorage.setItem(KEY + k, v); }catch(e){} }
-  function lengte(ta){ return ta ? ta.value.trim().length : 0; }
-  function vak(id){ return document.querySelector('textarea[data-vraag="' + id + '"]'); }
-
+  function lengte(id){
+    try{ var v = localStorage.getItem(KEY + 'vraag-' + id); return v ? v.trim().length : 0; }catch(e){ return 0; }
+  }
   function bijwerken(zelf){
-    var ta = zelf.querySelector('textarea[data-vraag]'), btn = zelf.querySelector('.toon-btn');
-    if(!ta || !btn) return;
+    var btn = zelf.querySelector('.toon-btn'); if(!btn) return;
     var ans = zelf.nextElementSibling, open = ans && ans.classList.contains('open');
-    var nog = MIN - lengte(ta), na = ta.dataset.ontgrendelNa;
+    var nog = MIN - lengte(zelf.dataset.vraag), na = zelf.dataset.ontgrendelNa;
     if(nog > 0){
       btn.disabled = true;
-      btn.textContent = 'Schrijf eerst je eigen antwoord (nog ' + nog + ' tekens)';
-    } else if(na && lengte(vak(na)) < MIN){
+      btn.textContent = 'Schrijf eerst je antwoord in je logboek (nog ' + nog + ' tekens)';
+    } else if(na && lengte(na) < MIN){
       btn.disabled = true;
-      btn.textContent = ta.dataset.ontgrendelTekst || ('Kan pas na denkvraag ' + na);
+      btn.textContent = zelf.dataset.ontgrendelTekst || ('Kan pas na denkvraag ' + na);
     } else {
       btn.disabled = false;
       btn.textContent = open ? 'Verberg voorbeeldantwoord' : 'Toon voorbeeldantwoord';
     }
     if(btn.disabled && open){ ans.classList.remove('open'); }
   }
-  function alles(){ document.querySelectorAll('.zelf').forEach(bijwerken); }
-
-  // Opgeslagen antwoorden en vinkjes terugzetten
-  document.querySelectorAll('textarea[data-vraag]').forEach(function(ta){
-    var v = get('vraag-' + ta.dataset.vraag); if(v) ta.value = v;
-  });
-  document.querySelectorAll('input[data-check]').forEach(function(cb){
-    cb.checked = get('check-' + cb.dataset.check) === '1';
-  });
+  function alles(){ document.querySelectorAll('.zelf[data-vraag]').forEach(bijwerken); }
   alles();
 
-  function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-  function afdrukken(sectie){
-    var titel = sectie.querySelector('.lesblok-kop h2'), nr = sectie.querySelector('.lesblok-kop .les-nr');
-    var h = '<div class="pa-kop"><div class="tb-eyebrow">Drone bouwen · HAVO-P Profielproject · havo 4</div>'
-          + '<h1>' + esc(nr ? nr.textContent : '') + ' · Mijn antwoorden</h1><p>' + esc(titel ? titel.textContent : '') + '</p>'
-          + '<p class="pa-naam">Naam: ______________________ &nbsp; Datum: ____________</p></div>';
-    sectie.querySelectorAll('.zelf').forEach(function(zelf){
-      var dv = zelf.previousElementSibling, ta = zelf.querySelector('textarea[data-vraag]');
-      if(!ta) return;
-      var vraag = dv && dv.querySelector('p') ? dv.querySelector('p').textContent : '';
-      var tekst = ta.value.trim();
-      h += '<div class="pa-vraag"><b>Denkvraag ' + esc(ta.dataset.vraag) + '</b><p class="pa-v">' + esc(vraag) + '</p>'
-         + (tekst ? '<p class="pa-a">' + esc(tekst) + '</p>' : '<p class="pa-leeg">(nog niet ingevuld)</p>') + '</div>';
-    });
-    var box = document.getElementById('print-antwoorden');
-    box.innerHTML = h;
-    document.body.classList.add('pa-modus');
-    window.print();
-  }
-  window.addEventListener('afterprint', function(){ document.body.classList.remove('pa-modus'); });
-
   document.addEventListener('click', function(e){
-    var pa = e.target.closest('.print-antwoorden');
-    if(pa){ afdrukken(pa.closest('section')); return; }
     var btn = e.target.closest('.toon-btn'); if(!btn || btn.disabled) return;
     var ans = btn.closest('.zelf').nextElementSibling;
     if(ans && ans.classList.contains('antwoord')){
@@ -1885,22 +2517,10 @@
       btn.textContent = open ? 'Verberg voorbeeldantwoord' : 'Toon voorbeeldantwoord';
     }
   });
-  document.addEventListener('input', function(e){
-    var ta = e.target;
-    if(ta.matches && ta.matches('textarea[data-vraag]')){ set('vraag-' + ta.dataset.vraag, ta.value); alles(); }
-  });
-  /* antwoord of vinkje gewijzigd in het online logboek (ander tabblad): hier bijwerken */
-  window.addEventListener('storage', function(e){
-    if(!e.key || e.key.indexOf(KEY) !== 0) return;
-    var k = e.key.slice(KEY.length);
-    document.querySelectorAll('textarea[data-vraag]').forEach(function(ta){ if('vraag-' + ta.dataset.vraag === k) ta.value = e.newValue || ''; });
-    document.querySelectorAll('input[data-check]').forEach(function(cb){ if('check-' + cb.dataset.check === k) cb.checked = e.newValue === '1'; });
-    alles();
-  });
-  document.addEventListener('change', function(e){
-    var cb = e.target;
-    if(cb.matches && cb.matches('input[data-check]')) set('check-' + cb.dataset.check, cb.checked ? '1' : '0');
-  });
+  /* antwoord geschreven in het logboek (ander tabblad) of terug naar deze pagina: knoppen bijwerken */
+  window.addEventListener('storage', function(e){ if(!e.key || e.key.indexOf(KEY) === 0) alles(); });
+  window.addEventListener('pageshow', alles);
+  window.addEventListener('focus', alles);
 })();
 </script>
 

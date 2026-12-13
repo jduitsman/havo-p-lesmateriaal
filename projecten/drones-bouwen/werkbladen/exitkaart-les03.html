@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exitkaart les 3 — Drone bouwen · HAVO-P</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @page{size:A4 portrait;margin:0;}
+  :root{--w:210mm;--h:297mm;--m:0mm;}
+
+  :root{--board:#b9b1a1;--sheet:#fbfaf7;--ink:#22262b;--steel:#767e87;--blue:#1e5f8c;--red:#c43b2e;--amber:#b07a12;--line:#d7d3ca;--grid:rgba(30,95,140,.07);--regel:#bdb7ab;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--board);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Archivo',system-ui,sans-serif;font-weight:700;margin:0;line-height:1.1;}
+  p{margin:0 0 2mm;}
+  .blad{width:var(--w);min-height:var(--h);margin:8mm auto;background:#fff;padding:var(--m);box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative;display:flex;flex-direction:column;}
+  .kop{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:3mm;}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:6.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);}
+  .kop h1{font-size:15pt;text-transform:uppercase;letter-spacing:-.01em;}
+  .tag{font-family:'Space Mono',monospace;font-weight:700;font-size:6.5pt;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--blue);padding:1mm 2mm;white-space:nowrap;}
+  .tag.rood{background:var(--red);}
+  .velden{display:grid;gap:0;border:1px solid var(--line);border-top:none;margin:-3mm 0 3mm;}
+  .velden div{padding:1.2mm 2mm;border-right:1px solid var(--line);min-height:9mm;}
+  .velden div:last-child{border-right:none;}
+  .velden dt,.lbl{font-family:'Space Mono',monospace;font-size:5.8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);display:block;}
+  .instr{font-size:8.5pt;line-height:1.35;margin-bottom:2.5mm;}
+  table{border-collapse:collapse;width:100%;}
+  th{background:var(--ink);color:#fff;font-family:'Archivo',sans-serif;font-weight:600;font-size:6.5pt;letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:1.4mm 1.8mm;}
+  td{border:1px solid var(--line);vertical-align:top;padding:1.4mm 1.8mm;font-size:8pt;line-height:1.3;}
+  td.onderdeel{background:#f4f2ec;}
+  td.onderdeel b{font-family:'Archivo',sans-serif;font-size:8.5pt;display:block;margin-bottom:.8mm;}
+  td.onderdeel i{color:#3c434a;font-size:7.4pt;}
+  .vak{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid var(--blue);vertical-align:-0.6mm;background:#fff;}
+  td.c{text-align:center;vertical-align:middle;}
+  .regels{background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--r) - .25mm),var(--regel) calc(var(--r) - .25mm),var(--regel) var(--r));}
+  .sec{font-family:'Archivo',sans-serif;font-weight:700;font-size:8.5pt;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);margin:3mm 0 1.5mm;}
+  .sec.rood{color:var(--red);}
+  .werkregel{background:var(--ink);color:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:7.5pt;padding:1.8mm 3mm;margin:2mm 0;}
+  .werkregel span{color:#8fc4e6;}
+  .knip{border-top:1.5px dashed var(--steel);margin:4mm 0 0;padding-top:3mm;position:relative;}
+  .knip::before{content:"✂ knip af en lever in";position:absolute;top:-2.3mm;left:4mm;background:#fff;padding:0 2mm;font-family:'Space Mono',monospace;font-size:6pt;color:var(--steel);letter-spacing:.08em;}
+  .exit{border:1.5px solid var(--red);padding:2.5mm 3mm;}
+  .exit h2{font-size:9.5pt;text-transform:uppercase;color:var(--red);margin-bottom:1.5mm;}
+  .exit ol{margin:0;padding-left:4.5mm;font-size:8.2pt;line-height:1.3;}
+  .exit li{margin-bottom:1.2mm;}
+  .schaal{display:flex;gap:2mm;margin-top:1mm;font-family:'Space Mono',monospace;font-size:7pt;align-items:center;}
+  .schaal span.b{display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border:1.2px solid var(--ink);}
+  .voet{margin-top:auto;padding-top:2mm;display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:5.8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);}
+  .knoppen{position:fixed;right:14px;top:14px;display:flex;gap:8px;z-index:9;}
+  .knoppen button{font-family:'Archivo',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;border:none;padding:11px 16px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);}
+  .knoppen button:hover{background:var(--blue);}
+  [contenteditable]{outline:none;}
+  [contenteditable]:focus{background-color:rgba(30,95,140,.05);}
+  @media print{
+    body{background:#fff;}
+    .blad{margin:0;box-shadow:none;width:auto;min-height:calc(var(--h) - 2*var(--m) - 1.5mm);padding:0;break-after:page;}
+    .blad:last-child{break-after:auto;}
+    .knoppen{display:none!important;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    [contenteditable]:focus{background:none;}
+  }
+
+  /* vier exitkaarten van een kwart A4 op één A4; knippen langs de stippellijnen */
+  .blad.vier{height:296mm;min-height:0;padding:0;display:grid;grid-template-columns:105mm 105mm;grid-template-rows:148mm 148mm;overflow:hidden;}
+  .kaart{padding:7mm 7mm 5mm;display:flex;flex-direction:column;border-color:var(--steel);border-style:dashed;border-width:0;}
+  .kaart:nth-child(1){border-right-width:1px;border-bottom-width:1px;}
+  .kaart:nth-child(2){border-bottom-width:1px;}
+  .kaart:nth-child(3){border-right-width:1px;}
+  .kaart .exit{flex:1;display:flex;flex-direction:column;padding:3mm 3.5mm;}
+  .kaart .eyebrow{font-size:6.6pt;margin-bottom:1mm;}
+  .exit h2{font-size:13pt;margin-bottom:.6mm;}
+  .exit .sub{font-family:'Space Mono',monospace;font-size:7pt;color:var(--steel);letter-spacing:.04em;margin-bottom:2.2mm;}
+  .exit .naam{font-size:10pt;margin-bottom:3.4mm;display:flex;gap:1.5mm;align-items:flex-end;}
+  .exit .naam span{flex:1;border-bottom:1px solid var(--ink);height:5mm;}
+  .exit ol{font-size:9.8pt;line-height:1.3;padding-left:5mm;}
+  .exit li{margin-bottom:4mm;}
+  .lijnen i{display:block;height:6.5mm;border-bottom:1px solid var(--regel);}
+  .antw{display:grid;grid-template-columns:auto 20mm auto;gap:2mm 1.6mm;align-items:end;font-size:9.4pt;margin-top:2.4mm;}
+  .antw .in{border-bottom:1px solid var(--ink);height:6mm;}
+  .exit .schaal{font-size:7.4pt;gap:1.8mm;margin-top:2.4mm;}
+  .exit .schaal span.b{width:7mm;height:7mm;}
+  .kaart .voetje{font-family:'Space Mono',monospace;font-size:5.6pt;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin-top:1.6mm;display:flex;justify-content:space-between;}
+  @media print{ .blad.vier{height:296mm;min-height:0;} }
+
+</style>
+</head>
+<body>
+<div class="knoppen"><button onclick="window.print()">↓ Afdrukken / PDF</button></div>
+
+<div class="blad vier">
+<div class="kaart">
+    <div class="eyebrow">Drone bouwen · HAVO-P · havo 4 · les 3</div>
+    <div class="exit">
+      <h2>Exitkaart les 3</h2>
+      <div class="sub">2 minuten · afgeven voordat je weggaat</div>
+      <div class="naam">Naam: <span></span></div>
+      <ol>
+        <li>Een drone weegt 1200 g. Hoeveel stuwkracht moet elke motor leveren om te zweven? En hoeveel moet elke motor bij vol gas minstens kunnen leveren volgens de 2:1-regel?
+          <div class="antw"><span>zweven:</span><span class="in"></span><span>g per motor</span><span>vol gas:</span><span class="in"></span><span>g per motor</span></div></li>
+        <li>Welke maat van jullie motor is het belangrijkst voor het frame, en waarom?<div class="lijnen"><i></i><i></i><i></i><i></i></div></li>
+        <li>Hoe zeker ben je dat je met jullie motorspecificatieblad eisen voor het frame kunt opstellen?
+          <div class="schaal">helemaal niet zeker <span class="b">1</span><span class="b">2</span><span class="b">3</span><span class="b">4</span> heel zeker</div></li>
+      </ol>
+    </div>
+    <div class="voetje"><span>Exitkaart les 3</span><span>✂ knip langs de stippellijn</span></div>
+  </div>
+  <div class="kaart">
+    <div class="eyebrow">Drone bouwen · HAVO-P · havo 4 · les 3</div>
+    <div class="exit">
+      <h2>Exitkaart les 3</h2>
+      <div class="sub">2 minuten · afgeven voordat je weggaat</div>
+      <div class="naam">Naam: <span></span></div>
+      <ol>
+        <li>Een drone weegt 1200 g. Hoeveel stuwkracht moet elke motor leveren om te zweven? En hoeveel moet elke motor bij vol gas minstens kunnen leveren volgens de 2:1-regel?
+          <div class="antw"><span>zweven:</span><span class="in"></span><span>g per motor</span><span>vol gas:</span><span class="in"></span><span>g per motor</span></div></li>
+        <li>Welke maat van jullie motor is het belangrijkst voor het frame, en waarom?<div class="lijnen"><i></i><i></i><i></i><i></i></div></li>
+        <li>Hoe zeker ben je dat je met jullie motorspecificatieblad eisen voor het frame kunt opstellen?
+          <div class="schaal">helemaal niet zeker <span class="b">1</span><span class="b">2</span><span class="b">3</span><span class="b">4</span> heel zeker</div></li>
+      </ol>
+    </div>
+    <div class="voetje"><span>Exitkaart les 3</span><span>✂ knip langs de stippellijn</span></div>
+  </div>
+  <div class="kaart">
+    <div class="eyebrow">Drone bouwen · HAVO-P · havo 4 · les 3</div>
+    <div class="exit">
+      <h2>Exitkaart les 3</h2>
+      <div class="sub">2 minuten · afgeven voordat je weggaat</div>
+      <div class="naam">Naam: <span></span></div>
+      <ol>
+        <li>Een drone weegt 1200 g. Hoeveel stuwkracht moet elke motor leveren om te zweven? En hoeveel moet elke motor bij vol gas minstens kunnen leveren volgens de 2:1-regel?
+          <div class="antw"><span>zweven:</span><span class="in"></span><span>g per motor</span><span>vol gas:</span><span class="in"></span><span>g per motor</span></div></li>
+        <li>Welke maat van jullie motor is het belangrijkst voor het frame, en waarom?<div class="lijnen"><i></i><i></i><i></i><i></i></div></li>
+        <li>Hoe zeker ben je dat je met jullie motorspecificatieblad eisen voor het frame kunt opstellen?
+          <div class="schaal">helemaal niet zeker <span class="b">1</span><span class="b">2</span><span class="b">3</span><span class="b">4</span> heel zeker</div></li>
+      </ol>
+    </div>
+    <div class="voetje"><span>Exitkaart les 3</span><span>✂ knip langs de stippellijn</span></div>
+  </div>
+  <div class="kaart">
+    <div class="eyebrow">Drone bouwen · HAVO-P · havo 4 · les 3</div>
+    <div class="exit">
+      <h2>Exitkaart les 3</h2>
+      <div class="sub">2 minuten · afgeven voordat je weggaat</div>
+      <div class="naam">Naam: <span></span></div>
+      <ol>
+        <li>Een drone weegt 1200 g. Hoeveel stuwkracht moet elke motor leveren om te zweven? En hoeveel moet elke motor bij vol gas minstens kunnen leveren volgens de 2:1-regel?
+          <div class="antw"><span>zweven:</span><span class="in"></span><span>g per motor</span><span>vol gas:</span><span class="in"></span><span>g per motor</span></div></li>
+        <li>Welke maat van jullie motor is het belangrijkst voor het frame, en waarom?<div class="lijnen"><i></i><i></i><i></i><i></i></div></li>
+        <li>Hoe zeker ben je dat je met jullie motorspecificatieblad eisen voor het frame kunt opstellen?
+          <div class="schaal">helemaal niet zeker <span class="b">1</span><span class="b">2</span><span class="b">3</span><span class="b">4</span> heel zeker</div></li>
+      </ol>
+    </div>
+    <div class="voetje"><span>Exitkaart les 3</span><span>✂ knip langs de stippellijn</span></div>
+  </div>
+</div>
+</body>
+</html>

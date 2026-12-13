@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veiligheidskaart meetstation — Drone bouwen · HAVO-P</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @page{size:A4 portrait;margin:11.3mm;}
+  :root{--w:148mm;--h:210mm;--m:8mm;}
+
+  :root{--board:#b9b1a1;--sheet:#fbfaf7;--ink:#22262b;--steel:#767e87;--blue:#1e5f8c;--red:#c43b2e;--amber:#b07a12;--line:#d7d3ca;--grid:rgba(30,95,140,.07);--regel:#bdb7ab;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--board);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Archivo',system-ui,sans-serif;font-weight:700;margin:0;line-height:1.1;}
+  p{margin:0 0 2mm;}
+  .blad{width:var(--w);min-height:var(--h);margin:8mm auto;background:#fff;padding:var(--m);box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative;display:flex;flex-direction:column;}
+  .kop{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:3mm;}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:6.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);}
+  .kop h1{font-size:15pt;text-transform:uppercase;letter-spacing:-.01em;}
+  .tag{font-family:'Space Mono',monospace;font-weight:700;font-size:6.5pt;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--blue);padding:1mm 2mm;white-space:nowrap;}
+  .tag.rood{background:var(--red);}
+  .velden{display:grid;gap:0;border:1px solid var(--line);border-top:none;margin:-3mm 0 3mm;}
+  .velden div{padding:1.2mm 2mm;border-right:1px solid var(--line);min-height:9mm;}
+  .velden div:last-child{border-right:none;}
+  .velden dt,.lbl{font-family:'Space Mono',monospace;font-size:5.8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);display:block;}
+  .instr{font-size:8.5pt;line-height:1.35;margin-bottom:2.5mm;}
+  table{border-collapse:collapse;width:100%;}
+  th{background:var(--ink);color:#fff;font-family:'Archivo',sans-serif;font-weight:600;font-size:6.5pt;letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:1.4mm 1.8mm;}
+  td{border:1px solid var(--line);vertical-align:top;padding:1.4mm 1.8mm;font-size:8pt;line-height:1.3;}
+  td.onderdeel{background:#f4f2ec;}
+  td.onderdeel b{font-family:'Archivo',sans-serif;font-size:8.5pt;display:block;margin-bottom:.8mm;}
+  td.onderdeel i{color:#3c434a;font-size:7.4pt;}
+  .vak{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid var(--blue);vertical-align:-0.6mm;background:#fff;}
+  td.c{text-align:center;vertical-align:middle;}
+  .regels{background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--r) - .25mm),var(--regel) calc(var(--r) - .25mm),var(--regel) var(--r));}
+  .sec{font-family:'Archivo',sans-serif;font-weight:700;font-size:8.5pt;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);margin:3mm 0 1.5mm;}
+  .sec.rood{color:var(--red);}
+  .werkregel{background:var(--ink);color:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:7.5pt;padding:1.8mm 3mm;margin:2mm 0;}
+  .werkregel span{color:#8fc4e6;}
+  .knip{border-top:1.5px dashed var(--steel);margin:4mm 0 0;padding-top:3mm;position:relative;}
+  .knip::before{content:"✂ knip af en lever in";position:absolute;top:-2.3mm;left:4mm;background:#fff;padding:0 2mm;font-family:'Space Mono',monospace;font-size:6pt;color:var(--steel);letter-spacing:.08em;}
+  .exit{border:1.5px solid var(--red);padding:2.5mm 3mm;}
+  .exit h2{font-size:9.5pt;text-transform:uppercase;color:var(--red);margin-bottom:1.5mm;}
+  .exit ol{margin:0;padding-left:4.5mm;font-size:8.2pt;line-height:1.3;}
+  .exit li{margin-bottom:1.2mm;}
+  .schaal{display:flex;gap:2mm;margin-top:1mm;font-family:'Space Mono',monospace;font-size:7pt;align-items:center;}
+  .schaal span.b{display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border:1.2px solid var(--ink);}
+  .voet{margin-top:auto;padding-top:2mm;display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:5.8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);}
+  .knoppen{position:fixed;right:14px;top:14px;display:flex;gap:8px;z-index:9;}
+  .knoppen button{font-family:'Archivo',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;border:none;padding:11px 16px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);}
+  .knoppen button:hover{background:var(--blue);}
+  [contenteditable]{outline:none;}
+  [contenteditable]:focus{background-color:rgba(30,95,140,.05);}
+  @media print{
+    body{background:#fff;}
+    .blad{margin:0;box-shadow:none;width:auto;min-height:calc(var(--h) - 2*var(--m) - 1.5mm);padding:0;break-after:page;}
+    .blad:last-child{break-after:auto;}
+    .knoppen{display:none!important;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    [contenteditable]:focus{background:none;}
+  }
+
+  /* A4 staand: A5-opmaak 1,414x vergroot, net als de kijkkaart */
+  .blad{zoom:1.4142;}
+  .kop h1{font-size:17pt;}
+  .uitz{background:var(--ink);color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:9pt;line-height:1.25;padding:1.8mm 3mm;margin:0 0 1.4mm;}
+  .uitz span{color:#f0b9b2;}
+  ol.regels-groot{list-style:none;margin:0;padding:0;counter-reset:r;}
+  ol.regels-groot li{counter-increment:r;display:grid;grid-template-columns:8mm 1fr;gap:2mm;align-items:start;padding:1.3mm 0;border-bottom:1px solid var(--line);font-family:'Archivo',sans-serif;font-weight:600;font-size:10.4pt;line-height:1.22;}
+  ol.regels-groot li::before{content:counter(r);display:flex;align-items:center;justify-content:center;width:7mm;height:7mm;background:var(--red);color:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:9pt;}
+  ol.regels-groot li small{display:block;font-family:'Source Serif 4',serif;font-weight:400;font-size:8pt;color:#3c434a;margin-top:.3mm;}
+  .stop{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:center;border:2.5px solid var(--red);padding:1.6mm 3mm;margin:2mm 0 1.8mm;}
+  .stop .woord{background:var(--red);color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:20pt;letter-spacing:.04em;padding:1mm 3mm;line-height:1;}
+  .stop p{margin:0;font-size:8.6pt;line-height:1.3;}
+  .stop p b{font-family:'Archivo',sans-serif;font-size:10pt;}
+  .volg h2{font-size:8.6pt;text-transform:uppercase;letter-spacing:.04em;color:var(--blue);border-bottom:1.2px solid var(--blue);padding-bottom:.8mm;margin-bottom:1mm;display:flex;justify-content:space-between;align-items:baseline;}
+  .volg h2 small{font-family:'Space Mono',monospace;font-weight:400;font-size:6pt;letter-spacing:.08em;color:var(--steel);}
+  table.volg-t td{font-size:7.4pt;line-height:1.22;padding:.7mm 1.5mm;vertical-align:top;}
+  table.volg-t td.nr{width:6mm;font-family:'Space Mono',monospace;font-weight:700;color:var(--blue);text-align:center;}
+  table.volg-t td.wie{width:15mm;font-family:'Space Mono',monospace;font-size:6.2pt;color:var(--steel);text-transform:uppercase;letter-spacing:.06em;}
+  table.volg-t td b{font-family:'Archivo',sans-serif;}
+  .accu{font-size:7.4pt;line-height:1.25;margin-top:1.2mm;border-left:4px solid var(--amber);background:#fbf5e8;padding:1.2mm 2.4mm;}
+  .accu b{font-family:'Archivo',sans-serif;}
+
+</style>
+</head>
+<body>
+<div class="knoppen"><button onclick="window.print()">↓ Afdrukken / PDF</button></div>
+
+<div class="blad">
+  <div class="kop">
+    <div><div class="eyebrow">Drone bouwen · HAVO-P · havo 4 · les 3</div><h1>Veilig bij het meetstation</h1></div>
+    <span class="tag rood">hangt bij het station</span>
+  </div>
+  <div class="uitz">Motortest: nooit met propellers erop. <span>Enige uitzondering: dit meetstation.</span> Alleen hier draait een motor met een propeller, in een kooi, met de docent erbij.</div>
+
+  <ol class="regels-groot">
+    <li><span>Binnen de tapelijn: alleen het duo dat meet en de docent.<small>Niet aan de beurt? Dan kom je niet bij het station. Kijken doe je later op het filmpje van een ander duo.</small></span></li>
+    <li><span>Binnen de lijn: bril op, gehoorbescherming op, lang haar vast.<small>Geen loshangende mouwen, sjaals of koordjes.</small></span></li>
+    <li><span>Kooi dicht. Buig nooit over de open bovenkant.<small>Filmen doe je door de zijwand van de kooi.</small></span></li>
+    <li><span>Alleen de docent monteert de propeller, sluit de accu aan en zet het vinkje in Betaflight.</span></li>
+    <li><span>Handen nooit in de kooi zolang de accu is aangesloten.<small>Raak de motor en de propeller niet aan. Na de meting is de motor heet.</small></span></li>
+    <li><span>Gas alleen op het startsein van de docent, in stappen.<small>25 → 50 → 75 → 100 %. Elke stand ongeveer 5 seconden.</small> <span style="color:var(--red)">Vol gas maximaal 3 seconden.</span></span></li>
+  </ol>
+
+  <div class="stop">
+    <span class="woord">STOP</span>
+    <p><b>Iedereen mag "stop" roepen.</b> Als het geluid verandert, als iets trilt of loszit, of als je twijfelt. <b>Bij "stop" gaat de schuif meteen helemaal omlaag (1000).</b></p>
+  </div>
+
+  <div class="volg"><h2>Volgorde per meetreeks<small>eerst controleren, dan pas spanning erop</small></h2>
+  <table class="volg-t"><tbody>
+    <tr><td class="nr">1</td><td class="wie">docent</td><td><b>Accu los.</b> Motor vast, propeller goed om en moer vast, kooi dicht, kabels raken de weegschaal niet.</td></tr>
+    <tr><td class="nr">2</td><td class="wie">duo</td><td>Laptop via USB, Betaflight open, <b>schuif op 0</b>. Weegschaal op nul.</td></tr>
+    <tr><td class="nr">3</td><td class="wie">docent</td><td>Meet de <b>rustspanning</b>. Het duo schrijft hem op.</td></tr>
+    <tr><td class="nr">4</td><td class="wie">docent</td><td>Sluit de <b>accu als laatste</b> aan (via de wattmeter) en zet het vinkje voor de motortest. Niemand in het vlak van de propeller.</td></tr>
+    <tr><td class="nr">5</td><td class="wie">duo</td><td>Op het startsein: 25 → 50 → 75 → 100 %. Leerling A schuift, leerling B leest af en filmt.</td></tr>
+    <tr><td class="nr">6</td><td class="wie">duo · docent</td><td>Leerling A: <b>schuif op 0</b>. De docent zet de motortest uit.</td></tr>
+    <tr><td class="nr">7</td><td class="wie">docent</td><td>Haalt de <b>accu als eerste</b> los. Pas daarna raakt iemand de opstelling aan.</td></tr>
+  </tbody></table></div>
+  <div class="accu"><b>Accu bol, warm of beschadigd?</b> Niet gebruiken en melden. Losse accu's liggen in de LiPo-zak, nooit op metaal of tussen gereedschap.</div>
+  <div class="voet"><span>Veiligheidskaart meetstation · les 3</span><span>HAVO-P Profielproject · havo 4</span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meetformulier stuwkracht les 3 — Drone bouwen · HAVO-P</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @page{size:A4 portrait;margin:11.3mm;}
+  :root{--w:148mm;--h:210mm;--m:8mm;}
+
+  :root{--board:#b9b1a1;--sheet:#fbfaf7;--ink:#22262b;--steel:#767e87;--blue:#1e5f8c;--red:#c43b2e;--amber:#b07a12;--line:#d7d3ca;--grid:rgba(30,95,140,.07);--regel:#bdb7ab;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--board);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Archivo',system-ui,sans-serif;font-weight:700;margin:0;line-height:1.1;}
+  p{margin:0 0 2mm;}
+  .blad{width:var(--w);min-height:var(--h);margin:8mm auto;background:#fff;padding:var(--m);box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative;display:flex;flex-direction:column;}
+  .kop{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:3mm;}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:6.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);}
+  .kop h1{font-size:15pt;text-transform:uppercase;letter-spacing:-.01em;}
+  .tag{font-family:'Space Mono',monospace;font-weight:700;font-size:6.5pt;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--blue);padding:1mm 2mm;white-space:nowrap;}
+  .tag.rood{background:var(--red);}
+  .velden{display:grid;gap:0;border:1px solid var(--line);border-top:none;margin:-3mm 0 3mm;}
+  .velden div{padding:1.2mm 2mm;border-right:1px solid var(--line);min-height:9mm;}
+  .velden div:last-child{border-right:none;}
+  .velden dt,.lbl{font-family:'Space Mono',monospace;font-size:5.8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);display:block;}
+  .instr{font-size:8.5pt;line-height:1.35;margin-bottom:2.5mm;}
+  table{border-collapse:collapse;width:100%;}
+  th{background:var(--ink);color:#fff;font-family:'Archivo',sans-serif;font-weight:600;font-size:6.5pt;letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:1.4mm 1.8mm;}
+  td{border:1px solid var(--line);vertical-align:top;padding:1.4mm 1.8mm;font-size:8pt;line-height:1.3;}
+  td.onderdeel{background:#f4f2ec;}
+  td.onderdeel b{font-family:'Archivo',sans-serif;font-size:8.5pt;display:block;margin-bottom:.8mm;}
+  td.onderdeel i{color:#3c434a;font-size:7.4pt;}
+  .vak{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid var(--blue);vertical-align:-0.6mm;background:#fff;}
+  td.c{text-align:center;vertical-align:middle;}
+  .regels{background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--r) - .25mm),var(--regel) calc(var(--r) - .25mm),var(--regel) var(--r));}
+  .sec{font-family:'Archivo',sans-serif;font-weight:700;font-size:8.5pt;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);margin:3mm 0 1.5mm;}
+  .sec.rood{color:var(--red);}
+  .werkregel{background:var(--ink);color:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:7.5pt;padding:1.8mm 3mm;margin:2mm 0;}
+  .werkregel span{color:#8fc4e6;}
+  .knip{border-top:1.5px dashed var(--steel);margin:4mm 0 0;padding-top:3mm;position:relative;}
+  .knip::before{content:"✂ knip af en lever in";position:absolute;top:-2.3mm;left:4mm;background:#fff;padding:0 2mm;font-family:'Space Mono',monospace;font-size:6pt;color:var(--steel);letter-spacing:.08em;}
+  .exit{border:1.5px solid var(--red);padding:2.5mm 3mm;}
+  .exit h2{font-size:9.5pt;text-transform:uppercase;color:var(--red);margin-bottom:1.5mm;}
+  .exit ol{margin:0;padding-left:4.5mm;font-size:8.2pt;line-height:1.3;}
+  .exit li{margin-bottom:1.2mm;}
+  .schaal{display:flex;gap:2mm;margin-top:1mm;font-family:'Space Mono',monospace;font-size:7pt;align-items:center;}
+  .schaal span.b{display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border:1.2px solid var(--ink);}
+  .voet{margin-top:auto;padding-top:2mm;display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:5.8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);}
+  .knoppen{position:fixed;right:14px;top:14px;display:flex;gap:8px;z-index:9;}
+  .knoppen button{font-family:'Archivo',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;border:none;padding:11px 16px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);}
+  .knoppen button:hover{background:var(--blue);}
+  [contenteditable]{outline:none;}
+  [contenteditable]:focus{background-color:rgba(30,95,140,.05);}
+  @media print{
+    body{background:#fff;}
+    .blad{margin:0;box-shadow:none;width:auto;min-height:calc(var(--h) - 2*var(--m) - 1.5mm);padding:0;break-after:page;}
+    .blad:last-child{break-after:auto;}
+    .knoppen{display:none!important;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    [contenteditable]:focus{background:none;}
+  }
+
+  /* A4 staand: A5-opmaak 1,414x vergroot, net als de kijkkaart */
+  .blad{zoom:1.4142;}
+  .deel{margin:2mm 0 0;}
+  .deel h2{display:flex;justify-content:space-between;align-items:baseline;gap:3mm;font-size:9pt;text-transform:uppercase;letter-spacing:.04em;color:var(--blue);border-bottom:1.2px solid var(--blue);padding-bottom:.8mm;margin-bottom:1.2mm;}
+  .deel h2 small{font-family:'Space Mono',monospace;font-weight:400;font-size:6pt;letter-spacing:.08em;color:var(--steel);text-transform:uppercase;}
+  .deel.rood h2{color:var(--red);border-color:var(--red);}
+  ul.af{list-style:none;margin:0;padding:0;}
+  ul.af li{display:grid;grid-template-columns:5mm 1fr;align-items:start;padding:.9mm 0;border-bottom:1px dotted var(--line);font-size:8pt;line-height:1.3;}
+  ul.af li .vak{margin-top:.2mm;}
+  .eenh{font-family:'Space Mono',monospace;font-size:6.6pt;color:var(--steel);}
+  .in{display:inline-block;border-bottom:1px solid var(--ink);min-width:11mm;height:4mm;vertical-align:-1.2mm;margin:0 .6mm;}
+  .in.l{min-width:30mm;}
+  table.meet th{font-size:6pt;padding:1.2mm 1.3mm;line-height:1.2;vertical-align:bottom;}
+  table.meet th span{display:block;font-family:'Space Mono',monospace;font-weight:400;font-size:5.6pt;letter-spacing:.02em;text-transform:none;color:#c9d3db;margin-top:.4mm;}
+  table.meet td{height:11mm;vertical-align:middle;text-align:center;}
+  table.meet td.gas{background:#f4f2ec;font-family:'Archivo',sans-serif;font-weight:700;font-size:10pt;width:13mm;}
+  table.meet td.gas small{display:block;font-family:'Space Mono',monospace;font-weight:400;font-size:5.6pt;color:var(--red);}
+  table.meet td.sch{font-family:'Space Mono',monospace;font-size:7.4pt;color:var(--steel);width:14mm;}
+  table.meet tr.vb td{height:auto;padding:1mm 1.3mm;font-family:'Space Mono',monospace;font-size:6.6pt;color:#3c434a;background:#fbfaf6;font-style:normal;}
+  table.meet tr.vb td.gas{font-size:6.4pt;font-family:'Space Mono',monospace;font-weight:700;color:var(--blue);}
+  .rust{display:grid;grid-template-columns:1fr 1.3fr;gap:3mm;align-items:stretch;margin-bottom:1mm;}
+  .rust .vakje{border:1.5px solid var(--blue);padding:1.4mm 2.4mm;}
+  .rust .vakje b{font-family:'Archivo',sans-serif;font-size:8.5pt;}
+  .rust .vakje .groot{display:flex;align-items:baseline;gap:1.5mm;margin-top:1mm;font-size:8pt;}
+  .rust .vakje .groot .in{min-width:22mm;height:6mm;}
+  .tip{border:1px solid var(--blue);border-left:4px solid var(--blue);background:#eef4f8;padding:1.4mm 2.4mm;font-size:7.8pt;line-height:1.32;margin-top:2mm;}
+  .tip b{font-family:'Archivo',sans-serif;}
+  .klasse{font-size:7.6pt;white-space:nowrap;}
+
+</style>
+</head>
+<body>
+<div class="knoppen"><button onclick="window.print()">↓ Afdrukken / PDF</button></div>
+
+<div class="blad">
+  <div class="kop">
+    <div><div class="eyebrow">Drone bouwen · HAVO-P Profielproject · havo 4 · les 3</div><h1>Meetformulier stuwkracht</h1></div>
+    <span class="tag">één per duo</span>
+  </div>
+  <dl class="velden" style="grid-template-columns:1.25fr 1.25fr 1.15fr .8fr"><div><dt>Leerling A · bedient de schuif</dt></div><div><dt>Leerling B · leest af en filmt</dt></div><div><dt>Klasse</dt><span class="klasse"><span class="vak"></span> klein &nbsp;<span class="vak"></span> groot</span></div><div><dt>Tijdslot</dt><span style="font-size:8pt">&nbsp;&nbsp;&nbsp;&nbsp; :</span></div></dl>
+
+  <div class="deel" style="margin-top:0"><h2>Vóór je naar het station gaat<small>opdracht 4 · uitleg: A9</small></h2>
+  <ul class="af">
+    <li><span class="vak"></span><span>Denkvraag 3.4 is beantwoord. Voorbeeldantwoord pas open na de meting.</span></li>
+    <li><span class="vak"></span><span>Mee: dit formulier, een pen, een telefoon. Lang haar in een staart, geen loshangende koordjes of mouwen.</span></li>
+    <li><span class="vak"></span><span>Afgesproken wie leerling A en wie leerling B is (bovenaan).</span></li>
+  </ul></div>
+
+  <div class="deel"><h2>Bij het station<small>de docent leidt de meting</small></h2>
+  <div class="rust">
+    <div class="vakje"><b>Rustspanning accu</b><br><span style="font-size:7pt">De docent meet, vóór het gas.</span><div class="groot"><span class="in"></span><span class="eenh">V</span></div></div>
+    <div style="font-size:7.6pt;line-height:1.32">Gas in stappen, op het startsein van de docent: <b>25 → 50 → 75 → 100 %</b>. Elke stand ongeveer 5 seconden. <b style="color:var(--red)">Vol gas maximaal 3 seconden.</b> Lees na 2–3 seconden af. Het display springt: neem de middelste waarde, of kijk later op je filmpje.</div>
+  </div>
+  <table class="meet">
+    <thead><tr>
+      <th>Gas</th>
+      <th>Schuif<span>Betaflight</span></th>
+      <th>Spanning<span>U in V</span></th>
+      <th>Stroom<span>I in A</span></th>
+      <th>Vermogen<span>P = U × I in W</span></th>
+      <th>Stuwkracht<span>in gram</span></th>
+      <th>Gram per watt<span>stuwkracht ÷ P</span></th>
+    </tr></thead>
+    <tbody>
+      <tr class="vb"><td class="gas">voorbeeld</td><td class="sch">1250</td><td>16,2</td><td>2,2</td><td>16,2 × 2,2 = 35,6</td><td>150</td><td>150 ÷ 35,6 = 4,2</td></tr>
+      <tr><td class="gas">25 %</td><td class="sch">1250</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="gas">50 %</td><td class="sch">1500</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="gas">75 %</td><td class="sch">1750</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="gas">100 %<small>max. 3 s</small></td><td class="sch">2000</td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="instr" style="margin:1.2mm 0 0;font-size:7.4pt">De voorbeeldregel is een verzonnen meting. Spanning, stroom en stuwkracht schrijf je bij het station op. <b>Vermogen en gram per watt reken je terug op je plek uit.</b> Gebruik bij elke stand de spanning van díe stand, niet de rustspanning.</p>
+  </div>
+
+  <div class="deel"><h2>Bijzonderheden<small>stop geroepen, display sprong, accu gewisseld …</small></h2>
+    <div class="regels" style="--r:5.6mm;height:5.6mm"></div>
+    <p class="instr" style="margin:1.4mm 0 0;font-size:7.6pt">Meetreeks van: <span class="vak"></span> ons eigen duo &nbsp; <span class="vak"></span> overgenomen van duo <span class="in l"></span></p>
+  </div>
+
+  <div class="tip"><b>Klaar?</b> Foto van je filmpje (weegschaal en wattmeter samen) in je logboek bij deelvraag 2. Neem de meting over op kant 2 van het motorspecificatieblad. Lever dit formulier in met het motorspecificatieblad.</div>
+  <div class="voet"><span>Meetformulier stuwkracht les 3 · één kant</span><span>HAVO-P Profielproject · havo 4</span></div>
+</div>
+</body>
+</html>
